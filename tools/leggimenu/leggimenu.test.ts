@@ -170,6 +170,8 @@ describe("scomposizione", () => {
   test("righe tecniche e categorie", () => {
     expect(anomalyOf("Lotto: L139H T.M.C.: 24/11/2026")).toMatch(/lotto/);
     expect(anomalyOf("Nebbia Alta")).toBeNull();
+    expect(anomalyOf("Ciliegia 25 Cl. Prod: Prova Stile: Lambic-Fruit Colore: Rosso")).toBeNull();
+    expect(anomalyOf("Prosecco di prova")).toMatch(/vino/);
     expect(categoryScope("Vino e Bollicine").scope).toBe("excluded");
     expect(categoryScope("Sidro").scope).toBe("cider");
     expect(categoryScope("Birre e Sidri Analcolici e Low Alcol").scope).toBe("mixed");

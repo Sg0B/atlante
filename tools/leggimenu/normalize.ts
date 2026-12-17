@@ -316,7 +316,12 @@ export function anomalyOf(originalName: string): string | null {
   if (!/\p{L}{2,}/u.test(originalName)) return "voce senza nome";
   if (/^(lotto|t m c|tmc|scad\w*|best before|allergeni|formato)\b/.test(f))
     return "riga tecnica (lotto o scadenza), non una bevanda";
-  if (/\b(vino|prosecco|spumante|champagne|rosso|bianco)\b/.test(f) && !/\b(birra|ale|ipa)\b/.test(f))
+  // Rosso e bianco sono anche colori di birra: contano solo i nomi dei vini, senza stile birrario.
+  if (
+    /\b(vino|prosecco|spumante|champagne|franciacorta)\b/.test(f) &&
+    !/\b(birra|beer|ale|ipa|lambic|iga|grape)\b/.test(f) &&
+    !findStyle(originalName)
+  )
     return "probabile vino";
   if (/\b(idromele|mead|kombucha|liquore|grappa|whisky|gin|rum|vodka)\b/.test(f))
     return "bevanda esclusa (né birra né sidro)";
