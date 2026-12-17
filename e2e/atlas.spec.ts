@@ -46,7 +46,7 @@ for (const [width, height] of [
     await p.goBack();
     await expect(p.locator("h1")).toHaveText("American IPA");
     await p.getByText("Indice").click();
-    await expect(p.locator("h1")).toHaveText("Famiglie birrarie");
+    await expect(p.locator("h1")).toHaveText("Birre e sidri");
   });
 }
 test("elenco e link diretto con movimento ridotto", async ({ page: p }) => {
@@ -91,7 +91,7 @@ test("pattern e testi entro le celle", async ({ page }) => {
         page.evaluate(() => {
           const tiles = [...document.querySelectorAll(".tile")];
           return (
-            tiles.length === 5 &&
+            tiles.length === 6 &&
             tiles.every((tile) => {
               const box = tile.getBoundingClientRect();
               const svg = tile

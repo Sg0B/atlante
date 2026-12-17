@@ -46,5 +46,5 @@ test("filtri, continuità di selezione e stato vuoto", async ({ page }) => {
   await page.getByText("Applica").click();
   await expect(page.locator(".empty")).toBeVisible();
   await page.getByText("Azzera filtri").click();
-  await expect(page.locator(".keyList button")).toHaveCount(5);
+  await expect(page.locator(".keyList button")).toHaveCount(6);
 });

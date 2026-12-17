@@ -6,7 +6,7 @@ import { createAtlas } from "../engine";
 import { demo } from "../data/demo";
 const render = (motif: Motif, seed: string) =>
   renderToStaticMarkup(<GenerativePattern motif={motif} seed={seed} />);
-test("sei composizioni SVG riproducibili", () => {
+test("sette composizioni SVG riproducibili", () => {
   const patterns = (Object.keys(themes) as Motif[]).map((m) => {
     const svg = render(m, "demo");
     expect(render(m, "demo")).toEqual(svg);
@@ -14,7 +14,7 @@ test("sei composizioni SVG riproducibili", () => {
     expect(svg).not.toMatch(/NaN|Infinity|<image/);
     return svg;
   });
-  expect(new Set(patterns).size).toBe(6);
+  expect(new Set(patterns).size).toBe(7);
 });
 test("tema ereditato dallo stile più specifico", () => {
   const { root } = createAtlas(demo);
@@ -23,6 +23,7 @@ test("tema ereditato dallo stile più specifico", () => {
     "waves",
     "cells",
     "lattice",
+    "seeds",
     "rings",
   ]);
   expect(

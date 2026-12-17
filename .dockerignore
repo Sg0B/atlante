@@ -1,0 +1,13 @@
+.git
+node_modules
+dist
+build
+data
+private-data
+test-results
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+public/archivio.json

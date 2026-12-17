@@ -13,16 +13,16 @@ test("durata limitata e ciclo dei moduli compatibili", () => {
   expect(playlist.every((v) => v.live)).toBe(true);
 });
 test("i protagonisti appartengono alla selezione e rispettano le collaborazioni", () => {
-  const { records, breweries } = parseDataset(raw);
+  const { records, producers } = parseDataset(raw);
   const { root } = createAtlas(records, (b) => b.tags.includes("DDH"));
-  expect(spotlight(frame(0, null), root, breweries)).toBeNull();
-  expect(spotlight(frame(1, null), root, breweries)?.branch.data.name).toBe(
+  expect(spotlight(frame(0, null), root, producers)).toBeNull();
+  expect(spotlight(frame(1, null), root, producers)?.branch.data.name).toBe(
     "Bosco Alto",
   );
-  expect(spotlight(frame(3, null), root, breweries)?.maker?.id).toBe("d0");
-  expect(spotlight(frame(7, null), root, breweries)?.maker?.id).toBe("d1");
+  expect(spotlight(frame(3, null), root, producers)?.maker?.id).toBe("d0");
+  expect(spotlight(frame(7, null), root, producers)?.maker?.id).toBe("d1");
   expect(spotlight(frame(3, null), root, [])?.maker).toBeNull();
-  expect(spotlight(frame(3, null), createAtlas([]).root, breweries)).toBeNull();
+  expect(spotlight(frame(3, null), createAtlas([]).root, producers)).toBeNull();
 });
 test("aggiornamento seriale, errore, recupero e arresto", async () => {
   vi.useFakeTimers();
@@ -31,14 +31,14 @@ test("aggiornamento seriale, errore, recupero e arresto", async () => {
     .mockResolvedValueOnce(Response.json(raw))
     .mockResolvedValueOnce(Response.json({}))
     .mockResolvedValueOnce(
-      Response.json({ ...raw, beers: raw.beers.slice(0, 2) }),
+      Response.json({ ...raw, drinks: raw.drinks.slice(0, 2) }),
     );
   const success = vi.fn(),
     failure = vi.fn();
   const stop = watchDataset("/file", 30, success, failure);
   try {
     await vi.advanceTimersByTimeAsync(61000);
-    expect(success.mock.calls.map(([d]) => d.records.length)).toEqual([46, 2]);
+    expect(success.mock.calls.map(([d]) => d.records.length)).toEqual([50, 2]);
     expect(failure).toHaveBeenCalledOnce();
     stop();
     await vi.advanceTimersByTimeAsync(120000);

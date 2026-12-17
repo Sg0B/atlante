@@ -1,7 +1,7 @@
 import { treemap, treemapSquarify } from "d3";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { type Branch } from "../engine";
+import { countLabel, type Branch } from "../engine";
 import { GenerativePattern } from "../design/GenerativePattern";
 import { appearance } from "../design/theme";
 import type { ViewProps } from "./index";
@@ -58,6 +58,9 @@ export function Treemap({ node, open }: ViewProps) {
               width * 0.155,
             ),
           );
+          // Celle strette (es. sei territori a 320 px): la parola più lunga va a capo invece di uscire.
+          const squeeze =
+            chars * 0.81 * font > width - 2 * pad - (arrow ? width * 0.12 : 0);
           const tall = height > width * 1.14;
           const numeral = !count
             ? 0
@@ -83,7 +86,7 @@ export function Treemap({ node, open }: ViewProps) {
               key={r.data.id}
               className={tall ? "tile tall" : "tile"}
               disabled={tiny}
-              aria-label={name + (count ? " " + count + " birre" : "")}
+              aria-label={name + (count ? " " + countLabel(child) : "")}
               onClick={() =>
                 open(child, `${r.x0 + width / 2}px ${r.y0 + height / 2}px`)
               }
@@ -104,7 +107,20 @@ export function Treemap({ node, open }: ViewProps) {
               {!tiny && <GenerativePattern motif={motif} seed={r.data.id} />}
               {!tiny && (
                 <>
-                  <span style={{ fontSize: font }}>{parts.join("\n")}</span>
+                  <span
+                    style={
+                      squeeze
+                        ? {
+                            fontSize: font,
+                            whiteSpace: "pre-wrap",
+                            overflowWrap: "anywhere",
+                            hyphens: "auto",
+                          }
+                        : { fontSize: font }
+                    }
+                  >
+                    {parts.join("\n")}
+                  </span>
                   {arrow && (
                     <ArrowUpRight
                       size={Math.min(42, width * 0.095, height * 0.18)}

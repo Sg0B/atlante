@@ -1,11 +1,11 @@
 import { expect, test } from "vitest";
-import { createAtlas, unknown } from "./engine";
+import { countLabel, createAtlas, tally, unknown } from "./engine";
 import { demo } from "./data/demo";
 import { layout } from "./visualizations/Treemap";
 const { root, path, resolve } = createAtlas(demo);
 test("conteggi distinti e gerarchia", () => {
-  expect(root.value).toBe(46);
-  expect(root.children?.map((n) => n.value)).toEqual([18, 12, 7, 5, 4]);
+  expect(root.value).toBe(50);
+  expect(root.children?.map((n) => n.value)).toEqual([18, 12, 7, 5, 4, 4]);
   expect(root.leaves().every((n) => n.value === 1)).toBe(true);
   expect(root.children?.at(-1)?.data.name).toBe(unknown);
 });
@@ -19,7 +19,7 @@ test("identità ambigua da rivedere senza fusione automatica", () => {
     {
       ...b,
       name: "  BOSCO  ALTO",
-      breweries: [...b.breweries].reverse(),
+      producers: [...b.producers].reverse(),
       id: "v2",
     },
   ]);
@@ -38,11 +38,24 @@ test("percorso e fallback", () => {
 });
 test("layout proporzionale senza modificare il nodo originale", () => {
   const cells = layout(root, 360, 600);
-  expect(cells.map((c) => c.value)).toEqual([18, 12, 7, 5, 4]);
+  expect(cells.map((c) => c.value)).toEqual([18, 12, 7, 5, 4, 4]);
   for (const c of cells)
     expect(((c.x1 - c.x0) * (c.y1 - c.y0)) / 216000).toBeCloseTo(
-      c.value! / 46,
+      c.value! / 50,
       1,
     );
   expect(root).not.toHaveProperty("x0");
+});
+
+test("birre e sidri: territorio autonomo e conteggi separati", () => {
+  const { root, resolve } = createAtlas(demo);
+  const sidri = root.children!.find((n) => n.data.name === "Sidri")!;
+  expect(sidri.data.beverageType).toBe("cider");
+  expect(tally(sidri)).toEqual({ beer: 0, cider: 4 });
+  expect(countLabel(root)).toBe("46 birre · 4 sidri");
+  expect(countLabel(sidri)).toBe("4 sidri");
+  expect(countLabel(resolve("beer/demo-sidro-miele"))).toBe("1 sidro");
+  expect(
+    root.children!.filter((n) => n.data.beverageType === "beer").length,
+  ).toBe(4);
 });

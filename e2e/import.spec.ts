@@ -21,7 +21,8 @@ test("anteprima privata, errori, conferma e annullamento", async ({ page }) => {
   const download = await pending;
   const file = JSON.parse(await readFile(await download.path(), "utf8"));
   expect(file.kind).toBe("demo");
-  expect(file.beers[0].breweryIds).toEqual(["d0", "d1"]);
+  expect(file.version).toBe(2);
+  expect(file.drinks[0].producerIds).toEqual(["d0", "d1"]);
   await page.getByText("Annulla").click();
   await input.setInputFiles("src/data/demo.json");
   await expect(page.getByText(/46 birre/)).toBeVisible();

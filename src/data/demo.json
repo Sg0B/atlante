@@ -1,21 +1,44 @@
 {
-  "version": 1,
+  "version": 2,
   "kind": "demo",
-  "breweries": [
+  "producers": [
     {
       "id": "d0",
-      "name": "Officina delle Felci"
+      "name": "Officina delle Felci",
+      "type": "brewery"
     },
     {
       "id": "d1",
-      "name": "Orto di Carta"
+      "name": "Orto di Carta",
+      "type": "brewery"
+    },
+    {
+      "id": "c0",
+      "name": "Frutteto Sospeso",
+      "type": "cidery"
+    },
+    {
+      "id": "c1",
+      "name": "Pomario dei Venti",
+      "type": "cidery"
+    }
+  ],
+  "tags": [
+    {
+      "id": "d0",
+      "name": "DDH"
+    },
+    {
+      "id": "d1",
+      "name": "collaborazione"
     }
   ],
   "taxonomy": [
     {
       "id": "d0",
       "name": "Ale",
-      "parentId": null
+      "parentId": null,
+      "beverageType": "beer"
     },
     {
       "id": "d1",
@@ -55,7 +78,8 @@
     {
       "id": "d8",
       "name": "Lager",
-      "parentId": null
+      "parentId": null,
+      "beverageType": "beer"
     },
     {
       "id": "d9",
@@ -75,7 +99,8 @@
     {
       "id": "d12",
       "name": "Acide e miste",
-      "parentId": null
+      "parentId": null,
+      "beverageType": "beer"
     },
     {
       "id": "d13",
@@ -90,7 +115,8 @@
     {
       "id": "d15",
       "name": "Speciali",
-      "parentId": null
+      "parentId": null,
+      "beverageType": "beer"
     },
     {
       "id": "d16",
@@ -101,525 +127,742 @@
       "id": "d17",
       "name": "Al miele",
       "parentId": "d15"
-    }
-  ],
-  "synonyms": [],
-  "tags": [
-    {
-      "id": "d0",
-      "name": "DDH"
     },
     {
-      "id": "d1",
-      "name": "collaborazione"
+      "id": "c0",
+      "name": "Sidri",
+      "parentId": null,
+      "beverageType": "cider"
+    },
+    {
+      "id": "c1",
+      "name": "Sidro secco",
+      "parentId": "c0"
+    },
+    {
+      "id": "c2",
+      "name": "Sidro dolce",
+      "parentId": "c0"
+    },
+    {
+      "id": "c3",
+      "name": "Sidro rifermentato",
+      "parentId": "c0"
     }
   ],
-  "beers": [
+  "synonyms": [
+    {
+      "alias": "cidre",
+      "taxonomyId": "c0"
+    }
+  ],
+  "drinks": [
     {
       "id": "demo-bosco-alto",
       "name": "Bosco Alto",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0",
+        "d1"
+      ],
+      "tagIds": [
+        "d0",
+        "d1"
+      ],
+      "taxonomyId": "d2",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d2",
-      "breweryIds": ["d0", "d1"],
-      "tagIds": ["d0", "d1"]
+      "availability": null
     },
     {
       "id": "demo-selce",
       "name": "Selce",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d2",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d2",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-lince",
       "name": "Lince",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d2",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d2",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-brezza",
       "name": "Brezza",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d2",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d2",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-nuvola",
       "name": "Nuvola",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d3",
       "declaredStyle": "Hazy IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d3",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-bruma",
       "name": "Bruma",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d3",
       "declaredStyle": "Hazy IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d3",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-nebbia",
       "name": "Nebbia",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d3",
       "declaredStyle": "Hazy IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d3",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-doppia-luna",
       "name": "Doppia Luna",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d4",
       "declaredStyle": "Double IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d4",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-meriggio",
       "name": "Meriggio",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d4",
       "declaredStyle": "Double IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d4",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-ginestra",
       "name": "Ginestra",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d5",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d5",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-costa",
       "name": "Costa",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d5",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d5",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-alba",
       "name": "Alba",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d5",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d5",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-iride",
       "name": "Iride",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d5",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d5",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-eclisse",
       "name": "Eclisse",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d6",
       "declaredStyle": "Stout",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d6",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-ombra",
       "name": "Ombra",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d6",
       "declaredStyle": "Stout",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d6",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-basalto",
       "name": "Basalto",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d6",
       "declaredStyle": "Stout",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d6",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-germoglio",
       "name": "Germoglio",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d7",
       "declaredStyle": "Saison",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d7",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-salice",
       "name": "Salice",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d7",
       "declaredStyle": "Saison",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d7",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-radura",
       "name": "Radura",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d9",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d9",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-prato",
       "name": "Prato",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d9",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d9",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-vento",
       "name": "Vento",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d9",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d9",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-luce",
       "name": "Luce",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d9",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d9",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-campo",
       "name": "Campo",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d9",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d9",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-rugiada",
       "name": "Rugiada",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d10",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d10",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-sole",
       "name": "Sole",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d10",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d10",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-miele",
       "name": "Miele",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d10",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d10",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-aura",
       "name": "Aura",
+      "beverageType": "beer",
+      "producerIds": [
+        "d1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d10",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d10",
-      "breweryIds": ["d1"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-cervo",
       "name": "Cervo",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d11",
       "declaredStyle": "Bock",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d11",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-daino",
       "name": "Daino",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d11",
       "declaredStyle": "Bock",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d11",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-faggio",
       "name": "Faggio",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d11",
       "declaredStyle": "Bock",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d11",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-selvaggia",
       "name": "Selvaggia",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d13",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d13",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-salina",
       "name": "Salina",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d13",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d13",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-marea",
       "name": "Marea",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d13",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d13",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-onda",
       "name": "Onda",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d13",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d13",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-mora",
       "name": "Mora",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d14",
       "declaredStyle": "Gueuze",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d14",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-rovo",
       "name": "Rovo",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d14",
       "declaredStyle": "Gueuze",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d14",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-riccio",
       "name": "Riccio",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d14",
       "declaredStyle": "Gueuze",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d14",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-ricamo",
       "name": "Ricamo",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d16",
       "declaredStyle": "Alle castagne",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d16",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-autunno",
       "name": "Autunno",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d16",
       "declaredStyle": "Alle castagne",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d16",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-corteccia",
       "name": "Corteccia",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d16",
       "declaredStyle": "Alle castagne",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d16",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-polline",
       "name": "Polline",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d17",
       "declaredStyle": "Al miele",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d17",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-favo",
       "name": "Favo",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "d17",
       "declaredStyle": "Al miele",
       "source": "Fixture sintetica v1",
       "status": "identificata",
-      "availability": null,
-      "taxonomyId": "d17",
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-erbario",
       "name": "Erbario",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": null,
       "declaredStyle": null,
       "source": "Fixture sintetica v1",
       "status": "da identificare",
-      "availability": null,
-      "taxonomyId": null,
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-petalo",
       "name": "Petalo",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": null,
       "declaredStyle": null,
       "source": "Fixture sintetica v1",
       "status": "da identificare",
-      "availability": null,
-      "taxonomyId": null,
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-quercia",
       "name": "Quercia",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": null,
       "declaredStyle": null,
       "source": "Fixture sintetica v1",
       "status": "da identificare",
-      "availability": null,
-      "taxonomyId": null,
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
     },
     {
       "id": "demo-pietra",
       "name": "Pietra",
+      "beverageType": "beer",
+      "producerIds": [
+        "d0"
+      ],
+      "tagIds": [],
+      "taxonomyId": null,
       "declaredStyle": null,
       "source": "Fixture sintetica v1",
       "status": "da identificare",
-      "availability": null,
-      "taxonomyId": null,
-      "breweryIds": ["d0"],
-      "tagIds": []
+      "availability": null
+    },
+    {
+      "id": "demo-sidro-brina",
+      "name": "Brina di Mele",
+      "beverageType": "cider",
+      "producerIds": [
+        "c0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "c1",
+      "declaredStyle": "Sidro brut",
+      "source": "Fixture sintetica v1",
+      "status": "identificata",
+      "availability": null
+    },
+    {
+      "id": "demo-sidro-pietraia",
+      "name": "Pietraia",
+      "beverageType": "cider",
+      "producerIds": [
+        "c1"
+      ],
+      "tagIds": [],
+      "taxonomyId": "c1",
+      "declaredStyle": "Cidre brut",
+      "source": "Fixture sintetica v1",
+      "status": "identificata",
+      "availability": null
+    },
+    {
+      "id": "demo-sidro-miele",
+      "name": "Miele Lento",
+      "beverageType": "cider",
+      "producerIds": [
+        "c0"
+      ],
+      "tagIds": [],
+      "taxonomyId": "c2",
+      "declaredStyle": "Sidro dolce",
+      "source": "Fixture sintetica v1",
+      "status": "identificata",
+      "availability": null
+    },
+    {
+      "id": "demo-sidro-cantina",
+      "name": "Cantina Tonda",
+      "beverageType": "cider",
+      "producerIds": [
+        "c1",
+        "d1"
+      ],
+      "tagIds": [
+        "d1"
+      ],
+      "taxonomyId": "c3",
+      "declaredStyle": "Sidro metodo ancestrale",
+      "source": "Fixture sintetica v1",
+      "status": "identificata",
+      "availability": null
     }
   ]
 }

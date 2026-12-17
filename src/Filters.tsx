@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import type { Beer } from "./engine";
-export const fields = ["q", "brewery", "tag", "stock"];
+export const fields = ["q", "type", "brewery", "tag", "stock"];
 export function Filters({
   records,
   params,
@@ -12,7 +12,7 @@ export function Filters({
   apply: (f: FormData) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const options = (key: "tags" | "breweries") =>
+  const options = (key: "tags" | "producers") =>
     Array.from(new Set(records.flatMap((b) => b[key])))
       .sort()
       .map((v) => <option key={v}>{v}</option>);
@@ -54,18 +54,30 @@ export function Filters({
               name="q"
               type="search"
               defaultValue={params.get("q") ?? ""}
-              placeholder="Birra, stile o sinonimo"
+              placeholder="Birra, sidro, stile o sinonimo"
             />
           </label>
           <label>
-            Birrificio
+            Bevanda
             <select
-              aria-label="Birrificio"
+              aria-label="Bevanda"
+              name="type"
+              defaultValue={params.get("type") ?? ""}
+            >
+              <option value="">Birre e sidri</option>
+              <option value="beer">Solo birre</option>
+              <option value="cider">Solo sidri</option>
+            </select>
+          </label>
+          <label>
+            Produttore
+            <select
+              aria-label="Produttore"
               name="brewery"
               defaultValue={params.get("brewery") ?? ""}
             >
               <option value="">Tutti</option>
-              {options("breweries")}
+              {options("producers")}
             </select>
           </label>
           <label>

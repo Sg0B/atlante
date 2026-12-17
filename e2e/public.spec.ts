@@ -13,7 +13,7 @@ test("ricerca, collaborazione, URL condivisibile e archivio completo", async ({
     "Bosco Alto Officina delle Felci Orto di Carta",
   );
   await page.getByRole("button", { name: "Orto di Carta" }).click();
-  await expect(page.locator(".brew button")).toHaveCount(10);
+  await expect(page.locator(".brew button")).toHaveCount(11);
   await page.getByRole("button", { name: "Condividi" }).click();
   const url = new URL(await page.getByLabel("Link della pagina").inputValue());
   expect(url.searchParams.get("maker")).toBe("d1");
@@ -45,7 +45,7 @@ test("classificazione incompleta e identificatore sconosciuto", async ({
   await page.goto("/?maker=assente");
   await expect(page.locator(".empty")).toBeVisible();
   await page.getByText("Torna all’atlante").click();
-  await expect(page.locator("h1")).toHaveText("Famiglie birrarie");
+  await expect(page.locator("h1")).toHaveText("Birre e sidri");
 });
 test("oggi, selezione manuale e link fisso al cambio di data", async ({
   page,

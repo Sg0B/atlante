@@ -1,0 +1,13 @@
+version,kind,entity,id,name,type,parentId,beverageType,alias,taxonomyId,producerIds,tagIds,declaredStyle,source,status,availability
+2,demo,producers,d0,Officina delle Felci,brewery,,,,,,,,,,
+2,demo,producers,d1,Orto di Carta,brewery,,,,,,,,,,
+2,demo,producers,c0,Frutteto Sospeso,cidery,,,,,,,,,,
+2,demo,tags,ddh,DDH,,,,,,,,,,,
+2,demo,taxonomy,ale,Ale,,,beer,,,,,,,,
+2,demo,taxonomy,ipa,IPA,,ale,,,,,,,,,
+2,demo,taxonomy,american,American IPA,,ipa,,,,,,,,,
+2,demo,taxonomy,sidri,Sidri,,,cider,,,,,,,,
+2,demo,taxonomy,secco,Sidro secco,,sidri,,,,,,,,,
+2,demo,synonyms,,,,,,India Pale Ale,ipa,,,,,,
+2,demo,drinks,demo-bosco-alto,Bosco Alto,,,beer,,american,d0|d1,ddh,American IPA,Fixture sintetica v1,identificata,
+2,demo,drinks,demo-sidro-brina,Brina di Mele,,,cider,,secco,c0,,Sidro brut,Fixture sintetica v1,identificata,

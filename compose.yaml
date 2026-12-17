@@ -1,0 +1,30 @@
+# Atlante Birraio · produzione. Il database vive nel volume atlante-data.
+# Caddy (già presente sul VPS) inoltra atlante.sourlemon.cloud a 127.0.0.1:${ATLANTE_PORT}.
+services:
+  atlante:
+    build:
+      context: .
+      args:
+        DATASET_KIND: ${DATASET_KIND:-demo}
+    image: atlante-birraio:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATASET_KIND: ${DATASET_KIND:-demo}
+      DATABASE_PATH: /data/atlante.sqlite
+      BACKUP_DIR: /data/backups
+    volumes:
+      - atlante-data:/data
+    ports:
+      # Solo loopback: il servizio non è esposto direttamente a Internet.
+      - "127.0.0.1:${ATLANTE_PORT:-3000}:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  atlante-data:
