@@ -1,0 +1,369 @@
+{
+  "note": "Proposta di tassonomia per il catalogo reale, usata solo per la classificazione automatica di DATA-01. Va approvata prima dell'importazione.",
+  "taxonomy": [
+    {
+      "id": "ale",
+      "name": "Ale",
+      "parentId": null,
+      "beverageType": "beer"
+    },
+    {
+      "id": "pale-ale",
+      "name": "Pale Ale",
+      "parentId": "ale"
+    },
+    {
+      "id": "ipa",
+      "name": "IPA",
+      "parentId": "ale"
+    },
+    {
+      "id": "american-ipa",
+      "name": "American IPA",
+      "parentId": "ipa"
+    },
+    {
+      "id": "west-coast-ipa",
+      "name": "West Coast IPA",
+      "parentId": "ipa"
+    },
+    {
+      "id": "neipa",
+      "name": "NEIPA",
+      "parentId": "ipa"
+    },
+    {
+      "id": "double-ipa",
+      "name": "Double IPA",
+      "parentId": "ipa"
+    },
+    {
+      "id": "session-ipa",
+      "name": "Session IPA",
+      "parentId": "ipa"
+    },
+    {
+      "id": "english-ipa",
+      "name": "English IPA",
+      "parentId": "ipa"
+    },
+    {
+      "id": "black-ipa",
+      "name": "Black IPA",
+      "parentId": "ipa"
+    },
+    {
+      "id": "stout-porter",
+      "name": "Stout e Porter",
+      "parentId": "ale"
+    },
+    {
+      "id": "stout",
+      "name": "Stout",
+      "parentId": "stout-porter"
+    },
+    {
+      "id": "imperial-stout",
+      "name": "Imperial Stout",
+      "parentId": "stout-porter"
+    },
+    {
+      "id": "porter",
+      "name": "Porter",
+      "parentId": "stout-porter"
+    },
+    {
+      "id": "belghe",
+      "name": "Belghe e d'abbazia",
+      "parentId": "ale"
+    },
+    {
+      "id": "dubbel",
+      "name": "Dubbel",
+      "parentId": "belghe"
+    },
+    {
+      "id": "tripel",
+      "name": "Tripel",
+      "parentId": "belghe"
+    },
+    {
+      "id": "quadrupel",
+      "name": "Quadrupel",
+      "parentId": "belghe"
+    },
+    {
+      "id": "belgian-strong-ale",
+      "name": "Belgian Strong Ale",
+      "parentId": "belghe"
+    },
+    {
+      "id": "saison",
+      "name": "Saison",
+      "parentId": "ale"
+    },
+    {
+      "id": "scotch-ale",
+      "name": "Scotch Ale",
+      "parentId": "ale"
+    },
+    {
+      "id": "barley-wine",
+      "name": "Barley Wine",
+      "parentId": "ale"
+    },
+    {
+      "id": "frumento",
+      "name": "Birre di frumento",
+      "parentId": "ale"
+    },
+    {
+      "id": "weizen",
+      "name": "Weizen",
+      "parentId": "frumento"
+    },
+    {
+      "id": "blanche",
+      "name": "Blanche",
+      "parentId": "frumento"
+    },
+    {
+      "id": "lager",
+      "name": "Lager",
+      "parentId": null,
+      "beverageType": "beer"
+    },
+    {
+      "id": "pils",
+      "name": "Pils",
+      "parentId": "lager"
+    },
+    {
+      "id": "helles",
+      "name": "Helles",
+      "parentId": "lager"
+    },
+    {
+      "id": "keller",
+      "name": "Keller",
+      "parentId": "lager"
+    },
+    {
+      "id": "maerzen",
+      "name": "Märzen",
+      "parentId": "lager"
+    },
+    {
+      "id": "bock",
+      "name": "Bock",
+      "parentId": "lager"
+    },
+    {
+      "id": "doppelbock",
+      "name": "Doppelbock",
+      "parentId": "bock"
+    },
+    {
+      "id": "acide",
+      "name": "Acide e selvagge",
+      "parentId": null,
+      "beverageType": "beer"
+    },
+    {
+      "id": "lambic",
+      "name": "Lambic",
+      "parentId": "acide"
+    },
+    {
+      "id": "gueuze",
+      "name": "Gueuze",
+      "parentId": "lambic"
+    },
+    {
+      "id": "gose",
+      "name": "Gose",
+      "parentId": "acide"
+    },
+    {
+      "id": "berliner-weisse",
+      "name": "Berliner Weisse",
+      "parentId": "acide"
+    },
+    {
+      "id": "sour-ale",
+      "name": "Sour Ale",
+      "parentId": "acide"
+    },
+    {
+      "id": "wild-ale",
+      "name": "Wild Ale",
+      "parentId": "acide"
+    },
+    {
+      "id": "speciali",
+      "name": "Speciali",
+      "parentId": null,
+      "beverageType": "beer"
+    },
+    {
+      "id": "iga",
+      "name": "Italian Grape Ale",
+      "parentId": "speciali"
+    },
+    {
+      "id": "sidri",
+      "name": "Sidri",
+      "parentId": null,
+      "beverageType": "cider"
+    },
+    {
+      "id": "sidro-secco",
+      "name": "Sidro secco",
+      "parentId": "sidri"
+    },
+    {
+      "id": "sidro-dolce",
+      "name": "Sidro dolce",
+      "parentId": "sidri"
+    },
+    {
+      "id": "sidro-rifermentato",
+      "name": "Sidro rifermentato",
+      "parentId": "sidri"
+    }
+  ],
+  "synonyms": [
+    {
+      "alias": "India Pale Ale",
+      "taxonomyId": "ipa"
+    },
+    {
+      "alias": "New England IPA",
+      "taxonomyId": "neipa"
+    },
+    {
+      "alias": "Hazy IPA",
+      "taxonomyId": "neipa"
+    },
+    {
+      "alias": "DIPA",
+      "taxonomyId": "double-ipa"
+    },
+    {
+      "alias": "Imperial IPA",
+      "taxonomyId": "double-ipa"
+    },
+    {
+      "alias": "Imperial-Double IPA",
+      "taxonomyId": "double-ipa"
+    },
+    {
+      "alias": "Imperial Double IPA",
+      "taxonomyId": "double-ipa"
+    },
+    {
+      "alias": "APA",
+      "taxonomyId": "pale-ale"
+    },
+    {
+      "alias": "American Pale Ale",
+      "taxonomyId": "pale-ale"
+    },
+    {
+      "alias": "Russian Imperial Stout",
+      "taxonomyId": "imperial-stout"
+    },
+    {
+      "alias": "Trappista",
+      "taxonomyId": "belghe"
+    },
+    {
+      "alias": "Abbey",
+      "taxonomyId": "belghe"
+    },
+    {
+      "alias": "Quadruple",
+      "taxonomyId": "quadrupel"
+    },
+    {
+      "alias": "Wee Heavy",
+      "taxonomyId": "scotch-ale"
+    },
+    {
+      "alias": "Barleywine",
+      "taxonomyId": "barley-wine"
+    },
+    {
+      "alias": "Weiss",
+      "taxonomyId": "weizen"
+    },
+    {
+      "alias": "Weissbier",
+      "taxonomyId": "weizen"
+    },
+    {
+      "alias": "Hefeweizen",
+      "taxonomyId": "weizen"
+    },
+    {
+      "alias": "Witbier",
+      "taxonomyId": "blanche"
+    },
+    {
+      "alias": "Pilsner",
+      "taxonomyId": "pils"
+    },
+    {
+      "alias": "Pilsener",
+      "taxonomyId": "pils"
+    },
+    {
+      "alias": "Kellerbier",
+      "taxonomyId": "keller"
+    },
+    {
+      "alias": "Marzen",
+      "taxonomyId": "maerzen"
+    },
+    {
+      "alias": "Geuze",
+      "taxonomyId": "gueuze"
+    },
+    {
+      "alias": "Berliner Weiss",
+      "taxonomyId": "berliner-weisse"
+    },
+    {
+      "alias": "Sour",
+      "taxonomyId": "sour-ale"
+    },
+    {
+      "alias": "IGA",
+      "taxonomyId": "iga"
+    },
+    {
+      "alias": "Sidro",
+      "taxonomyId": "sidri"
+    },
+    {
+      "alias": "Cider",
+      "taxonomyId": "sidri"
+    },
+    {
+      "alias": "Cidre",
+      "taxonomyId": "sidri"
+    },
+    {
+      "alias": "Sidra",
+      "taxonomyId": "sidri"
+    },
+    {
+      "alias": "Brut",
+      "taxonomyId": "sidro-secco"
+    },
+    {
+      "alias": "Dry",
+      "taxonomyId": "sidro-secco"
+    }
+  ]
+}
