@@ -1,5 +1,30 @@
-# Design system — proposta v0.1
-Atlante naturalistico contemporaneo, carta avorio, tipografia editoriale, data art. Evitare estetica pub, boccali e decorazioni gratuite. Sfondo #F5F0E6, testo #302820; Ale #98613D, Lager #C5A65B, Acide/miste #718F65, Speciali #9784A3, non classificato #777777. Famiglie e palette provvisorie, da validare con tassonomia. Colori stabili per nodo, sfumature per discendenti, contrasto verificato; etichette e legenda oltre al colore. Titoli serif, interfaccia sans-serif, font di sistema inizialmente. Mobile-first, touch target 44px, breadcrumb, ricerca, filtri comuni, navigazione tastiera e alternativa testuale ai grafici. Animazioni brevi 250–450ms, rispettare prefers-reduced-motion. Live: tipografia leggibile a distanza, transizioni lente, nessuna interazione necessaria. Non codificare colori direttamente nei singoli grafici.
+# Generative Museum · Sprint 01.1
 
-## Mobile-first
-Header e navigazione compatti; shell con 100dvh (fallback 100vh), safe-area-inset, area grafica flex:1 e min-height:0. Etichette adattive, breadcrumb compatto e controlli touch. Celle troppo piccole accessibili anche tramite elenco alternativo; non falsare le proporzioni per ingrandirle.
+Il manifesto cambia composizione a ogni livello. Il nome identifica il territorio, il numero indica le birre distinte, il disegno rende riconoscibile la famiglia anche senza leggere il colore. La superficie è l'unico segnale quantitativo oltre al conteggio.
+
+## Tipografia e impaginazione
+
+Archivo Black maiuscolo per testata, titoli, nomi e numeri. Space Grotesk per navigazione, didascalie e dettagli. Font locali via Fontsource, licenze in public/licenses. Carta #EEEDE5, inchiostro #202020. Rettangoli a spigolo vivo, campiture piatte, intervalli di 2 px sotto i 500 px e 3 px oltre. Niente gradienti, ombre o immagini raster.
+
+La shell usa 100dvh con fallback 100vh e safe area. ResizeObserver misura lo spazio residuo. D3 ricompone le aree su entrambe le dimensioni. Il testo si adatta a larghezza, altezza e lunghezza delle righe. Nelle celle verticali il disegno occupa la fascia fra nome e conteggio. In quelle orizzontali si allinea al bordo inferiore destro.
+
+## Identità visive
+
+La fonte per i temi è src/design/theme.ts. La terza tinta di ogni tema è riservata al testo. I colori della coppia servono per fondo e segno.
+
+| Tema | Fondo | Segno | Motivo | Applicazione demo |
+| --- | --- | --- | --- | --- |
+| Pale Ale & IPA | #D9F46C | #284C39 | Dischi e bolle | Ale, Pale Ale, IPA |
+| Lager | #E9A43A | #FFF0B7 | Sinusoidi | Lager |
+| Ale belghe | #CE503C | #FFC6B1 | Reticolo diagonale | Speciali |
+| Stout & Porter | #332A2C | #F1DBCA | Cerchi concentrici | Stout e Territori inesplorati |
+| Frumento | #D5C9A2 | #73633B | Ellissi radiali | Riservato |
+| Acide | #435AC2 | #B6CBFF | Celle di Voronoi | Acide e miste |
+
+Gli abbinamenti provvisori sono esclusivamente grafici. Il tema segue l'antenato riconosciuto più vicino, escludendo il nome della birra. Nessuna riclassificazione.
+
+## Riutilizzo e movimento
+
+Usare appearance(nodo) e GenerativePattern con motif e seed derivato dall'ID stabile. La composizione SVG resta ripetibile e viene ritagliata al ridimensionamento. phase e density consentono sviluppi futuri pilotati dai dati. Nessun ciclo di animazione permanente. Zoom di 380 ms, 700 ms in Live. Con prefers-reduced-motion le transizioni vengono disattivate.
+
+Conservare etichette, focus visibile, cronologia e pulsanti di almeno 44 px. La vista Elenco permette di raggiungere anche le celle troppo piccole senza alterare la proporzionalità delle superfici.

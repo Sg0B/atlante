@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Hop,
+  Asterisk,
   Map,
   Radio,
   Settings2,
@@ -18,7 +18,8 @@ import "./style.css";
 import { createAtlas, type Branch } from "./engine";
 import { demo } from "./data/demo";
 import { registry } from "./visualizations";
-import { Flora } from "./Flora";
+import { GenerativePattern } from "./design/GenerativePattern";
+import { appearance } from "./design/theme";
 const atlas = createAtlas(demo);
 const route = location.pathname.replace(/\/$/, "");
 const live = route === "/live",
@@ -93,10 +94,11 @@ function App() {
       <header>
         <div className="wrap">
           <a className="brand" href="/">
-            <Hop size={34} />
+            <Asterisk strokeWidth={4} size={34} />
             Atlante Birraio <em>di Giacomo</em>
           </a>
           <nav>
+            <b>Dati demo</b>
             {(
               [
                 ["", "Atlante", Map],
@@ -129,36 +131,29 @@ function App() {
           </article>
         ) : (
           <>
-            <div className="trail">
-              <div>
-                {trail.map((n, i) => (
-                  <span key={n.data.id}>
-                    {i > 0 && <ChevronRight size={14} />}
-                    <button disabled={n === node} onClick={() => open(n)}>
-                      {i ? n.data.name : "Indice"}
-                    </button>
-                  </span>
-                ))}
+            {node.depth > 0 && (
+              <div className="trail">
+                <div>
+                  {trail.map((n, i) => (
+                    <span key={n.data.id}>
+                      {i > 0 && <ChevronRight size={14} />}
+                      <button disabled={n === node} onClick={() => open(n)}>
+                        {i ? n.data.name : "Indice"}
+                      </button>
+                    </span>
+                  ))}
+                </div>
               </div>
-              <b>Dati demo</b>
-            </div>
+            )}{" "}
             <section>
               <div>
                 <h1 ref={heading} tabIndex={-1}>
                   {node.depth ? node.data.name : "Famiglie birrarie"}
                 </h1>
-                {!wide && !beer && (
-                  <p>
-                    {node.depth
-                      ? node.value +
-                        " birre · " +
-                        node.children?.length +
-                        " voci"
-                      : `Esplora ${node.value} birre attraverso ${node.children?.length} territori.`}
-                  </p>
-                )}
+                {!beer && <p>{node.value} birre</p>}{" "}
               </div>
               <aside>
+                {wide && <b>Dati demo</b>}
                 {!beer && (
                   <button
                     aria-label="Elenco"
@@ -183,8 +178,11 @@ function App() {
               key={node.data.id}
             >
               {beer ? (
-                <article className="leaf">
-                  <Flora kind="ale" />
+                <article className="leaf" style={appearance(node).style}>
+                  <GenerativePattern
+                    motif={appearance(node).motif}
+                    seed={node.data.id}
+                  />
                   <small>BIRRA DIMOSTRATIVA</small>
                   <h2>{beer.declaredStyle ?? "Stile da identificare"}</h2>
                   <p>{beer.breweries.join(" × ")}</p>

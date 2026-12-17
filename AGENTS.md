@@ -3,3 +3,6 @@ Leggi docs/PRD.md, DESIGN_SYSTEM.md, VISUALIZATIONS.md e ROADMAP.md prima di imp
 
 ## Mobile-first
 Mobile-first vincolante: implementare e verificare la Treemap portrait a pieno viewport utile prima del desktop. Non usare aspect ratio fisso orizzontale.
+
+## Generative Museum · 01.1
+Seguire docs/DESIGN_SYSTEM.md anche per Live. Riutilizzare src/design/theme.ts e GenerativePattern con seed stabile. Mantenere separati temi e tassonomia. Usare Archivo Black e Space Grotesk locali, superfici piatte e SVG procedurali. Verificare su mobile e desktop gli ingombri di nomi e conteggi, il movimento ridotto e la stabilità del disegno. Conservare le licenze dei font.

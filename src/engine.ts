@@ -1,4 +1,4 @@
-import { hierarchy, color, type HierarchyNode } from "d3";
+import { hierarchy, type HierarchyNode } from "d3";
 export interface Beer {
   id: string;
   name: string;
@@ -13,13 +13,6 @@ export interface Beer {
   availability: boolean | null;
 }
 export const unknown = "Territori inesplorati";
-export const palette: Record<string, string> = {
-  Ale: "#98613D",
-  Lager: "#C5A65B",
-  "Acide e miste": "#718F65",
-  Speciali: "#9784A3",
-  [unknown]: "#777777",
-};
 export interface Entry {
   id: string;
   name: string;
@@ -68,30 +61,5 @@ export function createAtlas(
     review,
     resolve: (id: string) => index.get(id) ?? root,
     path: (n: Branch) => n.ancestors().reverse(),
-  };
-}
-export function appearance(n: Branch) {
-  const family = n.ancestors().find((a) => a.depth === 1)?.data.name ?? unknown;
-  const base = palette[family] ?? palette[unknown];
-  const index = n.parent?.children?.indexOf(n) ?? 0;
-  const shade =
-    n.depth === 1
-      ? base
-      : color(base)!
-          .darker((index % 5) * 0.11 + 0.08)
-          .formatHex();
-  return {
-    shade,
-    light: family === "Lager" && n.depth === 1,
-    kind:
-      family === "Lager"
-        ? "lager"
-        : family === "Ale"
-          ? "ale"
-          : family === unknown
-            ? "scure"
-            : family === "Speciali"
-              ? "special"
-              : "acide",
   };
 }

@@ -1,6 +1,9 @@
 # Roadmap
 ## Sprint 01 — oggi, prototipo
 Scaffold React/Vite/TS, D3, route / /admin /live, registry grafici, motore gerarchico, fixture demo separata, treemap zoomabile, breadcrumb, layout responsive, test conteggi e build. Admin solo placeholder non operativo. Nessuna scrittura pubblica. Live usa treemap con modalità fullscreen. README con comandi locali e limiti. Nessun deploy automatico o modifica VPS.
+## Sprint 01.1 — Generative Museum
+Revisione del frontend con Archivo Black e Space Grotesk, sei temi SVG deterministici, numeri monumentali, griglia a piena superficie e Live coordinato. Conservati i dati e i cinque territori demo. Verificare pattern, rotazione, ingombri e navigazione. Animazione procedurale continua e associazioni definitive alla futura tassonomia rimangono fuori da questo sprint.
+
 ## Sprint 02
 API Node/TS, PostgreSQL, migrazioni, import validato, tassonomia e dataset reale verificati, ricerca e schede, autenticazione admin e CRUD. Test accessi anonimi negati alle scritture.
 ## Sprint 03

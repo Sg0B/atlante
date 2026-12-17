@@ -74,3 +74,49 @@ test("live fullscreen", async ({ page: p }) => {
   await check(p);
   await p.getByLabel("Riduci").click();
 });
+test("pattern e testi entro le celle", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForSelector(".tile");
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [430, 932],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const tiles = [...document.querySelectorAll(".tile")];
+          return (
+            tiles.length === 5 &&
+            tiles.every((tile) => {
+              const box = tile.getBoundingClientRect();
+              const svg = tile
+                .querySelector(".pattern")!
+                .getBoundingClientRect();
+              return (
+                box.right <= innerWidth &&
+                box.bottom <= innerHeight &&
+                box.width >= 44 &&
+                box.height >= 44 &&
+                svg.height > 0 &&
+                [...tile.querySelectorAll("span,strong")].every((label) => {
+                  const r = label.getBoundingClientRect();
+                  return (
+                    label.scrollWidth <= label.clientWidth + 1 &&
+                    r.right <= box.right + 1 &&
+                    r.bottom <= box.bottom + 1 &&
+                    r.top >= box.top - 1
+                  );
+                })
+              );
+            })
+          );
+        }),
+      )
+      .toBe(true);
+  }
+});
