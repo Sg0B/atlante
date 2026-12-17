@@ -1,4 +1,4 @@
-# Atlante Birraio di Giacomo · Sprint 02 · Generative Visualization Engine
+# Atlante Birraio di Giacomo · Sprint 03 · Public Atlas Experience
 
 Prototipo frontend in italiano. Le 46 birre, i birrifici e le collaborazioni di `src/data/demo.json` sono fittizi. La tassonomia è provvisoria. Le aree rappresentano birre distinte, senza indicazioni di vendita o disponibilità.
 
@@ -31,11 +31,23 @@ npm run preview
 
 In alternativa all'installazione di Chromium usare `CHROMIUM_PATH=/usr/bin/chromium npm run e2e` su Linux con Chromium già installato. Playwright avvia Vite sulla porta 5173 o riutilizza il server locale. La build statica finisce in dist. L'anteprima locale di Vite gestisce le route dirette.
 
+## Consultazione pubblica
+
+Su `/` l’Atlante del giorno propone la stessa vista a tutti secondo la data di Roma. Il selettore permette di scegliere una delle cinque viste oppure tornare a Oggi. Su `/live` la vista iniziale rimane Treemap.
+
+La lente cerca nell’intero archivio e raggruppa birrifici, famiglie e stili, birre. Aprendo una voce esclusa dai filtri, la ricerca li azzera. Nella scheda birra si può aprire ciascun birrificio coinvolto. Le schede birrificio elencano sempre tutte le birre associate, incluse le collaborazioni. Il collegamento Google apre una nuova scheda e invia i nomi solo al clic.
+
+Condividi prepara un URL con la vista corrente fissata anche per i giorni successivi. Se la copia automatica è bloccata dal browser, selezionare e copiare il testo. Esempi per il dataset demo
+
+- `/?n=beer%2Fdemo-bosco-alto&view=sunburst` apre la scheda Bosco Alto.
+- `/?maker=d1` apre il birrificio Orto di Carta tramite ID.
+- `/?view=packing&tag=DDH` mostra i cerchi con il filtro DDH.
+
 ## Esplorazione
 
 In basso, Visualizzazione cambia grafico senza perdere il nodo corrente. Filtri combina una ricerca per testo o sinonimo con birrificio, tag e disponibilità. I filtri agiscono sull’intero archivio. Se escludono il nodo selezionato si torna alla radice. Azzera ripristina tutti i record. Il link conserva view, n, q, brewery, tag e stock. Le query sono visibili nella cronologia del browser.
 
-Le cinque viste sono disponibili anche su /live. Vedere [visualizzazioni](docs/VISUALIZATIONS.md), [design](docs/DESIGN_SYSTEM.md) e [contratto JSON](docs/DATASETS.md). Il file esterno si configura con VITE_DATASET_URL in fase di avvio o build. Senza configurazione si carica la demo. Nessun backend, autenticazione, scrittura o rotazione automatica.
+Le cinque viste sono disponibili anche su /live. Vedere [visualizzazioni](docs/VISUALIZATIONS.md), [design](docs/DESIGN_SYSTEM.md) e [contratto JSON](docs/DATASETS.md). Il file esterno si configura con VITE_DATASET_URL in fase di avvio o build. Senza configurazione si carica la demo. Nessun backend, autenticazione, scrittura o rotazione automatica Live.
 
 ## Verifiche e limiti
 

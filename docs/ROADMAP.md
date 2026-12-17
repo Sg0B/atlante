@@ -7,11 +7,13 @@ Revisione del frontend con Archivo Black e Space Grotesk, sei temi SVG determini
 ## Sprint 02 — Generative Visualization Engine
 Cinque viste gerarchiche, selettore accessibile, ricerca e filtri comuni, caricamento JSON validato e documentato. Dataset reale ancora da verificare. Nessuna scrittura o API.
 
-## Sprint 03 — proposte da pianificare
-Rotazione giornaliera e Live, prestazioni con archivi grandi, accessibilità su dispositivi fisici.
+## Sprint 03 — Public Atlas Experience
+Ricerca globale, schede di birra e birrificio, collaborazioni, collegamenti Google, percorso e link condivisibili. Selezione giornaliera deterministica e manuale. Stati vuoti, riferimenti assenti e dati parziali.
+
+Restano da pianificare la playlist Live, prove con grandi archivi e verifiche su dispositivi fisici.
 
 ## Backend — pianificazione da confermare
-API Node/TS, PostgreSQL, migrazioni, import validato, tassonomia e dataset reale verificati, ricerca e schede, autenticazione admin e CRUD. Test accessi anonimi negati alle scritture.
+API Node/TS, PostgreSQL, migrazioni, import validato, tassonomia e dataset reale verificati, autenticazione admin e CRUD. Test accessi anonimi negati alle scritture.
 
 ## Sprint 04
 Docker Compose produzione, Caddy, DNS verificato, backup DB, deploy GitHub Actions con utente dedicato. Possibile anticipare pubblicazione di un prototipo statico esplicitamente demo dopo approvazione. Nessuna credenziale nel repo.

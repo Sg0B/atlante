@@ -30,7 +30,7 @@ for (const [width, height] of [
 ]) {
   test(width + "x" + height, async ({ page: p }) => {
     await p.setViewportSize({ width, height });
-    await p.goto("/");
+    await p.goto("/?view=treemap");
     await check(p);
     await p.locator(".tile").first().click();
     await check(p);
@@ -51,7 +51,7 @@ for (const [width, height] of [
 }
 test("elenco e link diretto con movimento ridotto", async ({ page: p }) => {
   await p.emulateMedia({ reducedMotion: "reduce" });
-  await p.goto("/");
+  await p.goto("/?view=treemap");
   await p.getByLabel("Elenco", { exact: true }).first().click();
   await p.locator("dialog button").last().click();
   await p.reload();
@@ -76,7 +76,7 @@ test("live fullscreen", async ({ page: p }) => {
 });
 test("pattern e testi entro le celle", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/?view=treemap");
   await page.waitForSelector(".tile");
   await page.evaluate(() => document.fonts.ready);
   for (const [width, height] of [

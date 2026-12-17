@@ -45,12 +45,13 @@ export function parseDataset(raw: unknown) {
         style,
         substyle,
         keywords,
+        breweryIds: [...new Set(breweryIds)],
         breweries: [...new Set(breweryIds)].map((id) => brewery(id).name),
         tags: [...new Set(tagIds)].map((id) => tag(id).name),
       };
     },
   );
-  return { kind: data.kind, records };
+  return { kind: data.kind, records, breweries: data.breweries };
 }
 export type Dataset = ReturnType<typeof parseDataset>;
 export async function loadDataset(url?: string): Promise<Dataset> {

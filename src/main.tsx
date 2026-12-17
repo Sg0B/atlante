@@ -8,7 +8,6 @@ import {
   List,
   Maximize2,
   Minimize2,
-  PanelsTopLeft,
   ArrowLeft,
   ChevronRight,
   X,
@@ -20,13 +19,29 @@ import { loadDataset, matches, type Dataset } from "./data/load";
 import { Filters, fields } from "./Filters";
 import { useMemo } from "react";
 import { registry } from "./visualizations";
-import { GenerativePattern } from "./design/GenerativePattern";
-import { appearance } from "./design/theme";
+import { BeerCard, BreweryCard, Share, SearchArchive } from "./Archive";
+import { daily } from "./public";
 
+function shortName(id: string) {
+  return (
+    (
+      { radial: "Radiale", bubbles: "Bolle", packing: "Cerchi" } as Record<
+        string,
+        string
+      >
+    )[id] ?? registry[id].title
+  );
+}
 const route = location.pathname.replace(/\/$/, "");
 const live = route === "/live",
   admin = route === "/admin";
-function App({ records, kind }: Dataset) {
+function App({ records, kind, breweries }: Dataset) {
+  const all = useMemo(() => createAtlas(records), [records]);
+  const [today, refresh] = useState(() => daily(new Date()));
+  useEffect(() => {
+    const timer = setInterval(() => refresh(daily(new Date())), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const [query, update] = useState(location.search);
   const params = new URLSearchParams(query);
   const atlas = useMemo(() => {
@@ -38,9 +53,17 @@ function App({ records, kind }: Dataset) {
   const [origin, anchor] = useState("center");
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const view =
+  const producer = breweries.find((b) => b.id === params.get("maker"));
+  const associated = producer
+    ? records.filter((b) => b.breweryIds.includes(producer.id))
+    : [];
+  const invalid =
+    (!!params.get("maker") && !producer) ||
+    (!!params.get("n") && node === atlas.root && params.get("n") !== "atlas");
+  const manual =
     Object.values(registry).find((v) => v.id === params.get("view")) ??
-    registry.treemap;
+    (live ? registry.treemap : undefined);
+  const view = manual ?? today;
   const beer = node.data.beer;
   const badge = kind === "demo" ? "Dati demo" : "Archivio";
   function navigate(q: URLSearchParams, point = "center") {
@@ -52,11 +75,23 @@ function App({ records, kind }: Dataset) {
     update(location.search);
   }
   function open(n: Branch, point = "center") {
+    params.delete("maker");
     if (n.depth) params.set("n", n.data.id);
     else params.delete("n");
     navigate(params, point);
   }
+  function maker(id: string) {
+    params.delete("n");
+    params.set("maker", id);
+    navigate(params);
+  }
+  function show(n: Branch) {
+    if (!atlas.resolve(n.data.id).depth)
+      fields.forEach((k) => params.delete(k));
+    open(n);
+  }
   function apply(f: FormData) {
+    params.delete("maker");
     for (const key of fields) {
       const value = String(f.get(key) ?? "").trim();
       if (value) params.set(key, value);
@@ -93,7 +128,7 @@ function App({ records, kind }: Dataset) {
     const key = (e: KeyboardEvent) => {
       if (
         e.key === "Escape" &&
-        !dialog.current?.open &&
+        !document.querySelector("dialog[open]") &&
         !document.fullscreenElement
       )
         expand(false);
@@ -154,7 +189,16 @@ function App({ records, kind }: Dataset) {
           </article>
         ) : (
           <>
-            {node.depth > 0 && (
+            {(producer || invalid) && (
+              <div className="trail">
+                <div>
+                  <button onClick={() => open(atlas.root)}>Indice</button>
+                  <ChevronRight size={14} />
+                  {producer ? "Birrificio" : "Link non disponibile"}
+                </div>
+              </div>
+            )}
+            {!producer && !invalid && node.depth > 0 && (
               <div className="trail">
                 <div>
                   {trail.map((n, i) => (
@@ -171,13 +215,26 @@ function App({ records, kind }: Dataset) {
             <section>
               <div>
                 <h1 ref={heading} tabIndex={-1}>
-                  {node.depth ? node.data.name : "Famiglie birrarie"}
+                  {invalid
+                    ? "Voce non disponibile"
+                    : (producer?.name ??
+                      (node.depth ? node.data.name : "Famiglie birrarie"))}
                 </h1>
-                {!beer && <p>{node.value} birre</p>}{" "}
+                {!invalid && !producer && !beer && (
+                  <p>
+                    {node.value} {node.value === 1 ? "birra" : "birre"}
+                  </p>
+                )}{" "}
               </div>
               <aside>
                 {wide && <b>{badge}</b>}
-                {!beer && (
+                <SearchArchive
+                  root={all.root}
+                  breweries={breweries}
+                  open={show}
+                  maker={maker}
+                />
+                {!invalid && !producer && !beer && (
                   <button
                     aria-label="Elenco"
                     className="find"
@@ -198,9 +255,30 @@ function App({ records, kind }: Dataset) {
             <div
               className="scene"
               style={{ transformOrigin: origin }}
-              key={view.id + node.data.id}
+              key={view.id + node.data.id + producer?.id}
             >
-              {!node.value ? (
+              {invalid ? (
+                <div className="empty">
+                  La voce è assente o esclusa dai filtri.
+                  <button
+                    onClick={() =>
+                      navigate(new URLSearchParams({ view: view.id }))
+                    }
+                  >
+                    Torna all’atlante
+                  </button>
+                </div>
+              ) : producer ? (
+                <BreweryCard
+                  maker={producer}
+                  beers={associated}
+                  choose={(id) => show(all.resolve("beer/" + id))}
+                />
+              ) : !records.length ? (
+                <div className="empty">
+                  L’archivio non contiene ancora birre.
+                </div>
+              ) : !node.value ? (
                 <div className="empty">
                   Nessuna birra trovata
                   <button onClick={() => apply(new FormData())}>
@@ -208,26 +286,22 @@ function App({ records, kind }: Dataset) {
                   </button>
                 </div>
               ) : beer ? (
-                <article className="leaf" style={appearance(node).style}>
-                  <GenerativePattern
-                    motif={appearance(node).motif}
-                    seed={node.data.id}
-                  />
-                  <small>
-                    {kind === "demo" ? "BIRRA DIMOSTRATIVA" : "BIRRA"}
-                  </small>
-                  <h2>{beer.declaredStyle ?? "Stile da identificare"}</h2>
-                  <p>
-                    {beer.breweries.join(" × ") || "Birrificio da identificare"}
-                  </p>
-                  <p>{beer.source}</p>
-                </article>
+                <BeerCard node={node} kind={kind} maker={maker} />
               ) : (
                 <view.Component node={node} open={open} />
               )}
             </div>
             <footer>
-              {node.parent ? (
+              {producer || invalid ? (
+                <button
+                  className="back"
+                  aria-label="Torna all’indice"
+                  onClick={() => open(atlas.root)}
+                >
+                  <ArrowLeft size={17} />
+                  <span>Indice</span>
+                </button>
+              ) : node.parent ? (
                 <button
                   className="back"
                   aria-label={"Torna a " + node.parent.data.name}
@@ -243,20 +317,25 @@ function App({ records, kind }: Dataset) {
                 </span>
               )}
               <aside>
+                <Share view={view.id} />
                 <Filters records={records} params={params} apply={apply} />
                 <label className="selector">
-                  <PanelsTopLeft size={17} />
                   <select
                     aria-label="Visualizzazione"
-                    value={view.id}
+                    title={(manual ? "" : "Atlante del giorno · ") + view.title}
+                    value={manual?.id ?? ""}
                     onChange={(e) => {
-                      params.set("view", e.target.value);
+                      if (e.target.value) params.set("view", e.target.value);
+                      else params.delete("view");
                       navigate(params);
                     }}
                   >
+                    {!live && (
+                      <option value="">Oggi · {shortName(today.id)}</option>
+                    )}
                     {Object.values(registry).map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.title}
+                      <option title={v.title} key={v.id} value={v.id}>
+                        {shortName(v.id)}
                       </option>
                     ))}
                   </select>
