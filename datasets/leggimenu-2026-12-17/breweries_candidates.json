@@ -1,0 +1,1427 @@
+{
+  "tool": "atlante DATA-01 leggimenu v1",
+  "extractedAt": "2026-12-17T15:50:35.305Z",
+  "producers": [
+    {
+      "id": "lm-p-alder",
+      "name": "Alder",
+      "type": "brewery",
+      "variants": [
+        "Alder",
+        "ALDER"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 7,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-birracorvetto",
+      "name": "Birra Corvetto",
+      "type": "brewery",
+      "variants": [
+        "Birra Corvetto"
+      ],
+      "evidence": [
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-schlenkerla",
+      "name": "Schlenkerla",
+      "type": "brewery",
+      "variants": [
+        "Schlenkerla"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-elvo",
+      "name": "Elvo",
+      "type": "brewery",
+      "variants": [
+        "Elvo"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-mc77",
+      "name": "Mc 77",
+      "type": "brewery",
+      "variants": [
+        "Mc 77",
+        "MC77"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta",
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 4,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-pohjala",
+      "name": "Pohjala",
+      "type": "brewery",
+      "variants": [
+        "Pohjala",
+        "Põhjala Br"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 29,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-portabruciata",
+      "name": "Porta Bruciata",
+      "type": "brewery",
+      "variants": [
+        "Porta Bruciata",
+        "Birrificio Porta Bruciata",
+        "Birr. Porta Bruciata"
+      ],
+      "evidence": [
+        "separatore",
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 4,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-crak",
+      "name": "Crak",
+      "type": "brewery",
+      "variants": [
+        "Crak"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-wildraccoon",
+      "name": "Wild Raccoon",
+      "type": "brewery",
+      "variants": [
+        "Wild Raccoon"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 8,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-italiano",
+      "name": "Birrificio Italiano",
+      "type": "brewery",
+      "variants": [
+        "Birrificio Italiano"
+      ],
+      "evidence": [
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-misterb",
+      "name": "Mister B",
+      "type": "brewery",
+      "variants": [
+        "Mister B"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 4,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-elvoalder",
+      "name": "Elvo/Alder",
+      "type": "brewery",
+      "variants": [
+        "Elvo/Alder"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-rebels",
+      "name": "Rebel’s",
+      "type": "brewery",
+      "variants": [
+        "Rebel’s"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 4,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-amiata",
+      "name": "Amiata",
+      "type": "brewery",
+      "variants": [
+        "Amiata"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-kashmirfilignanoiserniamolise",
+      "name": "Kashmir Filignano Isernia Molise",
+      "type": "brewery",
+      "variants": [
+        "Kashmir Filignano Isernia Molise"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-balabiott",
+      "name": "Balabiott",
+      "type": "brewery",
+      "variants": [
+        "Balabiott"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-opperbacco",
+      "name": "OpperBacco",
+      "type": "brewery",
+      "variants": [
+        "OpperBacco"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-rituallab",
+      "name": "Ritual Lab",
+      "type": "brewery",
+      "variants": [
+        "Ritual Lab"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 12,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-ader",
+      "name": "ADER",
+      "type": "brewery",
+      "variants": [
+        "ADER"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-mogwai",
+      "name": "Mogwai Beer Company",
+      "type": "brewery",
+      "variants": [
+        "Mogwai Beer Company",
+        "Mogwai Beer Co."
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 6,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-war",
+      "name": "Birrificio War",
+      "type": "brewery",
+      "variants": [
+        "Birrificio War",
+        "Birr. War",
+        "War"
+      ],
+      "evidence": [
+        "etichetta",
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 7,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-reservoirdogs",
+      "name": "Reservoir Dogs",
+      "type": "brewery",
+      "variants": [
+        "Reservoir Dogs"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-sofiaelectric",
+      "name": "Sofia Electric Brewing",
+      "type": "brewery",
+      "variants": [
+        "Sofia Electric Brewing"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-radiocraft",
+      "name": "Radiocraft Br.",
+      "type": "brewery",
+      "variants": [
+        "Radiocraft Br.",
+        "Radiocraft Italy",
+        "Radiocraft"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 6,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-brewski",
+      "name": "Brewski",
+      "type": "brewery",
+      "variants": [
+        "Brewski"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 10,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-eastside",
+      "name": "Eastside Brewing",
+      "type": "brewery",
+      "variants": [
+        "Eastside Brewing",
+        "Eastside",
+        "Eastside Br.",
+        "Eastside Br",
+        "Eastside BW"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 18,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-greenflash",
+      "name": "Green Flash Br",
+      "type": "brewery",
+      "variants": [
+        "Green Flash Br"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-puhaste",
+      "name": "Puhaste Br.",
+      "type": "brewery",
+      "variants": [
+        "Puhaste Br.",
+        "Puhaste Br",
+        "Puhaste Brew",
+        "Puhaste Brewery",
+        "Puhaste"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 22,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-aviator",
+      "name": "Aviator Brewing Company",
+      "type": "brewery",
+      "variants": [
+        "Aviator Brewing Company"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-tilt",
+      "name": "Tilt Brewing",
+      "type": "brewery",
+      "variants": [
+        "Tilt Brewing"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-birradelleremo",
+      "name": "Birra dell'Eremo",
+      "type": "brewery",
+      "variants": [
+        "Birra dell'Eremo"
+      ],
+      "evidence": [
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-brewfist",
+      "name": "Brewfist",
+      "type": "brewery",
+      "variants": [
+        "Brewfist"
+      ],
+      "evidence": [
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-hammer",
+      "name": "Hammer",
+      "type": "brewery",
+      "variants": [
+        "Hammer"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-canediguerra",
+      "name": "Canediguerra",
+      "type": "brewery",
+      "variants": [
+        "Canediguerra"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta",
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 6,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-cadelbrado",
+      "name": "Ca' Del Brado",
+      "type": "brewery",
+      "variants": [
+        "Ca' Del Brado"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 10,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-carlow",
+      "name": "Carlow Brewing Company",
+      "type": "brewery",
+      "variants": [
+        "Carlow Brewing Company"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-galwaybay",
+      "name": "Galway Bay",
+      "type": "brewery",
+      "variants": [
+        "Galway Bay"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-cantillon",
+      "name": "Br Cantillon",
+      "type": "brewery",
+      "variants": [
+        "Br Cantillon",
+        "Br. Cantillon"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 5,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-oconnells",
+      "name": "O'Connell's Brew Co",
+      "type": "brewery",
+      "variants": [
+        "O'Connell's Brew Co"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-tempest",
+      "name": "Tempest Brewing",
+      "type": "brewery",
+      "variants": [
+        "Tempest Brewing"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-barley",
+      "name": "Barley",
+      "type": "brewery",
+      "variants": [
+        "Barley"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 5,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-samuelsmith",
+      "name": "Samuel Smith Br",
+      "type": "brewery",
+      "variants": [
+        "Samuel Smith Br",
+        "Samuel Smith Br."
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 2
+      }
+    },
+    {
+      "id": "lm-p-brasseriedelasenne",
+      "name": "Brasserie de La Senne",
+      "type": "brewery",
+      "variants": [
+        "Brasserie de La Senne"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-marble",
+      "name": "Marble Beers",
+      "type": "brewery",
+      "variants": [
+        "Marble Beers"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-tool",
+      "name": "To Ol",
+      "type": "brewery",
+      "variants": [
+        "To Ol"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-dupont",
+      "name": "Dupont",
+      "type": "brewery",
+      "variants": [
+        "Dupont"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 5,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-liquidaindipendente",
+      "name": "Liquida Birrificio Indipendente",
+      "type": "brewery",
+      "variants": [
+        "Liquida Birrificio Indipendente"
+      ],
+      "evidence": [
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-boia",
+      "name": "Boia Brewing",
+      "type": "brewery",
+      "variants": [
+        "Boia Brewing"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-delabfermentazioni",
+      "name": "De Lab Fermentazioni",
+      "type": "brewery",
+      "variants": [
+        "De Lab Fermentazioni"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 4,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-amager",
+      "name": "Amager",
+      "type": "brewery",
+      "variants": [
+        "Amager"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-menaresta",
+      "name": "Menaresta",
+      "type": "brewery",
+      "variants": [
+        "Menaresta"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 4,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-rodenbach",
+      "name": "Rodenbach",
+      "type": "brewery",
+      "variants": [
+        "Rodenbach"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-brasseriecantillon",
+      "name": "Brasserie Cantillon",
+      "type": "brewery",
+      "variants": [
+        "Brasserie Cantillon"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-hanssensartisanaal",
+      "name": "Hanssens Artisanaal",
+      "type": "brewery",
+      "variants": [
+        "Hanssens Artisanaal"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-lindemans",
+      "name": "Lindemans",
+      "type": "brewery",
+      "variants": [
+        "Lindemans"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 6,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-brasserieboon",
+      "name": "Brasserie Boon",
+      "type": "brewery",
+      "variants": [
+        "Brasserie Boon"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-verhaeghe",
+      "name": "BR. Verhaeghe",
+      "type": "brewery",
+      "variants": [
+        "BR. Verhaeghe"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-vaultcity",
+      "name": "Vault City",
+      "type": "brewery",
+      "variants": [
+        "Vault City"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 11,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-mortsubite",
+      "name": "Mort Subite",
+      "type": "brewery",
+      "variants": [
+        "Mort Subite"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-freelions",
+      "name": "Free Lions Brewery",
+      "type": "brewery",
+      "variants": [
+        "Free Lions Brewery"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-brasseriejukebox",
+      "name": "Brasserie Jukebox",
+      "type": "brewery",
+      "variants": [
+        "Brasserie Jukebox"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-decam",
+      "name": "De Cam",
+      "type": "brewery",
+      "variants": [
+        "De Cam"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-boon",
+      "name": "Br Boon",
+      "type": "brewery",
+      "variants": [
+        "Br Boon",
+        "Br. Boon"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 5,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-tonirustici",
+      "name": "toni rustici",
+      "type": "brewery",
+      "variants": [
+        "toni rustici"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-deranke",
+      "name": "De Ranke",
+      "type": "brewery",
+      "variants": [
+        "De Ranke"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-oudbeersel",
+      "name": "Br Oud Beersel",
+      "type": "brewery",
+      "variants": [
+        "Br Oud Beersel"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-3fonteinen",
+      "name": "3 Fonteinen",
+      "type": "brewery",
+      "variants": [
+        "3 Fonteinen"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-lervigakt",
+      "name": "Lervig Akt",
+      "type": "brewery",
+      "variants": [
+        "Lervig Akt"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-schigibier",
+      "name": "SchigiBier",
+      "type": "brewery",
+      "variants": [
+        "SchigiBier"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 5,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-dedollebrouwers",
+      "name": "De Dolle Brouwers",
+      "type": "brewery",
+      "variants": [
+        "De Dolle Brouwers"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 3,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-abdijstsixtus",
+      "name": "Abdij St. Sixtus",
+      "type": "brewery",
+      "variants": [
+        "Abdij St. Sixtus"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-achel",
+      "name": "Achel",
+      "type": "brewery",
+      "variants": [
+        "Achel"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-decabrouwerij",
+      "name": "Deca Brouwerij",
+      "type": "brewery",
+      "variants": [
+        "Deca Brouwerij"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-mc",
+      "name": "Birrificio Mc",
+      "type": "brewery",
+      "variants": [
+        "Birrificio Mc"
+      ],
+      "evidence": [
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-muttnik",
+      "name": "Muttnik",
+      "type": "brewery",
+      "variants": [
+        "Muttnik"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-birraperugia",
+      "name": "Birra Perugia",
+      "type": "brewery",
+      "variants": [
+        "Birra Perugia"
+      ],
+      "evidence": [
+        "etichetta",
+        "dizionario"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 1
+      }
+    },
+    {
+      "id": "lm-p-kerkom",
+      "name": "Kerkom",
+      "type": "brewery",
+      "variants": [
+        "Kerkom"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-yblon",
+      "name": "Yblon",
+      "type": "brewery",
+      "variants": [
+        "Yblon"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-keychain",
+      "name": "Keychain",
+      "type": "brewery",
+      "variants": [
+        "Keychain"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-eranomele",
+      "name": "Eranomele",
+      "type": "cidery",
+      "variants": [
+        "Eranomele"
+      ],
+      "evidence": [
+        "dizionario",
+        "etichetta",
+        "separatore"
+      ],
+      "drinks": {
+        "beer": 0,
+        "cider": 8
+      }
+    },
+    {
+      "id": "lm-p-henrywestons",
+      "name": "Henry Westons",
+      "type": "cidery",
+      "variants": [
+        "Henry Westons"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 0,
+        "cider": 1
+      }
+    },
+    {
+      "id": "lm-p-macivorscider",
+      "name": "Mac Ivors Cider Company",
+      "type": "cidery",
+      "variants": [
+        "Mac Ivors Cider Company"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 0,
+        "cider": 1
+      }
+    },
+    {
+      "id": "lm-p-dankellys",
+      "name": "Dan Kelly's",
+      "type": "cidery",
+      "variants": [
+        "Dan Kelly's"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 0,
+        "cider": 1
+      }
+    },
+    {
+      "id": "lm-p-baladin",
+      "name": "Baladin",
+      "type": "brewery",
+      "variants": [
+        "Baladin"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-hetnest",
+      "name": "Het Nest",
+      "type": "brewery",
+      "variants": [
+        "Het Nest"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-claterna",
+      "name": "Birr Claterna",
+      "type": "brewery",
+      "variants": [
+        "Birr Claterna"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-brasseriehuyghe",
+      "name": "Brasserie Huyghe",
+      "type": "brewery",
+      "variants": [
+        "Brasserie Huyghe"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 2,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-lervigaktiebryggeri",
+      "name": "Lervig Aktiebryggeri",
+      "type": "brewery",
+      "variants": [
+        "Lervig Aktiebryggeri"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-5050e100venti",
+      "name": "50&50 e 100Venti",
+      "type": "brewery",
+      "variants": [
+        "50&50 e 100Venti"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-gueuzerietilquin",
+      "name": "Gueuzerie Tilquin",
+      "type": "brewery",
+      "variants": [
+        "Gueuzerie Tilquin"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    },
+    {
+      "id": "lm-p-liquida",
+      "name": "Liquida",
+      "type": "brewery",
+      "variants": [
+        "Liquida"
+      ],
+      "evidence": [
+        "etichetta"
+      ],
+      "drinks": {
+        "beer": 1,
+        "cider": 0
+      }
+    }
+  ]
+}

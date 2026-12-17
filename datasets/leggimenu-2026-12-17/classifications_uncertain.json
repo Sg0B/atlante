@@ -1,0 +1,5047 @@
+{
+  "tool": "atlante DATA-01 leggimenu v1",
+  "extractedAt": "2026-12-17T15:50:35.305Z",
+  "total": 242,
+  "records": [
+    {
+      "id": "lm-gasthaus-vollbier",
+      "name": "GASTHAUS Vollbier",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Le Birre della Settimana!"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-so-clinch-2-0",
+      "name": "So Clinch 2.0",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Le Birre della Settimana!"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-united",
+      "name": "UNITED",
+      "beverageType": "beer",
+      "declaredStyle": "DDH WEST COAST IPA",
+      "categories": [
+        "Le Birre della Settimana!"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "west-coast-ipa",
+      "candidates": [
+        {
+          "id": "west-coast-ipa",
+          "path": "Ale / IPA / West Coast IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-dora-birracorvetto",
+      "name": "Dora",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "keller",
+      "candidates": [
+        {
+          "id": "keller",
+          "path": "Lager / Keller"
+        },
+        {
+          "id": "lager",
+          "path": "Lager"
+        },
+        {
+          "id": "pils",
+          "path": "Lager / Pils"
+        }
+      ]
+    },
+    {
+      "id": "lm-marzen-schlenkerla",
+      "name": "Marzen",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "keller",
+      "candidates": [
+        {
+          "id": "keller",
+          "path": "Lager / Keller"
+        },
+        {
+          "id": "lager",
+          "path": "Lager"
+        },
+        {
+          "id": "pils",
+          "path": "Lager / Pils"
+        }
+      ]
+    },
+    {
+      "id": "lm-imbiss-schwarz-alder",
+      "name": "IMBISS Schwarz",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "keller",
+      "candidates": [
+        {
+          "id": "keller",
+          "path": "Lager / Keller"
+        },
+        {
+          "id": "lager",
+          "path": "Lager"
+        },
+        {
+          "id": "pils",
+          "path": "Lager / Pils"
+        }
+      ]
+    },
+    {
+      "id": "lm-schwarz-elvo",
+      "name": "Schwarz",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "keller",
+      "candidates": [
+        {
+          "id": "keller",
+          "path": "Lager / Keller"
+        },
+        {
+          "id": "lager",
+          "path": "Lager"
+        },
+        {
+          "id": "pils",
+          "path": "Lager / Pils"
+        }
+      ]
+    },
+    {
+      "id": "lm-weichsel-schlenkerla",
+      "name": "Weichsel",
+      "beverageType": "beer",
+      "declaredStyle": "Rotbier / Rauchbier Lager Rossa Affumicata Legno Usato Ciliegio Weichsel",
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lager",
+      "candidates": [
+        {
+          "id": "lager",
+          "path": "Lager"
+        }
+      ]
+    },
+    {
+      "id": "lm-drama-tmavy-lezak",
+      "name": "DRAMA Tmavý Ležák",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "keller",
+      "candidates": [
+        {
+          "id": "keller",
+          "path": "Lager / Keller"
+        },
+        {
+          "id": "lager",
+          "path": "Lager"
+        },
+        {
+          "id": "pils",
+          "path": "Lager / Pils"
+        }
+      ]
+    },
+    {
+      "id": "lm-kamenicka-11-czech",
+      "name": "Kamenicka 11 Czech",
+      "beverageType": "beer",
+      "declaredStyle": "Pale Lager",
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lager",
+      "candidates": [
+        {
+          "id": "lager",
+          "path": "Lager"
+        }
+      ]
+    },
+    {
+      "id": "lm-liquid-hbc-1134",
+      "name": "LIQUID HBC 1134",
+      "beverageType": "beer",
+      "declaredStyle": "AMERICAN LAGER",
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lager",
+      "candidates": [
+        {
+          "id": "lager",
+          "path": "Lager"
+        }
+      ]
+    },
+    {
+      "id": "lm-mittelfruh-fresh-hop",
+      "name": "MITTELFRÜH FRESH HOP",
+      "beverageType": "beer",
+      "declaredStyle": "IMPERIAL PILS",
+      "categories": [
+        "Lager | Pils | Keller Bassa Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "pils",
+      "candidates": [
+        {
+          "id": "pils",
+          "path": "Lager / Pils"
+        }
+      ]
+    },
+    {
+      "id": "lm-controfiocco-portabruciata",
+      "name": "Controfiocco",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-kyra",
+      "name": "KYRA",
+      "beverageType": "beer",
+      "declaredStyle": "DDH DIPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "double-ipa",
+      "candidates": [
+        {
+          "id": "double-ipa",
+          "path": "Ale / IPA / Double IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-multipla",
+      "name": "MULTIPLA",
+      "beverageType": "beer",
+      "declaredStyle": "DDH West Coast IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "west-coast-ipa",
+      "candidates": [
+        {
+          "id": "west-coast-ipa",
+          "path": "Ale / IPA / West Coast IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-avant-green",
+      "name": "Avant Green",
+      "beverageType": "beer",
+      "declaredStyle": "non serve a dare un sapore \"cerealicolo\" marcato",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-yoshimura-kashmirfilignanoiserniamolise",
+      "name": "Yoshimura",
+      "beverageType": "beer",
+      "declaredStyle": "Pacific Ipa",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-neipa-birra-new-england-ipa-crak",
+      "name": "Neipa Birra New England IPA",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-john-roda",
+      "name": "John Roda",
+      "beverageType": "beer",
+      "declaredStyle": "Triple Ipa",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-astro-rituallab",
+      "name": "Astro",
+      "beverageType": "beer",
+      "declaredStyle": "Double American Ipa",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "american-ipa",
+      "candidates": [
+        {
+          "id": "american-ipa",
+          "path": "Ale / IPA / American IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-mango-split-rituallab",
+      "name": "Mango split",
+      "beverageType": "beer",
+      "declaredStyle": "Fruit Double IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "double-ipa",
+      "candidates": [
+        {
+          "id": "double-ipa",
+          "path": "Ale / IPA / Double IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-moons-opera",
+      "name": "Moons Opera",
+      "beverageType": "beer",
+      "declaredStyle": "Double NEIPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "neipa",
+      "candidates": [
+        {
+          "id": "neipa",
+          "path": "Ale / IPA / NEIPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-janie-jones",
+      "name": "JANIE JONES",
+      "beverageType": "beer",
+      "declaredStyle": "colore ambrato dorato",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-dr-shultz",
+      "name": "DR SHULTZ",
+      "beverageType": "beer",
+      "declaredStyle": "DDH IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-roadmaster-ader",
+      "name": "ROADMASTER",
+      "beverageType": "beer",
+      "declaredStyle": "DDH American IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "american-ipa",
+      "candidates": [
+        {
+          "id": "american-ipa",
+          "path": "Ale / IPA / American IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-yaki",
+      "name": "Yaki",
+      "beverageType": "beer",
+      "declaredStyle": "DDH IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-hangman",
+      "name": "HANGMAN",
+      "beverageType": "beer",
+      "declaredStyle": "DDH DOUBLE IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "double-ipa",
+      "candidates": [
+        {
+          "id": "double-ipa",
+          "path": "Ale / IPA / Double IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-bullit-opperbacco",
+      "name": "Bullit",
+      "beverageType": "beer",
+      "declaredStyle": "Double Hazy Ipa",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "neipa",
+      "candidates": [
+        {
+          "id": "neipa",
+          "path": "Ale / IPA / NEIPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-try-harder",
+      "name": "Try Harder",
+      "beverageType": "beer",
+      "declaredStyle": "Mountain IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-rituals-ville-rituallab",
+      "name": "Rituals Ville",
+      "beverageType": "beer",
+      "declaredStyle": "Modern IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-river-radiocraft",
+      "name": "River",
+      "beverageType": "beer",
+      "declaredStyle": "New Zealand DIPA Prod: Radiocraft Br. Castelli Romani",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "double-ipa",
+      "candidates": [
+        {
+          "id": "double-ipa",
+          "path": "Ale / IPA / Double IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-dolcita-unlock",
+      "name": "Dolcita Unlock",
+      "beverageType": "beer",
+      "declaredStyle": "Double New England IPA Hazy/Juicy",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "neipa",
+      "candidates": [
+        {
+          "id": "neipa",
+          "path": "Ale / IPA / NEIPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-limoncello-pohjala",
+      "name": "Limoncello",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-buffalo-river",
+      "name": "BUFFALO RIVER",
+      "beverageType": "beer",
+      "declaredStyle": "Australian IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-sipario-portabruciata",
+      "name": "Sipario",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-dream-shake-eastside",
+      "name": "Dream Shake",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-bar-sport",
+      "name": "BAR SPORT",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-ohana",
+      "name": "OHANA",
+      "beverageType": "beer",
+      "declaredStyle": "West Coast Rye IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-motueka",
+      "name": "MOTUEKA",
+      "beverageType": "beer",
+      "declaredStyle": "NEW ZEALAND IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-drumsticks-garage-beer-co",
+      "name": "Drumsticks Garage Beer Co",
+      "beverageType": "beer",
+      "declaredStyle": "Double New England IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "neipa",
+      "candidates": [
+        {
+          "id": "neipa",
+          "path": "Ale / IPA / NEIPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-franceco",
+      "name": "FranCeco",
+      "beverageType": "beer",
+      "declaredStyle": "Session NEIPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "neipa",
+      "candidates": [
+        {
+          "id": "neipa",
+          "path": "Ale / IPA / NEIPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-west-coast-ipa-greenflash",
+      "name": "West Coast IPA",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-triangles",
+      "name": "Triangles",
+      "beverageType": "beer",
+      "declaredStyle": "New England Session IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "session-ipa",
+      "candidates": [
+        {
+          "id": "session-ipa",
+          "path": "Ale / IPA / Session IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-king-lobster-alder",
+      "name": "KING LOBSTER",
+      "beverageType": "beer",
+      "declaredStyle": "Hazy Double IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "double-ipa",
+      "candidates": [
+        {
+          "id": "double-ipa",
+          "path": "Ale / IPA / Double IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-am-i-dreaming-wildraccoon",
+      "name": "Am I Dreaming?",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-drummer-boy-brewski",
+      "name": "Drummer Boy",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-fettuccine-alfredo-war",
+      "name": "Fettuccine Alfredo",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-the-deer-god-wildraccoon",
+      "name": "The Deer God",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-bold-jay",
+      "name": "Bold Jay",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-the-disappearer",
+      "name": "The Disappearer",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-refigter",
+      "name": "Refigter",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-toastmaster",
+      "name": "Toastmaster",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-unlock-eggers-riwaka-mc77",
+      "name": "UNLOCK EGGERS RIWAKA",
+      "beverageType": "beer",
+      "declaredStyle": "DOUBLE HAZY IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "neipa",
+      "candidates": [
+        {
+          "id": "neipa",
+          "path": "Ale / IPA / NEIPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-scary-hop-tilt",
+      "name": "Scary Hop",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "IPA alta fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-spaghetti-western-brewfist",
+      "name": "Spaghetti Western",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "stout-porter",
+      "candidates": [
+        {
+          "id": "stout-porter",
+          "path": "Ale / Stout e Porter"
+        },
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        },
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-marble",
+      "name": "Marble",
+      "beverageType": "beer",
+      "declaredStyle": "Stout ABV",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "stout",
+      "candidates": [
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-silvio-s",
+      "name": "Silvio’s",
+      "beverageType": "beer",
+      "declaredStyle": "OATMEAL STOUT",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "stout",
+      "candidates": [
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-jouluporter-pohjala",
+      "name": "Jouluporter",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-objekt-011-bourbon-b-a-canediguerra",
+      "name": "Objekt 011 Bourbon B.A",
+      "beverageType": "beer",
+      "declaredStyle": "Baltic Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-nitro-carlow",
+      "name": "Nitro",
+      "beverageType": "beer",
+      "declaredStyle": "Irish Dry Stout",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "stout",
+      "candidates": [
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-stille-nacht-reserva-2022",
+      "name": "Stille Nacht RESERVA 2022",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Strong Ale / Wood Aged invecchiata in legno",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "belgian-strong-ale",
+      "candidates": [
+        {
+          "id": "belgian-strong-ale",
+          "path": "Ale / Belghe e d'abbazia / Belgian Strong Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-aecht-urbock-2018-schlenkerla",
+      "name": "Aecht Urbock 2018",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "stout-porter",
+      "candidates": [
+        {
+          "id": "stout-porter",
+          "path": "Ale / Stout e Porter"
+        },
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        },
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-kaja-b-a-pohjala",
+      "name": "Kaja B.A",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-oo-raspberry-pohjala",
+      "name": "Oo Raspberry",
+      "beverageType": "beer",
+      "declaredStyle": "Baltic Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-noidus-puhaste",
+      "name": "Noidus",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-momentum-puhaste",
+      "name": "Momentum",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-cerbero-green-label-cadelbrado",
+      "name": "Cerbero Green Label",
+      "beverageType": "beer",
+      "declaredStyle": "Old Ale",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-glacier-puhaste",
+      "name": "Glacier",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-immesus-puhaste-x-alder-craft-beer",
+      "name": "Immesus Pühaste x Alder Craft Beer",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Stout Barreled / Pastry Stout variant",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "imperial-stout",
+      "candidates": [
+        {
+          "id": "imperial-stout",
+          "path": "Ale / Stout e Porter / Imperial Stout"
+        },
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-vigneronne-cantillon",
+      "name": "Vigneronne",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-irish-chocolate-oconnells",
+      "name": "Irish Chocolate",
+      "beverageType": "beer",
+      "declaredStyle": "Dry Stout",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "stout",
+      "candidates": [
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-ars-obscura-pohjala",
+      "name": "Ars Obscura",
+      "beverageType": "beer",
+      "declaredStyle": "Baltic Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-emberwood-pohjala",
+      "name": "Emberwood",
+      "beverageType": "beer",
+      "declaredStyle": "Porter Grado",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-oo-cassis-pohjala",
+      "name": "Oo Cassis",
+      "beverageType": "beer",
+      "declaredStyle": "Baltic Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-evening-colours-pohjala",
+      "name": "Evening Colours",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-imperial-stout-samuelsmith",
+      "name": "Imperial Stout",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "stout-porter",
+      "candidates": [
+        {
+          "id": "stout-porter",
+          "path": "Ale / Stout e Porter"
+        },
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        },
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-peura-nera",
+      "name": "Peura Nera",
+      "beverageType": "beer",
+      "declaredStyle": "American Imperial Coffee Stout",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "stout",
+      "candidates": [
+        {
+          "id": "stout",
+          "path": "Ale / Stout e Porter / Stout"
+        }
+      ]
+    },
+    {
+      "id": "lm-beyond-void-rye-whiskey-ba-puhaste",
+      "name": "Beyond Void Rye Whiskey BA",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-barrique-noire-pohjala",
+      "name": "Barrique Noire",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial Porter Grado",
+      "categories": [
+        "MEDITAZIONE STOUT E PORTER | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "porter",
+      "candidates": [
+        {
+          "id": "porter",
+          "path": "Ale / Stout e Porter / Porter"
+        }
+      ]
+    },
+    {
+      "id": "lm-eastside-space-girl",
+      "name": "Eastside Space Girl",
+      "beverageType": "beer",
+      "declaredStyle": "American Pale Ale APA",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "pale-ale",
+      "candidates": [
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-fiji-birradelleremo",
+      "name": "Fiji",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-bruxellensis-brasseriedelasenne",
+      "name": "Bruxellensis",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-red-oast-portabruciata",
+      "name": "Red Oast",
+      "beverageType": "beer",
+      "declaredStyle": "Bitter",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-castiglia-birra-al-miele",
+      "name": "CASTIGLIA Birra Al Miele",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-italian-tomato",
+      "name": "Italian Tomato",
+      "beverageType": "beer",
+      "declaredStyle": "Fruit Beer",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-manchester-bitter-marble",
+      "name": "Manchester Bitter",
+      "beverageType": "beer",
+      "declaredStyle": "Bitter",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-house-of-pale-tool",
+      "name": "House Of Pale",
+      "beverageType": "beer",
+      "declaredStyle": "American Pale Ale APA",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "pale-ale",
+      "candidates": [
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-macca-meda-barley",
+      "name": "Macca Meda",
+      "beverageType": "beer",
+      "declaredStyle": "Strong American Amber Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-super-lemon",
+      "name": "Super Lemon",
+      "beverageType": "beer",
+      "declaredStyle": "Ale American Pale Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "pale-ale",
+      "candidates": [
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-crisp",
+      "name": "CRISP",
+      "beverageType": "beer",
+      "declaredStyle": "BELGIAN PALE ALE",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "pale-ale",
+      "candidates": [
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-bauscia-go-home-war",
+      "name": "Bauscia Go Home",
+      "beverageType": "beer",
+      "declaredStyle": "Mild Ale Grado",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-zagara-barley",
+      "name": "Zagara",
+      "beverageType": "beer",
+      "declaredStyle": "Amber Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-trou-normand-calvados-b-a-canediguerra",
+      "name": "Trou Normand Calvados B.A",
+      "beverageType": "beer",
+      "declaredStyle": "Bière de Garde",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-better-call-welly-bitter",
+      "name": "Better Call Welly BITTER",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-mahlzeit-altbier",
+      "name": "Mahlzeit Altbier",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-biolegere-dupont",
+      "name": "Biolegère",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-teardrop-radiocraft",
+      "name": "Teardrop",
+      "beverageType": "beer",
+      "declaredStyle": "Extra Special Bitter ESB",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-tubthumping-radiocraft",
+      "name": "Tubthumping",
+      "beverageType": "beer",
+      "declaredStyle": "Extra Special Bitter ESB",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-irish",
+      "name": "Irish",
+      "beverageType": "beer",
+      "declaredStyle": "Red Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-brussels-calling",
+      "name": "Brussels Calling",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-aria-fritta-canediguerra",
+      "name": "Aria Fritta",
+      "beverageType": "beer",
+      "declaredStyle": "Grisette",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-machine-sacree-mogwai",
+      "name": "Machine Sacrée",
+      "beverageType": "beer",
+      "declaredStyle": "New England Pale Ale NEPA",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "pale-ale",
+      "candidates": [
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-ned-fiandre",
+      "name": "Ned Fiandre",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Golden Ale Grado",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-little-hazy-assassin",
+      "name": "little hazy assassin",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-old-jorge-eastside",
+      "name": "Old Jorge",
+      "beverageType": "beer",
+      "declaredStyle": "Bitter",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-yorkshire-s-best",
+      "name": "Yorkshire s Best",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-taras-boulba",
+      "name": "Taras Boulba",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-ecbert",
+      "name": "Ecbert",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-brea",
+      "name": "Brea",
+      "beverageType": "beer",
+      "declaredStyle": "Golden Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-bier-de-miel-bio-dupont",
+      "name": "Bier de Miel Bio",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-extra-special-marble-marble",
+      "name": "Extra Special Marble",
+      "beverageType": "beer",
+      "declaredStyle": "Extra Special Bitter ESB",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-sciura-honey",
+      "name": "Sciura Honey",
+      "beverageType": "beer",
+      "declaredStyle": "Spice",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-cesira-birracorvetto",
+      "name": "Cesira",
+      "beverageType": "beer",
+      "declaredStyle": "Red Ale",
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-jale-extra-special-bitter",
+      "name": "Jale Extra Special Bitter",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Ale Birre Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-anghela-liquidaindipendente",
+      "name": "Anghela",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Bock Doppelbock"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "doppelbock",
+      "candidates": [
+        {
+          "id": "doppelbock",
+          "path": "Lager / Bock / Doppelbock"
+        },
+        {
+          "id": "bock",
+          "path": "Lager / Bock"
+        }
+      ]
+    },
+    {
+      "id": "lm-bibock",
+      "name": "BIBOCK",
+      "beverageType": "beer",
+      "declaredStyle": "WILD BOCK",
+      "categories": [
+        "Bock Doppelbock"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "bock",
+      "candidates": [
+        {
+          "id": "bock",
+          "path": "Lager / Bock"
+        }
+      ]
+    },
+    {
+      "id": "lm-la-rituallab",
+      "name": "LA",
+      "beverageType": "beer",
+      "declaredStyle": "Trad. Bock",
+      "categories": [
+        "Bock Doppelbock"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "bock",
+      "candidates": [
+        {
+          "id": "bock",
+          "path": "Lager / Bock"
+        }
+      ]
+    },
+    {
+      "id": "lm-1906-red-vintage-alcool",
+      "name": "1906 Red Vintage Alcool",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Bock Doppelbock"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "doppelbock",
+      "candidates": [
+        {
+          "id": "doppelbock",
+          "path": "Lager / Bock / Doppelbock"
+        },
+        {
+          "id": "bock",
+          "path": "Lager / Bock"
+        }
+      ]
+    },
+    {
+      "id": "lm-gabiana-menaresta",
+      "name": "Gabiana",
+      "beverageType": "beer",
+      "declaredStyle": "Heller Bock",
+      "categories": [
+        "Bock Doppelbock"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "bock",
+      "candidates": [
+        {
+          "id": "bock",
+          "path": "Lager / Bock"
+        }
+      ]
+    },
+    {
+      "id": "lm-classic-rodenbach",
+      "name": "Classic",
+      "beverageType": "beer",
+      "declaredStyle": "Sour Red-Brown",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "sour-ale",
+      "candidates": [
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-gueuze-brasseriecantillon",
+      "name": "Gueuze",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-oud-beersel-oude",
+      "name": "Oud Beersel Oude",
+      "beverageType": "beer",
+      "declaredStyle": "Geuze Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-timmermans-faro-lambicus",
+      "name": "Timmermans Faro Lambicus",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        },
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-oude-hanssensartisanaal",
+      "name": "Oude",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-kriek-lindemans",
+      "name": "Kriek",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-kriek-mariage-parfait-brasserieboon",
+      "name": "Kriek Mariage Parfait",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-duchesse-de-bourgogne-verhaeghe",
+      "name": "Duchesse De Bourgogne",
+      "beverageType": "beer",
+      "declaredStyle": "Sour Red-Brown",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "sour-ale",
+      "candidates": [
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-vintage-2020-oak-aged-rodenbach",
+      "name": "Vintage 2020 Oak Aged",
+      "beverageType": "beer",
+      "declaredStyle": "Sour Red-Brown",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "sour-ale",
+      "candidates": [
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-triple-fruited-mango-vaultcity",
+      "name": "Triple Fruited Mango",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-framboise-lindemans",
+      "name": "Framboise",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-kirsiraks-pohjala",
+      "name": "Kirsiraks",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-rose-de-gambrinus",
+      "name": "Rose de Gambrinus",
+      "beverageType": "beer",
+      "declaredStyle": "; Lambic Style",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-juicy-crime-of-passion-mortsubite",
+      "name": "Juicy Crime Of Passion",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-raspberry-vaultcity",
+      "name": "Raspberry",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-the-cherry-of-my-eye-pohjala",
+      "name": "The Cherry Of My Eye",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-cappotto-di-legno-freelions",
+      "name": "Cappotto Di Legno",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-pastryccioni-n-1-misterb",
+      "name": "Pastryccioni n.1",
+      "beverageType": "beer",
+      "declaredStyle": "pastry sour",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "sour-ale",
+      "candidates": [
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-soap-opera-mogwai",
+      "name": "Soap Opera",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-white-velvet-vaultcity",
+      "name": "White Velvet",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-radler-lemon-ginger-vaultcity",
+      "name": "Radler (Lemon & Ginger)",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-fuuria-puhaste",
+      "name": "Fuuria",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-organic-strawberry-samuelsmith",
+      "name": "Organic Strawberry",
+      "beverageType": "beer",
+      "declaredStyle": "Fruitbier",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        },
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-organic-raspberry-samuelsmith",
+      "name": "Organic Raspberry",
+      "beverageType": "beer",
+      "declaredStyle": "Fruitbier",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        },
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-sarts-puhaste",
+      "name": "Sarts",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-phantom-feathers-puhaste",
+      "name": "Phantom Feathers",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-hot-honey-apple-mango-vaultcity",
+      "name": "Hot Honey Apple Mango",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-berry-trifling-vaultcity",
+      "name": "Berry Trifling",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-shot-the-sheriff-brasseriejukebox",
+      "name": "Shot The Sheriff",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-gran-cru-bruocsella",
+      "name": "Gran Cru Bruocsella",
+      "beverageType": "beer",
+      "declaredStyle": "È un Lambic puro e non assemblato unblended",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-strawberry-rhubarb-vaultcity",
+      "name": "Strawberry & Rhubarb",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-kwee-peer-appel-quince-decam",
+      "name": "Kwee-peer-appel-Quince",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-oude-schaarb-kriek-bt-boon",
+      "name": "Oude Schaarb Kriek bt",
+      "beverageType": "beer",
+      "declaredStyle": "Oude Kriek Lambic a fermentazione spontanea con ciliegie",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-sip-sip-nelson-motueka-cadelbrado",
+      "name": "SIP SIP Nelson & Motueka",
+      "beverageType": "beer",
+      "declaredStyle": "Wild Session Ipa",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "session-ipa",
+      "candidates": [
+        {
+          "id": "session-ipa",
+          "path": "Ale / IPA / Session IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-paradise-drift-puhaste",
+      "name": "Paradise Drift",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-framboise-boon",
+      "name": "Framboise",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-sang-bleu-cantillon",
+      "name": "Sang Bleu",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-le-plaisir-cantillon",
+      "name": "Le Plaisir",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-oude-boon",
+      "name": "Oude",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-oude-kriek-boon",
+      "name": "Oude Kriek",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-horal-megablend-2021-boon",
+      "name": "Horal MegaBlend 2021",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-cuvee-deranke",
+      "name": "Cuvée",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-gueuze-extra-hanssensartisanaal",
+      "name": "Gueuze Extra",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-oude-oudbeersel",
+      "name": "Oude",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-berry-strudel-vaultcity",
+      "name": "Berry Strudel",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-ashanti-brasseriecantillon",
+      "name": "Ashanti",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic / Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-abricot-a-l-ancienne",
+      "name": "Abricot a L'ancienne",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        },
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-geuze-a-l-ancienne",
+      "name": "Geuze A L'Ancienne",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        },
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-oude-3fonteinen",
+      "name": "Oude",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-risalamande-vaultcity",
+      "name": "Risalamande",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-tropical-vaultcity",
+      "name": "Tropical",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-passion-tang-lervigakt",
+      "name": "Passion Tang",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-catharina-canediguerra",
+      "name": "Catharina",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-madue-passion-fruit",
+      "name": "Madue Passion Fruit",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-caino-b-a-cherry-adambier-canediguerra",
+      "name": "Caino B.A. Cherry Adambier",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-gueuze-cuvee-rene-lindemans",
+      "name": "Gueuze Cuvee Rene'",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-gueuze-lindemans",
+      "name": "Gueuze",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Gueuze",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "incerta",
+      "basis": "stile",
+      "proposedTaxonomyId": "gueuze",
+      "candidates": [
+        {
+          "id": "gueuze",
+          "path": "Acide e selvagge / Lambic / Gueuze"
+        },
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-cassis-lindemans",
+      "name": "Cassis",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-pecheresse-lindemans",
+      "name": "Pecheresse",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-strawberry-sundae-vaultcity",
+      "name": "Strawberry Sundae",
+      "beverageType": "beer",
+      "declaredStyle": "Sour-Wild Ale",
+      "categories": [
+        "LAMBIC GEUZE SOUR E WILD ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "wild-ale",
+      "candidates": [
+        {
+          "id": "wild-ale",
+          "path": "Acide e selvagge / Wild Ale"
+        },
+        {
+          "id": "sour-ale",
+          "path": "Acide e selvagge / Sour Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-dulle-teve-de-dolle",
+      "name": "Dulle Teve De Dolle",
+      "beverageType": "beer",
+      "declaredStyle": "Abbey Tripel",
+      "categories": [
+        "Abbey Tripel Dubbel e Quadrupe…"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "tripel",
+      "candidates": [
+        {
+          "id": "tripel",
+          "path": "Ale / Belghe e d'abbazia / Tripel"
+        },
+        {
+          "id": "belghe",
+          "path": "Ale / Belghe e d'abbazia"
+        }
+      ]
+    },
+    {
+      "id": "lm-tripla-doppia-eastside",
+      "name": "Tripla Doppia",
+      "beverageType": "beer",
+      "declaredStyle": "Abbey Tripel",
+      "categories": [
+        "Abbey Tripel Dubbel e Quadrupe…"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "tripel",
+      "candidates": [
+        {
+          "id": "tripel",
+          "path": "Ale / Belghe e d'abbazia / Tripel"
+        },
+        {
+          "id": "belghe",
+          "path": "Ale / Belghe e d'abbazia"
+        }
+      ]
+    },
+    {
+      "id": "lm-avec-les-bons-voeux-dupont",
+      "name": "Avec les Bons Voeux",
+      "beverageType": "beer",
+      "declaredStyle": "Abbey Tripel",
+      "categories": [
+        "Abbey Tripel Dubbel e Quadrupe…"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "tripel",
+      "candidates": [
+        {
+          "id": "tripel",
+          "path": "Ale / Belghe e d'abbazia / Tripel"
+        },
+        {
+          "id": "belghe",
+          "path": "Ale / Belghe e d'abbazia"
+        }
+      ]
+    },
+    {
+      "id": "lm-triplon-mogwai",
+      "name": "Triplon",
+      "beverageType": "beer",
+      "declaredStyle": "Abbey Tripel",
+      "categories": [
+        "Abbey Tripel Dubbel e Quadrupe…"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "tripel",
+      "candidates": [
+        {
+          "id": "tripel",
+          "path": "Ale / Belghe e d'abbazia / Tripel"
+        },
+        {
+          "id": "belghe",
+          "path": "Ale / Belghe e d'abbazia"
+        }
+      ]
+    },
+    {
+      "id": "lm-luna-rossa-opperbacco",
+      "name": "LUna Rossa",
+      "beverageType": "beer",
+      "declaredStyle": "Abbey Dubbel",
+      "categories": [
+        "Abbey Tripel Dubbel e Quadrupe…"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "dubbel",
+      "candidates": [
+        {
+          "id": "dubbel",
+          "path": "Ale / Belghe e d'abbazia / Dubbel"
+        },
+        {
+          "id": "belghe",
+          "path": "Ale / Belghe e d'abbazia"
+        }
+      ]
+    },
+    {
+      "id": "lm-dubbel-achel",
+      "name": "Dubbel",
+      "beverageType": "beer",
+      "declaredStyle": "Abbey Dubbel",
+      "categories": [
+        "Abbey Tripel Dubbel e Quadrupe…"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "dubbel",
+      "candidates": [
+        {
+          "id": "dubbel",
+          "path": "Ale / Belghe e d'abbazia / Dubbel"
+        },
+        {
+          "id": "belghe",
+          "path": "Ale / Belghe e d'abbazia"
+        }
+      ]
+    },
+    {
+      "id": "lm-tete-de-mort-amber",
+      "name": "Tete de Mort Amber",
+      "beverageType": "beer",
+      "declaredStyle": "Abbey Tripel",
+      "categories": [
+        "Abbey Tripel Dubbel e Quadrupe…"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "tripel",
+      "candidates": [
+        {
+          "id": "tripel",
+          "path": "Ale / Belghe e d'abbazia / Tripel"
+        },
+        {
+          "id": "belghe",
+          "path": "Ale / Belghe e d'abbazia"
+        }
+      ]
+    },
+    {
+      "id": "lm-ape-regina-d-inverno-dark",
+      "name": "Ape Regina d'Inverno Dark",
+      "beverageType": "beer",
+      "declaredStyle": "Strong Ale",
+      "categories": [
+        "BELGIAN STRONG / SCOTCH / ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-filo-di-scozia",
+      "name": "Filo di Scozia",
+      "beverageType": "beer",
+      "declaredStyle": "Strong Scotch Ale",
+      "categories": [
+        "BELGIAN STRONG / SCOTCH / ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "scotch-ale",
+      "candidates": [
+        {
+          "id": "scotch-ale",
+          "path": "Ale / Scotch Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-moinette-ambree-dupont",
+      "name": "Moinette Ambree",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Strong Golden Ale",
+      "categories": [
+        "BELGIAN STRONG / SCOTCH / ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-snatch",
+      "name": "Snatch",
+      "beverageType": "beer",
+      "declaredStyle": "Strong Ale",
+      "categories": [
+        "BELGIAN STRONG / SCOTCH / ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-oerbier-2024-ferrer-bobbet-priorat-reserva",
+      "name": "Oerbier 2024 Ferrer Bobbet Priorat Reserva",
+      "beverageType": "beer",
+      "declaredStyle": "strong ale",
+      "categories": [
+        "BELGIAN STRONG / SCOTCH / ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-winterfell",
+      "name": "Winterfell",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "BELGIAN STRONG / SCOTCH / ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "scotch-ale",
+      "candidates": [
+        {
+          "id": "scotch-ale",
+          "path": "Ale / Scotch Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-lichtervelds",
+      "name": "Lichtervelds",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Strong Golden Ale",
+      "categories": [
+        "BELGIAN STRONG / SCOTCH / ALE"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-saison-de-dottignes-saison-farmhouse-ale-deranke",
+      "name": "Saison de Dottignes Saison-Farmhouse Ale",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "SEASON Alta Fermantazione"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-tangie-rituallab",
+      "name": "Tangie",
+      "beverageType": "beer",
+      "declaredStyle": "Farmhouse Ale / Saison",
+      "categories": [
+        "SEASON Alta Fermantazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "saison",
+      "candidates": [
+        {
+          "id": "saison",
+          "path": "Ale / Saison"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-de-dolle",
+      "name": "DE DOLLE",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "BIRRE DI NATALE"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-vecchia-lodi",
+      "name": "VECCHIA LODI",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "BARLEY WINE | IGA | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "barley-wine",
+      "candidates": [
+        {
+          "id": "barley-wine",
+          "path": "Ale / Barley Wine"
+        },
+        {
+          "id": "iga",
+          "path": "Speciali / Italian Grape Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-the-sage-of-love-cadelbrado",
+      "name": "The sage of love",
+      "beverageType": "beer",
+      "declaredStyle": "Wild IGA",
+      "categories": [
+        "BARLEY WINE | IGA | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "iga",
+      "candidates": [
+        {
+          "id": "iga",
+          "path": "Speciali / Italian Grape Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-stanislao-barley",
+      "name": "Stanislao",
+      "beverageType": "beer",
+      "declaredStyle": "English Barley Wine",
+      "categories": [
+        "BARLEY WINE | IGA | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "barley-wine",
+      "candidates": [
+        {
+          "id": "barley-wine",
+          "path": "Ale / Barley Wine"
+        }
+      ]
+    },
+    {
+      "id": "lm-golden-promise-barley",
+      "name": "Golden Promise",
+      "beverageType": "beer",
+      "declaredStyle": "English Barley Wine",
+      "categories": [
+        "BARLEY WINE | IGA | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "barley-wine",
+      "candidates": [
+        {
+          "id": "barley-wine",
+          "path": "Ale / Barley Wine"
+        }
+      ]
+    },
+    {
+      "id": "lm-promise-mc77",
+      "name": "Promise",
+      "beverageType": "beer",
+      "declaredStyle": "English Barley Wine Golden",
+      "categories": [
+        "BARLEY WINE | IGA | Alta Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "barley-wine",
+      "candidates": [
+        {
+          "id": "barley-wine",
+          "path": "Ale / Barley Wine"
+        }
+      ]
+    },
+    {
+      "id": "lm-panda-gluten-free",
+      "name": "Panda (gluten free)",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-amen-war",
+      "name": "Amen",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-sunny-side-eastside",
+      "name": "Sunny Side",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-helles-elvo-gluten-free",
+      "name": "Helles Elvo Gluten Free",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-bitterone-strong-bitter-gluten-free-delabfermentazioni",
+      "name": "BitterOne Strong Bitter Gluten Free",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-circle-gluten-free",
+      "name": "Circle Gluten Free",
+      "beverageType": "beer",
+      "declaredStyle": "American lager",
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lager",
+      "candidates": [
+        {
+          "id": "lager",
+          "path": "Lager"
+        }
+      ]
+    },
+    {
+      "id": "lm-belgian-tripel",
+      "name": "BELGIAN TRIPEL",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "nessuna",
+      "basis": null,
+      "proposedTaxonomyId": null,
+      "candidates": []
+    },
+    {
+      "id": "lm-de-bomb-delabfermentazioni",
+      "name": "De Bomb",
+      "beverageType": "beer",
+      "declaredStyle": "DDH Double Ipa",
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "double-ipa",
+      "candidates": [
+        {
+          "id": "double-ipa",
+          "path": "Ale / IPA / Double IPA"
+        },
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-ibis-gluten-free-delabfermentazioni",
+      "name": "Ibis Gluten Free",
+      "beverageType": "beer",
+      "declaredStyle": "Modern Ipa",
+      "categories": [
+        "Birre Senza Glutine"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        }
+      ]
+    },
+    {
+      "id": "lm-henry-westons-british-vintage",
+      "name": "Henry Westons British Vintage",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-sidro-melaebbasta-equilibrato-eranomele",
+      "name": "Sidro Melaebbasta Equilibrato",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-melegnam",
+      "name": "Melegnam",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-vintage-pear-henrywestons",
+      "name": "Vintage Pear",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-sidro-birraperugia",
+      "name": "Sidro",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-granny-smith",
+      "name": "Granny Smith",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-nutria-mannara-eranomele",
+      "name": "Nutria Mannara",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-charlie-the-chimp-eranomele",
+      "name": "Charlie the Chimp",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-ananas-affittasi-eranomele",
+      "name": "Ananas Affittasi",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-spaziotempofunk-eranomele",
+      "name": "Spaziotempofunk",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-pianura-pagana-eranomele",
+      "name": "Pianura Pagana",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Sidro"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-micro-claterna",
+      "name": "Micro",
+      "beverageType": "beer",
+      "declaredStyle": "Dortmunder-Helles",
+      "categories": [
+        "Birre e Sidri Analcolici e Low Alcol"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "helles",
+      "candidates": [
+        {
+          "id": "helles",
+          "path": "Lager / Helles"
+        }
+      ]
+    },
+    {
+      "id": "lm-drinking-in-the-sun-no",
+      "name": "Drinking in the Sun No",
+      "beverageType": "beer",
+      "declaredStyle": "American Wheat Ale birra di frumento di ispirazione americana",
+      "categories": [
+        "Birre e Sidri Analcolici e Low Alcol"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-paranoia-brasseriehuyghe",
+      "name": "Paranoia",
+      "beverageType": "beer",
+      "declaredStyle": "Belgian Ale",
+      "categories": [
+        "Birre e Sidri Analcolici e Low Alcol"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-delirio-brasseriehuyghe",
+      "name": "Delirio",
+      "beverageType": "beer",
+      "declaredStyle": "Blond Ale",
+      "categories": [
+        "Birre e Sidri Analcolici e Low Alcol"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ale",
+      "candidates": [
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-virmalised-0-pohjala",
+      "name": "Virmalised 0",
+      "beverageType": "beer",
+      "declaredStyle": "India Pale Ale IPA",
+      "categories": [
+        "Birre e Sidri Analcolici e Low Alcol"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "ipa",
+      "candidates": [
+        {
+          "id": "ipa",
+          "path": "Ale / IPA"
+        },
+        {
+          "id": "pale-ale",
+          "path": "Ale / Pale Ale"
+        },
+        {
+          "id": "ale",
+          "path": "Ale"
+        }
+      ]
+    },
+    {
+      "id": "lm-cider-alcohol-free-mac-ivors",
+      "name": "Cider Alcohol Free Mac Ivors",
+      "beverageType": "cider",
+      "declaredStyle": null,
+      "categories": [
+        "Birre e Sidri Analcolici e Low Alcol"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "sidri",
+      "candidates": [
+        {
+          "id": "sidri",
+          "path": "Sidri"
+        }
+      ]
+    },
+    {
+      "id": "lm-saaz-limone-e-sale-mc77",
+      "name": "Saaz Limone e Sale",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "berliner-weisse",
+      "candidates": [
+        {
+          "id": "berliner-weisse",
+          "path": "Acide e selvagge / Berliner Weisse"
+        },
+        {
+          "id": "blanche",
+          "path": "Ale / Birre di frumento / Blanche"
+        },
+        {
+          "id": "weizen",
+          "path": "Ale / Birre di frumento / Weizen"
+        },
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-finisterr-italian-white",
+      "name": "FINISTERRÆ ITALIAN WHITE",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "berliner-weisse",
+      "candidates": [
+        {
+          "id": "berliner-weisse",
+          "path": "Acide e selvagge / Berliner Weisse"
+        },
+        {
+          "id": "blanche",
+          "path": "Ale / Birre di frumento / Blanche"
+        },
+        {
+          "id": "weizen",
+          "path": "Ale / Birre di frumento / Weizen"
+        },
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-berliner-weiss-canediguerra",
+      "name": "Berliner Weiss",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "berliner-weisse",
+      "candidates": [
+        {
+          "id": "berliner-weisse",
+          "path": "Acide e selvagge / Berliner Weisse"
+        },
+        {
+          "id": "blanche",
+          "path": "Ale / Birre di frumento / Blanche"
+        },
+        {
+          "id": "weizen",
+          "path": "Ale / Birre di frumento / Weizen"
+        },
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-ocean-radiocraft",
+      "name": "Ocean",
+      "beverageType": "beer",
+      "declaredStyle": "Gose/Grodziskie",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "gose",
+      "candidates": [
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-i-m-a-peach-schigibier",
+      "name": "I'm a Peach",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "berliner-weisse",
+      "candidates": [
+        {
+          "id": "berliner-weisse",
+          "path": "Acide e selvagge / Berliner Weisse"
+        },
+        {
+          "id": "blanche",
+          "path": "Ale / Birre di frumento / Blanche"
+        },
+        {
+          "id": "weizen",
+          "path": "Ale / Birre di frumento / Weizen"
+        },
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-purple-palms",
+      "name": "Purple Palms",
+      "beverageType": "beer",
+      "declaredStyle": "GOSE PROFUMO: FRUTTI SCURI INTENSI",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "gose",
+      "candidates": [
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-mayahuel-reservoirdogs",
+      "name": "Mayahuel",
+      "beverageType": "beer",
+      "declaredStyle": "Gose/Grodziskie",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "gose",
+      "candidates": [
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-blanche-rouge-gluten-free-lattine-blanche-de-lab",
+      "name": "Blanche Rouge Gluten Free Lattine Blanche De Lab Fermentazioni Rouge Gluten Free",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "berliner-weisse",
+      "candidates": [
+        {
+          "id": "berliner-weisse",
+          "path": "Acide e selvagge / Berliner Weisse"
+        },
+        {
+          "id": "blanche",
+          "path": "Ale / Birre di frumento / Blanche"
+        },
+        {
+          "id": "weizen",
+          "path": "Ale / Birre di frumento / Weizen"
+        },
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-boschetto-misterb",
+      "name": "Boschetto",
+      "beverageType": "beer",
+      "declaredStyle": "Imperial gose",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "gose",
+      "candidates": [
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-nascetta-gluten-freelatt",
+      "name": "Nascetta Gluten FreeLatt",
+      "beverageType": "beer",
+      "declaredStyle": null,
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "berliner-weisse",
+      "candidates": [
+        {
+          "id": "berliner-weisse",
+          "path": "Acide e selvagge / Berliner Weisse"
+        },
+        {
+          "id": "blanche",
+          "path": "Ale / Birre di frumento / Blanche"
+        },
+        {
+          "id": "weizen",
+          "path": "Ale / Birre di frumento / Weizen"
+        },
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-tropical-squeezy-gluten-free",
+      "name": "Tropical Squeezy Gluten Free",
+      "beverageType": "beer",
+      "declaredStyle": "Modern Gose",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "gose",
+      "candidates": [
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-zena-cadelbrado",
+      "name": "Zena",
+      "beverageType": "beer",
+      "declaredStyle": "Gose/Grodziskie",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "gose",
+      "candidates": [
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-speed-limits-50-120-5050e100venti",
+      "name": "SPEED LIMITS 50 120",
+      "beverageType": "beer",
+      "declaredStyle": "FRUIT GOSE",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "gose",
+      "candidates": [
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    },
+    {
+      "id": "lm-oude-rhubarbe-a-l-ancienne-gueuzerietilquin",
+      "name": "Oude Rhubarbe A' L'Ancienne",
+      "beverageType": "beer",
+      "declaredStyle": "Lambic-Fruit",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "stile",
+      "proposedTaxonomyId": "lambic",
+      "candidates": [
+        {
+          "id": "lambic",
+          "path": "Acide e selvagge / Lambic"
+        }
+      ]
+    },
+    {
+      "id": "lm-blanche-alle-pesche-miele-e-buccia-d-arancia",
+      "name": "Blanche alle pesche, miele e buccia d’arancia",
+      "beverageType": "beer",
+      "declaredStyle": "scorza d’arancia amara e coriandolo",
+      "categories": [
+        "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione"
+      ],
+      "confidence": "probabile",
+      "basis": "categoria",
+      "proposedTaxonomyId": "berliner-weisse",
+      "candidates": [
+        {
+          "id": "berliner-weisse",
+          "path": "Acide e selvagge / Berliner Weisse"
+        },
+        {
+          "id": "blanche",
+          "path": "Ale / Birre di frumento / Blanche"
+        },
+        {
+          "id": "weizen",
+          "path": "Ale / Birre di frumento / Weizen"
+        },
+        {
+          "id": "gose",
+          "path": "Acide e selvagge / Gose"
+        }
+      ]
+    }
+  ]
+}

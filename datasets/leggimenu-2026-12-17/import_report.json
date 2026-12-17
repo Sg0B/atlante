@@ -1,0 +1,362 @@
+{
+  "tool": "atlante DATA-01 leggimenu v1",
+  "extractedAt": "2026-12-17T15:50:35.305Z",
+  "source": "https://www.leggimenu.it/menu/dagiacomocraftbeer",
+  "categories": {
+    "read": [
+      {
+        "id": "167373",
+        "name": "Le Birre della Settimana!",
+        "scope": "beer",
+        "items": 4,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163780",
+        "name": "Lager | Pils | Keller Bassa Fermantazione",
+        "scope": "beer",
+        "items": 16,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163787",
+        "name": "IPA alta fermentazione",
+        "scope": "beer",
+        "items": 117,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163785",
+        "name": "MEDITAZIONE STOUT E PORTER | Alta Fermentazione",
+        "scope": "beer",
+        "items": 74,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163827",
+        "name": "Ale Birre Alta Fermentazione",
+        "scope": "beer",
+        "items": 45,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163789",
+        "name": "Bock Doppelbock",
+        "scope": "beer",
+        "items": 15,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "184245",
+        "name": "LAMBIC GEUZE SOUR E WILD ALE",
+        "scope": "beer",
+        "items": 85,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163837",
+        "name": "Abbey Tripel Dubbel e Quadrupe…",
+        "scope": "beer",
+        "items": 14,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "176416",
+        "name": "BELGIAN STRONG / SCOTCH / ALE",
+        "scope": "beer",
+        "items": 18,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "179158",
+        "name": "SEASON Alta Fermantazione",
+        "scope": "beer",
+        "items": 6,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "220332",
+        "name": "BIRRE DI NATALE",
+        "scope": "beer",
+        "items": 4,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "178354",
+        "name": "BARLEY WINE | IGA | Alta Fermentazione",
+        "scope": "beer",
+        "items": 7,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163791",
+        "name": "Birre Senza Glutine",
+        "scope": "beer",
+        "items": 22,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163840",
+        "name": "Sidro",
+        "scope": "cider",
+        "items": 22,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "204269",
+        "name": "Birre e Sidri Analcolici e Low Alcol",
+        "scope": "mixed",
+        "items": 18,
+        "strategy": "card-voce"
+      },
+      {
+        "id": "163788",
+        "name": "Blanche | Gose | Weiss I Berliner Weiss Bassa Fermentazione",
+        "scope": "beer",
+        "items": 41,
+        "strategy": "card-voce"
+      }
+    ],
+    "excluded": [
+      {
+        "id": "163795",
+        "name": "Vino e Bollicine",
+        "reason": "vino"
+      },
+      {
+        "id": "165327",
+        "name": "Specialità Gastronomiche Fiorentine",
+        "reason": "alimenti"
+      },
+      {
+        "id": "163781",
+        "name": "Snack",
+        "reason": "alimenti"
+      },
+      {
+        "id": "163782",
+        "name": "Bevande Analcoliche",
+        "reason": "altre bevande"
+      }
+    ],
+    "missingPages": []
+  },
+  "records": {
+    "raw": 508,
+    "omittedDetailLines": 1531,
+    "discarded": 2,
+    "exactDuplicatesMerged": 8
+  },
+  "candidates": {
+    "beer": 475,
+    "cider": 23,
+    "reviewRequired": {
+      "beer": 393,
+      "cider": 21
+    },
+    "status": {
+      "identificata": 286,
+      "parziale": 182,
+      "da identificare": 30
+    },
+    "classification": {
+      "nessuna": 8,
+      "probabile": 222,
+      "certa": 256,
+      "incerta": 12
+    }
+  },
+  "producers": {
+    "brewery": 87,
+    "cidery": 4,
+    "withVariants": [
+      {
+        "id": "lm-p-alder",
+        "variants": [
+          "Alder",
+          "ALDER"
+        ]
+      },
+      {
+        "id": "lm-p-mc77",
+        "variants": [
+          "Mc 77",
+          "MC77"
+        ]
+      },
+      {
+        "id": "lm-p-pohjala",
+        "variants": [
+          "Pohjala",
+          "Põhjala Br"
+        ]
+      },
+      {
+        "id": "lm-p-portabruciata",
+        "variants": [
+          "Porta Bruciata",
+          "Birrificio Porta Bruciata",
+          "Birr. Porta Bruciata"
+        ]
+      },
+      {
+        "id": "lm-p-mogwai",
+        "variants": [
+          "Mogwai Beer Company",
+          "Mogwai Beer Co."
+        ]
+      },
+      {
+        "id": "lm-p-war",
+        "variants": [
+          "Birrificio War",
+          "Birr. War",
+          "War"
+        ]
+      },
+      {
+        "id": "lm-p-radiocraft",
+        "variants": [
+          "Radiocraft Br.",
+          "Radiocraft Italy",
+          "Radiocraft"
+        ]
+      },
+      {
+        "id": "lm-p-eastside",
+        "variants": [
+          "Eastside Brewing",
+          "Eastside",
+          "Eastside Br.",
+          "Eastside Br",
+          "Eastside BW"
+        ]
+      },
+      {
+        "id": "lm-p-puhaste",
+        "variants": [
+          "Puhaste Br.",
+          "Puhaste Br",
+          "Puhaste Brew",
+          "Puhaste Brewery",
+          "Puhaste"
+        ]
+      },
+      {
+        "id": "lm-p-cantillon",
+        "variants": [
+          "Br Cantillon",
+          "Br. Cantillon"
+        ]
+      },
+      {
+        "id": "lm-p-samuelsmith",
+        "variants": [
+          "Samuel Smith Br",
+          "Samuel Smith Br."
+        ]
+      },
+      {
+        "id": "lm-p-boon",
+        "variants": [
+          "Br Boon",
+          "Br. Boon"
+        ]
+      }
+    ]
+  },
+  "possibleDuplicates": [
+    {
+      "name": "astro",
+      "ids": [
+        "lm-astro-rituallab",
+        "lm-astro"
+      ]
+    },
+    {
+      "name": "woodburn",
+      "ids": [
+        "lm-woodburn-alder",
+        "lm-woodburn"
+      ]
+    },
+    {
+      "name": "tropical",
+      "ids": [
+        "lm-tropical",
+        "lm-tropical-vaultcity"
+      ]
+    },
+    {
+      "name": "marble",
+      "ids": [
+        "lm-marble",
+        "lm-marble-pohjala"
+      ]
+    },
+    {
+      "name": "nitro",
+      "ids": [
+        "lm-nitro",
+        "lm-nitro-carlow"
+      ]
+    },
+    {
+      "name": "gueuze",
+      "ids": [
+        "lm-gueuze-brasseriecantillon",
+        "lm-gueuze-lindemans"
+      ]
+    },
+    {
+      "name": "oude",
+      "ids": [
+        "lm-oude-hanssensartisanaal",
+        "lm-oude-boon",
+        "lm-oude-oudbeersel",
+        "lm-oude-3fonteinen"
+      ]
+    },
+    {
+      "name": "kriek",
+      "ids": [
+        "lm-kriek-lindemans",
+        "lm-kriek-cantillon"
+      ]
+    },
+    {
+      "name": "framboise",
+      "ids": [
+        "lm-framboise-lindemans",
+        "lm-framboise-boon"
+      ]
+    }
+  ],
+  "reviewReasons": {
+    "riga tecnica (lotto o scadenza), non una bevanda": 1,
+    "bevanda esclusa (né birra né sidro)": 1,
+    "produttore non indicato": 186,
+    "stile non indicato": 56,
+    "classificazione assente": 8,
+    "nome forse con residui di formato o stile": 61,
+    "stile dedotto dal testo (nome)": 189,
+    "classificazione probabile": 159,
+    "produttore dedotto (separatore), non etichettato": 15,
+    "classificazione probabile (dalla categoria)": 63,
+    "produttore dedotto (dizionario), non etichettato": 75,
+    "produttore forse con residui o più produttori in un campo": 4,
+    "collaborazione": 17,
+    "stesso nome di un'altra voce con produttore diverso": 20,
+    "produttore con birre e sidri": 7,
+    "classificazione incerta": 12,
+    "stili diversi tra le occorrenze": 1,
+    "stile dedotto dal testo (dettagli)": 1
+  },
+  "archiveValidation": {
+    "valid": true,
+    "drinks": 498,
+    "withoutName": 0
+  },
+  "availability": "non assegnata: tutte le voci hanno availability null",
+  "imported": false
+}
