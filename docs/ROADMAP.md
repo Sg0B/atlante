@@ -41,3 +41,7 @@ L'Atlante include birre e sidri; esclusi vini, distillati, cocktail e altre beva
 ## Sprint 06 — Persistent Data Layer
 
 Server Fastify e SQLite con migrazioni versionate, API pubbliche in sola lettura (/api/health, /api/dataset), API amministrative con sessioni lato server, import transazionale idempotente con validazione e revisione dei duplicati, backup e ripristino coerenti, Dockerfile, Compose e guida di installazione. Il frontend legge /api/dataset e Live lo aggiorna periodicamente. Il Laboratorio Birraio invia l'archivio verificato al server dopo accesso, simulazione e conferma. Vedere [backend](BACKEND.md) e [installazione](DEPLOY.md). Nessuna modifica al VPS.
+
+## Sprint 07 — Laboratorio Birraio
+
+Area privata /admin mobile-first con accesso, inserimento rapido (bevanda, nome, produttore, stile), autocompletamento, classificazione automatica tramite tassonomia e sinonimi, coda Da rivedere, modifica delle voci, disponibilità facoltativa, import JSON e CSV con anteprima e salvataggio, duplicati segnalati, esportazione JSON e CSV v2, storico importazioni. Nessuna cancellazione, nessun prezzo, quantità, recensione o magazzino, nessun servizio AI. Restano da fare: gestione di tag e sinonimi da interfaccia, unione assistita dei duplicati, prove su telefoni fisici.

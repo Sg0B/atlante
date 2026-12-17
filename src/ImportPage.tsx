@@ -26,7 +26,14 @@ function Report({ title, items }: { title: string; items: string[] }) {
     </div>
   );
 }
-export function ImportPage() {
+export function ImportPage({
+  embedded = false,
+  saved,
+}: {
+  /** Dentro il Laboratorio: senza titolo né ritorno, e aggiorna l'archivio dopo il salvataggio. */
+  embedded?: boolean;
+  saved?: () => void;
+} = {}) {
   const [result, set] = useState<Preview>();
   const [busy, reading] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -64,8 +71,8 @@ export function ImportPage() {
   }
   return (
     <main className="importer">
-      <a href="/admin">← Laboratorio Birraio</a>
-      <h1>Importa archivio</h1>
+      {!embedded && <a href="/admin">← Laboratorio Birraio</a>}
+      {embedded ? <h2>Importa archivio</h2> : <h1>Importa archivio</h1>}
       <p>Verifica locale · JSON o CSV UTF-8 · versione 1</p>
       <p>
         La verifica avviene nel browser. Il file arriva al server solo dopo
@@ -120,7 +127,7 @@ export function ImportPage() {
               <button className="active" onClick={download}>
                 Conferma e scarica JSON
               </button>
-              <ServerImport file={data} />
+              <ServerImport file={data} saved={saved} />
             </>
           )}
           <button

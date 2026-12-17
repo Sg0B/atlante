@@ -53,7 +53,13 @@ function Summary({ report }: { report: ImportReport }) {
  * Salvataggio nel database tramite le API amministrative.
  * Nessuna richiesta parte finché l'utente non sceglie di accedere.
  */
-export function ServerImport({ file }: { file: ArchiveFile }) {
+export function ServerImport({
+  file,
+  saved: done,
+}: {
+  file: ArchiveFile;
+  saved?: () => void;
+}) {
   const [user, setUser] = useState<string | null>();
   const [opened, open] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -150,6 +156,7 @@ export function ServerImport({ file }: { file: ArchiveFile }) {
                   if (r) {
                     save(r);
                     simulate(undefined);
+                    done?.();
                   }
                 }}
               >

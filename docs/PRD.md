@@ -5,7 +5,7 @@ Archivio culturale delle birre e dei sidri passati dal chiosco, esplorabile come
 
 ## Esperienze
 - `/`: atlante pubblico, senza login, treemap gerarchica, ricerca, filtri, schede birra e birrificio, link condivisibili e visualizzazione del giorno.
-- `/admin`: Laboratorio Birraio, accesso autenticato per Giacomo e Marco; inserimento, correzione, import CSV/JSON, disponibilità manuale. Nessuna registrazione pubblica.
+- `/admin`: Laboratorio Birraio, accesso autenticato per Giacomo e Marco, pensato per lo smartphone; inserimento rapido di birre e sidri, autocompletamento di produttori e stili, classificazione automatica con revisione manuale delle incertezze, modifica, disponibilità facoltativa, import CSV/JSON con anteprima, duplicati, esportazione e storico importazioni. Nessuna registrazione pubblica, nessuna cancellazione delle voci storiche, nessun servizio AI a pagamento.
 - `/live`: installazione fullscreen pubblica, rotazione configurabile delle visualizzazioni (default 60 secondi), senza comandi amministrativi; adattamento a monitor 16:9.
 
 ## Dati

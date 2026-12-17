@@ -6,7 +6,8 @@ test-results/
 private-data/
 public/archivio.json
 build/
-data/
+/data/
 *.sqlite
 *.sqlite-*
 !.env.example
+.e2e-data/

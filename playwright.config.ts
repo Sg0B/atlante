@@ -1,13 +1,34 @@
 import { defineConfig } from "@playwright/test";
+// Backend reale per i test del Laboratorio: database usa e getta in .e2e-data, utente di prova.
+const api = {
+  DATABASE_PATH: ".e2e-data/atlante.sqlite",
+  BACKUP_DIR: ".e2e-data/backups",
+  PORT: "3100",
+  COOKIE_SECURE: "false",
+  LOG_LEVEL: "warn",
+  ATLANTE_PASSWORD: "password-e2e-di-prova",
+  // Ogni test sbaglia una volta di proposito: alziamo il limite solo per la suite.
+  LOGIN_RATE_LIMIT: "30",
+};
 export default defineConfig({
   testDir: "e2e",
   use: {
     baseURL: "http://localhost:5173",
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
-  webServer: {
-    command: "npm run dev -- --strictPort",
-    url: "http://localhost:5173",
-    reuseExistingServer: true,
-  },
+  webServer: [
+    {
+      command:
+        "npm run build:server && rm -rf .e2e-data && node build/server/cli.js import src/data/demo.json && node build/server/cli.js user:set e2e && node build/server/index.js",
+      url: "http://127.0.0.1:3100/api/health",
+      env: api,
+      reuseExistingServer: false,
+    },
+    {
+      command: "npm run dev -- --strictPort",
+      url: "http://localhost:5173",
+      env: { ATLANTE_API: "http://127.0.0.1:3100" },
+      reuseExistingServer: true,
+    },
+  ],
 });

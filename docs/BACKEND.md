@@ -15,12 +15,13 @@ Node.js 24, TypeScript, Fastify 5 e SQLite (better-sqlite3) in un unico processo
 
 ## Modello dati
 
-Schema versione 1 (migrazione `catalogo birre e sidri, utenti e sessioni`). Tabelle `STRICT` con vincoli `CHECK`.
+Schema versione 2: migrazione 1 `catalogo birre e sidri, utenti e sessioni`, migrazione 2 `laboratorio: stato della classificazione`. Tabelle `STRICT` con vincoli `CHECK`.
 
 - `producers` con `producer_type` brewery oppure cidery. Un produttore può comparire su birre e sidri.
 - `taxonomy_nodes` con `beverage_type` obbligatorio sulle radici e nullo sui discendenti. Birre e sidri hanno tassonomie autonome.
 - `drinks` con `beverage_type` beer oppure cider. Nessun'altra bevanda è accettata, nemmeno con scritture SQL dirette.
 - `drink_producers` e `drink_tags` conservano l'ordine (`position`). `synonyms`, `tags`.
+- `drinks.classification` (migrazione 2): automatica, confermata o da_rivedere. Resta nell'area admin e non entra nel contratto pubblico.
 - `users`, `sessions` (solo hash SHA-256 del token), `import_runs` (resoconto di ogni import), `meta` (tipo di archivio e revisione), `schema_migrations`.
 
 Le migrazioni già rilasciate non si modificano: aggiungere una nuova voce con versione successiva in server/migrations.ts. Un database più recente del codice blocca l'avvio.
@@ -45,6 +46,11 @@ Amministrative, tutte sotto /api/admin e protette da sessione lato server:
 | POST /api/admin/import | Import transazionale di un archivio v1 o v2 |
 | PATCH /api/admin/drinks/:id | Disponibilità manuale true, false o null |
 | POST /api/admin/backup | Backup coerente nel volume |
+| GET /api/admin/catalog | Archivio v2 più lo stato di classificazione di ogni voce (Sprint 07) |
+| POST /api/admin/drinks | Inserimento rapido. 409 con l'elenco dei possibili duplicati, salvo `force: true` |
+| PUT /api/admin/drinks/:id | Modifica di una voce esistente. Nessuna route DELETE |
+| GET /api/admin/imports | Storico degli import confermati |
+| GET /api/admin/export?format=json\|csv | Esportazione completa nel contratto v2, come allegato |
 
 Qualunque scrittura senza sessione valida riceve 401. Le scritture accettano solo `application/json` e rifiutano un'intestazione Origin diversa da PUBLIC_ORIGIN (403). Il cookie `atlante_session` è HttpOnly, SameSite=Strict, Secure in produzione e limitato a /api/admin. Le risposte amministrative non vanno in cache. Password e cookie sono esclusi dai log.
 
@@ -110,3 +116,11 @@ VITE_DATASET_URL=/api/dataset npm run dev  # Vite inoltra /api al server
 ```
 
 `npm test` include i test del server: migrazioni, round trip del contratto, idempotenza, rollback, duplicati, separazione demo e catalogo, scritture anonime negate, CSRF, limite tentativi, sessioni, backup e ripristino, sidri.
+
+## Laboratorio Birraio · Sprint 07
+
+La classificazione automatica (src/data/classify.ts) usa solo tassonomia e sinonimi della stessa bevanda, senza servizi esterni. Normalizza accenti, maiuscole e punteggiatura. Una corrispondenza esatta e univoca è certa. Un termine contenuto come parole intere è probabile: vince il più lungo, poi il più profondo. Più nodi equivalenti sono incerti. Il server accetta `automatica` solo se il dizionario dà lo stesso esito certo, altrimenti salva `da_rivedere`. Una scelta umana o un import salvano `confermata`.
+
+L'inserimento rapido riceve bevanda, nome, nomi dei produttori e stile dichiarato. Un produttore viene riconosciuto per nome normalizzato oppure creato come birrificio o produttore di sidro secondo la bevanda. ID generati dal nome, unici, mai con i prefissi riservati demo- e synthetic-. La fonte registrata è `Inserimento manuale · Laboratorio Birraio · data`, senza nome utente perché è pubblica. Lo stato è identificata con produttore e stile, altrimenti parziale. Ogni scrittura rivalida l'intero archivio nella stessa transazione.
+
+I test e2e del Laboratorio (e2e/lab.spec.ts) usano un backend reale avviato da playwright.config.ts sulla porta 3100 con database usa e getta in .e2e-data e un utente di prova. In sviluppo il proxy di Vite mantiene l'Host del browser: ATLANTE_API cambia il server di destinazione.

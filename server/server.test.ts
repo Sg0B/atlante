@@ -49,7 +49,7 @@ async function login(app: Awaited<ReturnType<typeof buildApp>>) {
 }
 
 test("migrazioni versionate e idempotenti", () => {
-  expect(schemaVersion(db)).toBe(1);
+  expect(schemaVersion(db)).toBe(2);
   expect(migrate(db)).toEqual([]);
   expect(() => migrate(db, [])).toThrow(/più recente del codice/);
 });
@@ -178,7 +178,7 @@ test("API pubbliche: health e dataset con ETag", async () => {
   const app = await buildApp(db, config());
   importDataset(db, raw);
   const health = await app.inject("/api/health");
-  expect(health.json()).toMatchObject({ status: "ok", schema: 1 });
+  expect(health.json()).toMatchObject({ status: "ok", schema: 2 });
   const res = await app.inject("/api/dataset");
   expect(res.json()).toEqual(raw);
   const etag = res.headers.etag as string;
@@ -313,7 +313,7 @@ test("cambio password invalida le sessioni", async () => {
 test("backup coerente e ripristino", async () => {
   importDataset(db, raw);
   const file = await backupDatabase(db, config().BACKUP_DIR);
-  expect(verifyBackup(file)).toEqual({ version: 1, drinks: 50 });
+  expect(verifyBackup(file)).toEqual({ version: 2, drinks: 50 });
   const extra = clone();
   extra.drinks = [
     { ...raw.drinks[0], id: "dopo-backup", name: "Dopo il backup" },

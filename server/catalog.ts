@@ -254,7 +254,8 @@ export function importDataset(
        ON CONFLICT(id) DO UPDATE SET name = excluded.name, beverage_type = excluded.beverage_type,
          taxonomy_id = excluded.taxonomy_id,
          declared_style = excluded.declared_style, source = excluded.source,
-         status = excluded.status, availability = excluded.availability, updated_at = ${now}`,
+         status = excluded.status, availability = excluded.availability,
+         classification = 'confermata', updated_at = ${now}`,
     );
     const clearProducers = db.prepare(
       "DELETE FROM drink_producers WHERE drink_id = ?",

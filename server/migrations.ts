@@ -105,4 +105,15 @@ CREATE TABLE import_runs (
 ) STRICT;
 `,
   },
+  {
+    version: 2,
+    name: "laboratorio: stato della classificazione",
+    sql: `
+-- automatica: dizionario con corrispondenza certa. confermata: scelta umana o import.
+-- da_rivedere: classificazione incerta o assente, in coda di revisione manuale.
+ALTER TABLE drinks ADD COLUMN classification TEXT NOT NULL DEFAULT 'confermata'
+  CHECK (classification IN ('automatica', 'confermata', 'da_rivedere'));
+CREATE INDEX drinks_review ON drinks(classification) WHERE classification = 'da_rivedere';
+`,
+  },
 ];

@@ -1,4 +1,4 @@
-# Atlante Birraio di Giacomo · Sprint 06 · Persistent Data Layer
+# Atlante Birraio di Giacomo · Sprint 07 · Laboratorio Birraio
 
 Atlante in italiano di birre e sidri, con frontend React e backend Fastify + SQLite. Le 46 birre, i 4 sidri, i produttori e le collaborazioni di `src/data/demo.json` sono fittizi. La tassonomia è provvisoria. Le aree rappresentano voci distinte, senza indicazioni di vendita o disponibilità. Birre e sidri si contano separatamente.
 
@@ -19,7 +19,7 @@ Aprire http://localhost:5173/ o l'indirizzo stampato da Vite.
 
 - Su `/` selezionare un territorio, stile ed eventuale sottostile fino alla birra. Tornare ai livelli precedenti tramite il percorso, il pulsante in basso o la cronologia. Il parametro n conserva la selezione. Elenco offre gli stessi nodi anche con celle piccole. Tab e Invio permettono la navigazione da tastiera.
 - Su `/live` la presentazione automatica cambia grafico ogni 60 secondi. Vedere [guida Live](docs/LIVE.md) per intervalli, comandi e prove di durata. Per nascondere la cornice del browser usare Schermo intero. Se il browser non lo consente viene ampliata l'area interna. Esc o Riduci per uscire. Nessun comando amministrativo.
-- `/admin` rimanda al Laboratorio Birraio.
+- `/admin` è il Laboratorio Birraio: accesso, inserimento rapido di birre e sidri, revisione delle classificazioni, modifica, import, esportazione e storico. Serve il backend (vedere sotto); senza server rimanda al verificatore locale `/admin/import`.
 
 ## Backend e installazione
 
@@ -43,7 +43,7 @@ npm run build
 npm run preview
 ```
 
-In alternativa all'installazione di Chromium usare `CHROMIUM_PATH=/usr/bin/chromium npm run e2e` su Linux con Chromium già installato. Playwright avvia Vite sulla porta 5173 o riutilizza il server locale. La build statica finisce in dist. L'anteprima locale di Vite gestisce le route dirette.
+In alternativa all'installazione di Chromium usare `CHROMIUM_PATH=/usr/bin/chromium npm run e2e` su Linux con Chromium già installato. Playwright avvia Vite sulla porta 5173 (o riutilizza il server locale) e un backend di prova sulla porta 3100 con database temporaneo in .e2e-data. La build statica finisce in dist. L'anteprima locale di Vite gestisce le route dirette.
 
 ## Consultazione pubblica
 

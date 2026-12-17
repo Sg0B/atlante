@@ -19,6 +19,14 @@ import {
   setAvailability,
 } from "./catalog";
 import type { Config } from "./config";
+import { toCsv } from "../src/data/import";
+import {
+  createDrink,
+  DuplicateError,
+  importHistory,
+  labCatalog,
+  updateDrink,
+} from "./lab";
 import { revision, schemaVersion, type DB } from "./db";
 
 export const SESSION_COOKIE = "atlante_session";
@@ -59,6 +67,10 @@ export async function buildApp(db: DB, config: Config) {
 
   app.setErrorHandler(
     (error: Error & { statusCode?: number }, request, reply) => {
+      if (error instanceof DuplicateError)
+        return reply
+          .code(409)
+          .send({ error: error.message, duplicates: error.duplicates });
       if (error instanceof ImportError)
         return reply
           .code(error.status)
@@ -195,6 +207,42 @@ export async function buildApp(db: DB, config: Config) {
       if (!setAvailability(db, id, availability))
         return reply.code(404).send({ error: "Voce inesistente" });
       return { id, availability };
+    });
+
+    // ---- Laboratorio Birraio (Sprint 07) ----
+    admin.get("/api/admin/catalog", limit, async () =>
+      labCatalog(db, config.DATASET_KIND),
+    );
+
+    admin.post("/api/admin/drinks", limit, async (request, reply) => {
+      const result = createDrink(db, request.body, config.DATASET_KIND);
+      request.log.info(
+        { user: request.user!.username, id: result.id },
+        "drink created",
+      );
+      return reply.code(201).send(result);
+    });
+
+    admin.put("/api/admin/drinks/:id", limit, async (request, reply) => {
+      const { id } = z.object({ id: z.string().min(1) }).parse(request.params);
+      const result = updateDrink(db, id, request.body, config.DATASET_KIND);
+      if (!result) return reply.code(404).send({ error: "Voce inesistente" });
+      request.log.info({ user: request.user!.username, id }, "drink updated");
+      return result;
+    });
+
+    admin.get("/api/admin/imports", limit, async () => importHistory(db));
+
+    admin.get("/api/admin/export", limit, async (request, reply) => {
+      const { format } = z
+        .object({ format: z.enum(["json", "csv"]).default("json") })
+        .parse(request.query);
+      const file = readDataset(db, config.DATASET_KIND);
+      const name = `atlante-${file.kind}-v2-${new Date().toISOString().slice(0, 10)}.${format}`;
+      reply.header("Content-Disposition", `attachment; filename="${name}"`);
+      return format === "csv"
+        ? reply.type("text/csv; charset=utf-8").send(toCsv(file))
+        : reply.type("application/json").send(JSON.stringify(file, null, 2));
     });
 
     admin.post(

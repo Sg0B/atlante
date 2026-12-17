@@ -476,10 +476,16 @@ function Source() {
 const ImportPage = lazy(() =>
   import("./ImportPage").then((m) => ({ default: m.ImportPage })),
 );
+// Il Laboratorio Birraio è un chunk separato: il pubblico non lo scarica.
+const Lab = lazy(() => import("./admin/Lab").then((m) => ({ default: m.Lab })));
 createRoot(document.getElementById("root")!).render(
   route === "/admin/import" ? (
     <Suspense fallback={<p>Caricamento…</p>}>
       <ImportPage />
+    </Suspense>
+  ) : admin ? (
+    <Suspense fallback={<p>Caricamento…</p>}>
+      <Lab />
     </Suspense>
   ) : (
     <Source />

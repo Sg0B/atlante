@@ -40,3 +40,7 @@ In Live la fascia identificativa sostituisce i controlli dopo cinque secondi. Il
 ## Sprint 06 · sidri
 
 Il motivo seeds dispone semi a goccia in raggiere di cinque, come nel torsolo, su una griglia sfalsata con seed stabile. Testo #354C20 su #B8CB46. Il sidro è un territorio distinto con lo stesso comportamento degli altri. Nelle didascalie i conteggi restano separati, ad esempio 46 birre · 4 sidri. La radice si intitola Birre e sidri. Nelle celle Treemap troppo strette la parola più lunga va a capo invece di uscire dalla cella.
+
+## Sprint 07 · Laboratorio
+
+Il Laboratorio riusa carta, inchiostro e tipografia del museo con la massima semplicità: una colonna, titoli Archivo Black, controlli piatti a spigolo vivo, selettori segmentati inchiostro su carta. La classificazione certa usa la coppia Pale Ale & IPA; quella da rivedere un bordo tratteggiato; i duplicati il rosso delle Ale belghe. Nessun pattern generativo nei moduli, per non distrarre dall'inserimento.

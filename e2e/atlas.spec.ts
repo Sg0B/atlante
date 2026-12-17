@@ -58,10 +58,11 @@ test("elenco e link diretto con movimento ridotto", async ({ page: p }) => {
   await expect(p.locator("h1")).toHaveText("Territori inesplorati");
   await expect(p.locator(".scene")).toHaveCSS("animation-name", "none");
 });
-test("admin non operativo", async ({ page: p }) => {
+test("admin protetto da accesso", async ({ page: p }) => {
   await p.goto("/admin");
   await expect(p.locator("h1")).toHaveText("Laboratorio Birraio");
-  await expect(p.locator("form,input,button")).toHaveCount(0);
+  await expect(p.getByLabel("Password")).toBeVisible();
+  await expect(p.getByText("Nuova voce")).toHaveCount(0);
 });
 test("live fullscreen", async ({ page: p }) => {
   await p.setViewportSize({ width: 1600, height: 900 });

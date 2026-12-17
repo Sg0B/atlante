@@ -159,3 +159,25 @@ export function preview(text: string, format: "csv" | "json"): Preview {
     };
   }
 }
+/** Esporta un archivio v2 nel CSV v2 documentato; reimportandolo si ottiene lo stesso archivio. */
+export function toCsv(file: ArchiveFile) {
+  const head = columns.split(",");
+  const rows: string[][] = [head];
+  const add = (entity: string, values: Record<string, unknown>) =>
+    rows.push(
+      head.map((key, i) => {
+        if (i === 0) return String(file.version);
+        if (i === 1) return file.kind;
+        if (i === 2) return entity;
+        const v = values[key];
+        if (v === undefined || v === null) return "";
+        return Array.isArray(v) ? v.join("|") : String(v);
+      }),
+    );
+  file.producers.forEach((p) => add("producers", p));
+  file.tags.forEach((t) => add("tags", t));
+  file.taxonomy.forEach((t) => add("taxonomy", t));
+  file.synonyms.forEach((s) => add("synonyms", s));
+  file.drinks.forEach((d) => add("drinks", d));
+  return Papa.unparse(rows, { newline: "\n" }) + "\n";
+}

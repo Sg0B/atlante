@@ -12,3 +12,6 @@ Backend in server/: Node.js 24, TypeScript, Fastify, SQLite. Nessun Supabase, Po
 
 ## Birre e sidri
 Solo birre e sidri (beverageType beer, cider); nessun'altra bevanda. Il sidro ha tassonomia autonoma e territorio distinto con tema seeds. Usare il produttore generico (brewery, cidery). Contare birre e sidri separatamente con tally, countLabel o countText di src/engine.ts; non presentare un totale come numero di birre. Il tipo interno Beer del frontend rappresenta una voce dell'archivio, birra o sidro. Contratto canonico v2, v1 solo in ingresso con conversione esplicita.
+
+## Laboratorio Birraio · Sprint 07
+L'area /admin (src/admin) è un chunk separato e privilegia lo smartphone: campi a 16 px, pulsanti di almeno 48 px, navigazione in basso. Nessuna route di cancellazione: le voci storiche si modificano, non si eliminano. La classificazione automatica usa solo src/data/classify.ts; le incertezze vanno in revisione (classification da_rivedere), mai indovinate. Il verificatore locale /admin/import non invia nulla finché l'utente non sceglie di salvare. Niente servizi AI a pagamento, prezzi, quantità, recensioni o magazzino.
