@@ -10,12 +10,15 @@ Cinque viste gerarchiche, selettore accessibile, ricerca e filtri comuni, carica
 ## Sprint 03 — Public Atlas Experience
 Ricerca globale, schede di birra e birrificio, collaborazioni, collegamenti Google, percorso e link condivisibili. Selezione giornaliera deterministica e manuale. Stati vuoti, riferimenti assenti e dati parziali.
 
-Restano da pianificare la playlist Live, prove con grandi archivi e verifiche su dispositivi fisici.
+Restano da pianificare prove con grandi archivi e verifiche su dispositivi fisici.
 
 ## Backend — pianificazione da confermare
 API Node/TS, PostgreSQL, migrazioni, import validato, tassonomia e dataset reale verificati, autenticazione admin e CRUD. Test accessi anonimi negati alle scritture.
 
-## Sprint 04
+## Sprint 04 — Atlante Live
+Playlist dal registry, primi piani di birre e birrifici, pausa, comandi a scomparsa, pattern animati, aggiornamento dati e prova accelerata. Vedere [guida Live](LIVE.md).
+
+## Infrastruttura — pianificazione da confermare
 Docker Compose produzione, Caddy, DNS verificato, backup DB, deploy GitHub Actions con utente dedicato. Possibile anticipare pubblicazione di un prototipo statico esplicitamente demo dopo approvazione. Nessuna credenziale nel repo.
 ## Futuro
 Import cassa, sincronizzazione menu autorizzata, nuove visualizzazioni. Cronologia solo se supportata da dati reali.

@@ -1,0 +1,173 @@
+.liveBand {
+  display: none;
+}
+.live.idle {
+  cursor: none;
+}
+.live.idle * {
+  cursor: none;
+}
+.live.idle header,
+.live.idle main > section,
+.live.idle .trail,
+.live.idle footer {
+  display: none;
+}
+.live.idle .liveBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: clamp(38px, 6dvh, 100px);
+  font-size: clamp(11px, 1.35vw, 36px);
+  text-transform: uppercase;
+}
+.liveBand strong {
+  font: 400 1.16em var(--display);
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  letter-spacing: -0.05em;
+}
+.liveBand span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.liveBand b,
+.liveBand strong {
+  flex-shrink: 0;
+}
+.liveBand svg {
+  height: 1.55em;
+  width: 1.55em;
+  stroke-width: 4;
+}
+.live.idle .scene {
+  margin-bottom: 6px;
+}
+.live .spot {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+.spotCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  container-type: size;
+  padding: 3.5vmin;
+  overflow-wrap: anywhere;
+}
+.spotCopy h2 {
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+.spotCopy p {
+  font: 400 min(6cqw, 8cqh)/1 var(--display);
+  letter-spacing: -0.04em;
+}
+.spotCopy small,
+.spotCopy strong {
+  display: block;
+  font: 600 min(4cqw, 5cqh) Space;
+  text-transform: uppercase;
+}
+.spotCopy small {
+  margin-top: 1.5vmin;
+}
+.spotPrint {
+  position: relative;
+  overflow: hidden;
+}
+.spotPrint .pattern {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+@media (orientation: portrait) {
+  .live .spot {
+    grid-template-columns: 100%;
+    grid-template-rows: 55% 45%;
+  }
+  .live.idle .liveBand {
+    font-size: clamp(10px, 2.1vw, 38px);
+  }
+}
+@media (max-width: 680px) {
+  .live main > section {
+    flex-wrap: wrap;
+  }
+  .live main > section aside {
+    margin-left: auto;
+  }
+  .live.wide main > section aside b {
+    position: static;
+  }
+  .live.wide main > section {
+    padding-top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live .scene {
+    animation: appear 1.25s ease-out;
+  }
+  .live .pattern > g,
+  .live .pattern > circle,
+  .live .pattern > path {
+    transform-origin: center;
+  }
+  .live .spotPrint .pattern,
+  .live .tile .pattern,
+  .live .plot .pattern {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .live.paused .pattern {
+    animation-play-state: paused;
+  }
+  @keyframes drift {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.075) rotate(2deg);
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: scale(0.965);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+.live.idle .keyList i {
+  height: 2.2vmin;
+  width: 2.2vmin;
+}
+.live.idle .keyList button {
+  gap: 1.5vmin;
+  font-size: clamp(14px, 2.7vmin, 54px);
+}
+.live.idle .keyList strong {
+  font-size: clamp(21px, 5.2vmin, 100px);
+}
+@media (orientation: portrait) and (min-height: 900px) {
+  .live.idle .keyList button {
+    min-height: 9.6dvh;
+  }
+}
+@media (min-aspect-ratio: 11/10) {
+  .live.idle .keyList {
+    width: 32vw;
+  }
+  .live.idle .keyList button {
+    min-height: 13dvh;
+  }
+}

@@ -1,7 +1,15 @@
+import { usePlayer, playlist, seconds, spotlight } from "./live/player";
+import { Spotlight } from "./live/Spotlight";
+import { watchDataset } from "./live/refresh";
+import "./style.css";
+import "./live/live.css";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Asterisk,
+  Pause,
+  Play,
+  SkipForward,
   Map,
   Radio,
   Settings2,
@@ -13,9 +21,9 @@ import {
   X,
   Info,
 } from "lucide-react";
-import "./style.css";
+
 import { createAtlas, type Branch } from "./engine";
-import { loadDataset, matches, type Dataset } from "./data/load";
+import { matches, type Dataset } from "./data/load";
 import { Filters, fields } from "./Filters";
 import { useMemo } from "react";
 import { registry } from "./visualizations";
@@ -39,34 +47,56 @@ function App({ records, kind, breweries }: Dataset) {
   const all = useMemo(() => createAtlas(records), [records]);
   const [today, refresh] = useState(() => daily(new Date()));
   useEffect(() => {
+    if (live) return;
     const timer = setInterval(() => refresh(daily(new Date())), 30000);
     return () => clearInterval(timer);
   }, []);
   const [query, update] = useState(location.search);
   const params = new URLSearchParams(query);
+  const player = usePlayer(live, query);
   const atlas = useMemo(() => {
     const q = new URLSearchParams(query);
     return createAtlas(records, (b) => matches(b, q));
   }, [records, query]);
-  const node = atlas.resolve(params.get("n") ?? "");
+  const selected = atlas.resolve(params.get("n") ?? "");
+  const automatic = live && player.started;
+  const node =
+    automatic && (selected.data.beer || !selected.value)
+      ? atlas.root
+      : selected;
+  const feature = live ? spotlight(player.current, node, breweries) : null;
   const [wide, expand] = useState(false);
   const [origin, anchor] = useState("center");
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const producer = breweries.find((b) => b.id === params.get("maker"));
+  const producer = automatic
+    ? undefined
+    : breweries.find((b) => b.id === params.get("maker"));
   const associated = producer
     ? records.filter((b) => b.breweryIds.includes(producer.id))
     : [];
   const invalid =
-    (!!params.get("maker") && !producer) ||
-    (!!params.get("n") && node === atlas.root && params.get("n") !== "atlas");
-  const manual =
-    Object.values(registry).find((v) => v.id === params.get("view")) ??
-    (live ? registry.treemap : undefined);
+    !automatic &&
+    ((!!params.get("maker") && !producer) ||
+      (!!params.get("n") &&
+        node === atlas.root &&
+        params.get("n") !== "atlas"));
+  const manual = live
+    ? player.current.view
+    : (Object.values(registry).find((v) => v.id === params.get("view")) ??
+      undefined);
   const view = manual ?? today;
   const beer = node.data.beer;
   const badge = kind === "demo" ? "Dati demo" : "Archivio";
-  function navigate(q: URLSearchParams, point = "center") {
+  function navigate(
+    q: URLSearchParams,
+    point = "center",
+    chosenView = view.id,
+  ) {
+    if (live) {
+      player.restart();
+      q.set("view", chosenView);
+    }
     anchor(point);
     dialog.current?.close();
     const url = location.pathname + (q.size ? "?" + q : "");
@@ -144,11 +174,38 @@ function App({ records, kind, breweries }: Dataset) {
     };
   }, []);
   useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
+    if (!live) heading.current?.focus({ preventScroll: true });
   }, [node]);
   const trail = atlas.path(node);
   return (
-    <div className={"shell " + (wide ? "wide " : "") + (live ? "live" : "")}>
+    <div
+      className={
+        "shell " +
+        (wide ? "wide " : "") +
+        (live
+          ? "live " +
+            (player.idle ? "idle " : "") +
+            (player.paused ? "paused" : "")
+          : "")
+      }
+    >
+      {live && (
+        <div className="liveBand" data-view={view.id}>
+          <strong>
+            <Asterisk /> Atlante Birraio
+          </strong>
+          <span>
+            {feature
+              ? feature.maker
+                ? "Birrificio"
+                : "Birra"
+              : node.depth
+                ? node.data.name
+                : shortName(view.id)}
+          </span>
+          <b>{badge}</b>
+        </div>
+      )}
       <header>
         <div className="wrap">
           <a className="brand" href="/">
@@ -227,6 +284,19 @@ function App({ records, kind, breweries }: Dataset) {
                 )}{" "}
               </div>
               <aside>
+                {live && (
+                  <>
+                    <button
+                      aria-label={player.paused ? "Riprendi" : "Pausa"}
+                      onClick={player.toggle}
+                    >
+                      {player.paused ? <Play size={19} /> : <Pause size={19} />}
+                    </button>
+                    <button aria-label="Prossima vista" onClick={player.next}>
+                      <SkipForward size={19} />
+                    </button>
+                  </>
+                )}
                 {wide && <b>{badge}</b>}
                 <SearchArchive
                   root={all.root}
@@ -255,9 +325,16 @@ function App({ records, kind, breweries }: Dataset) {
             <div
               className="scene"
               style={{ transformOrigin: origin }}
-              key={view.id + node.data.id + producer?.id}
+              key={
+                view.id +
+                node.data.id +
+                producer?.id +
+                (feature?.maker?.id ?? feature?.branch.data.id ?? "")
+              }
             >
-              {invalid ? (
+              {feature ? (
+                <Spotlight item={feature} />
+              ) : invalid ? (
                 <div className="empty">
                   La voce è assente o esclusa dai filtri.
                   <button
@@ -327,13 +404,13 @@ function App({ records, kind, breweries }: Dataset) {
                     onChange={(e) => {
                       if (e.target.value) params.set("view", e.target.value);
                       else params.delete("view");
-                      navigate(params);
+                      navigate(params, "center", e.target.value);
                     }}
                   >
                     {!live && (
                       <option value="">Oggi · {shortName(today.id)}</option>
                     )}
-                    {Object.values(registry).map((v) => (
+                    {(live ? playlist : Object.values(registry)).map((v) => (
                       <option title={v.title} key={v.id} value={v.id}>
                         {shortName(v.id)}
                       </option>
@@ -365,15 +442,38 @@ function App({ records, kind, breweries }: Dataset) {
     </div>
   );
 }
-const root = createRoot(document.getElementById("root")!);
-root.render(<p role="status">Caricamento archivio…</p>);
-loadDataset(import.meta.env.VITE_DATASET_URL)
-  .then((data) => root.render(<App {...data} />))
-  .catch(() =>
-    root.render(
-      <article role="alert">
-        Archivio non disponibile. Verifica il file JSON e i riferimenti tra i
-        dati.<button onClick={() => location.reload()}>Riprova</button>
-      </article>,
-    ),
+function Source() {
+  const [data, set] = useState<Dataset>();
+  const [error, fail] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(
+    () =>
+      watchDataset(
+        import.meta.env.VITE_DATASET_URL,
+        live ? seconds(import.meta.env.VITE_LIVE_REFRESH, 300, 30) : 0,
+        (d) => {
+          set(d);
+          fail(false);
+        },
+        () => fail(true),
+      ),
+    [attempt],
   );
+  if (data) return <App {...data} />;
+  if (!error) return <p role="status">Caricamento archivio…</p>;
+  return (
+    <article role="alert">
+      Archivio non disponibile. Verifica il file JSON e i riferimenti tra i
+      dati.
+      <button
+        onClick={() => {
+          fail(false);
+          retry((i) => i + 1);
+        }}
+      >
+        Riprova
+      </button>
+    </article>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Source />);

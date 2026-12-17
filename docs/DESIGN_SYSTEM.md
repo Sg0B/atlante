@@ -31,3 +31,7 @@ Conservare etichette, focus visibile, cronologia e pulsanti di almeno 44 px. La 
 
 ## Sprint 02
 Nelle viste SVG mantenere la geometria dei cerchi durante la rotazione. La legenda interattiva passa sotto la figura in verticale e al suo fianco in orizzontale. Nomi e pesi rimangono disponibili nella legenda e in Elenco. Il selettore nativo e Filtri condividono la fascia inferiore. Le bolle riprendono i pattern del territorio. Negli anelli e nei rami più densi si privilegiano colori, spessori ed etichette.
+
+## Sprint 04 · esposizione
+
+In Live la fascia identificativa sostituisce i controlli dopo cinque secondi. Il primo piano combina nome monumentale, informazioni essenziali e pattern del territorio. Per il birrificio il motivo riprende la prima birra associata nella selezione. I pannelli affiancati diventano sovrapposti in verticale. Solo Live anima i pattern in modo continuo, con oscillazioni di 24 secondi e ingresso delle scene in 1,25 secondi. Pausa e movimento ridotto sospendono i pattern.

@@ -27,7 +27,7 @@ Le cinque viste di src/visualizations/index.tsx ricevono node e open. Le geometr
 | radial | Dendrogramma con foglie allineate sul bordo. Le distanze non indicano affinità gustative |
 | bubbles | Una bolla per figlio diretto. Area proporzionale al conteggio. Simulazione D3 di attrazione e collisione a iterazioni finite, senza timer attivo |
 
-Il selettore conserva la posizione. Le viste SVG hanno una legenda attiva per il livello seguente. Il focus o il tocco su un segno porta direttamente al nodo selezionato. Indice, percorso, pulsante indietro e cronologia risalgono la gerarchia. Il dettaglio birra conclude la navigazione. Live condivide le viste manuali. Rotazione automatica e ulteriori moduli rimangono futuri.
+Il selettore conserva la posizione. Le viste SVG hanno una legenda attiva per il livello seguente. Il focus o il tocco su un segno porta direttamente al nodo selezionato. Indice, percorso, pulsante indietro e cronologia risalgono la gerarchia. Il dettaglio birra conclude la navigazione. Live riusa le viste manuali e dal quarto sprint le alterna tramite la [playlist automatica](LIVE.md).
 
 ## Sprint 03 · selezione pubblica
 

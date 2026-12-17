@@ -54,9 +54,16 @@ export function parseDataset(raw: unknown) {
   return { kind: data.kind, records, breweries: data.breweries };
 }
 export type Dataset = ReturnType<typeof parseDataset>;
-export async function loadDataset(url?: string): Promise<Dataset> {
+export async function loadDataset(
+  url?: string,
+  signal?: AbortSignal,
+): Promise<Dataset> {
   if (!url) return parseDataset((await import("./demo.json")).default);
-  const response = await fetch(url, { credentials: "omit" });
+  const response = await fetch(url, {
+    credentials: "omit",
+    signal,
+    cache: "no-store",
+  });
   if (!response.ok) throw Error("HTTP " + response.status);
   return parseDataset(await response.json());
 }
