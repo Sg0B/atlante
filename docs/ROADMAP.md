@@ -1,0 +1,14 @@
+# Roadmap
+## Sprint 01 — oggi, prototipo
+Scaffold React/Vite/TS, D3, route / /admin /live, registry grafici, motore gerarchico, fixture demo separata, treemap zoomabile, breadcrumb, layout responsive, test conteggi e build. Admin solo placeholder non operativo. Nessuna scrittura pubblica. Live usa treemap con modalità fullscreen. README con comandi locali e limiti. Nessun deploy automatico o modifica VPS.
+## Sprint 02
+API Node/TS, PostgreSQL, migrazioni, import validato, tassonomia e dataset reale verificati, ricerca e schede, autenticazione admin e CRUD. Test accessi anonimi negati alle scritture.
+## Sprint 03
+Circle Packing, Sunburst, albero radiale, rotazione giornaliera e Live. Filtri comuni, accessibilità, performance.
+## Sprint 04
+Docker Compose produzione, Caddy, DNS verificato, backup DB, deploy GitHub Actions con utente dedicato. Possibile anticipare pubblicazione di un prototipo statico esplicitamente demo dopo approvazione. Nessuna credenziale nel repo.
+## Futuro
+Import cassa, sincronizzazione menu autorizzata, nuove visualizzazioni. Cronologia solo se supportata da dati reali.
+
+## Mobile-first
+Criteri Sprint 01 aggiuntivi: verificare viewport 320x568, 390x844, 430x932 e desktop 1440x900; nessuno overflow orizzontale, zoom gerarchico a piena area utile, rotazione senza perdita del nodo selezionato. Documentare verifiche realmente eseguite.

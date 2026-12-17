@@ -1,0 +1,16 @@
+# Catalogo visualizzazioni
+Riferimento: https://observablehq.com/@d3/gallery — verificare licenze degli esempi prima di riutilizzare codice.
+Motore comune: dataset filtrato, gerarchia famiglia/stile/sottostile/birra, conteggi distinti, palette, selezione, breadcrumb. Registry con id, titolo, descrizione, componente, requisiti dati, compatibilità mobile/live. Ogni modulo riceve dati e callback comuni, senza fetch autonomo. Ridimensionamento responsive; cleanup di simulazioni e animazioni.
+
+1. Treemap zoomabile — d3.treemap; area = numero birre distinte; click per approfondire, foglia apre scheda. Priorità MVP.
+2. Circle Packing — d3.pack; ogni foglia una birra, contenitori gerarchici.
+3. Sunburst — d3.partition; archi proporzionali ai conteggi.
+4. Albero radiale — d3.cluster; genealogia tassonomica.
+5. Costellazioni — d3.forceSimulation; nodi birre, birrifici, stili; collegamenti reali.
+6. Effervescenza — beeswarm; una bolla per birra, raggruppamenti per stile.
+7. Fiumi di birra — d3-sankey (dipendenza separata); relazioni birrifici/stili, collaborazioni conteggiate con criterio esplicito.
+
+Atlante del giorno: selezione deterministica per data Europe/Rome fra moduli compatibili, scelta manuale sempre disponibile. Live: playlist dei moduli compatibili, default 60s, pausa e reduced motion. Nessun grafico temporale o quantitativo senza dati necessari. Le bolle sono simboli, non misure fisiche della carbonazione.
+
+## Mobile-first
+Usare ResizeObserver sul contenitore e ricalcolare d3.treemap().size([width,height]) a ogni variazione utile, mantenendo il nodo selezionato. Nessuna semplice scalatura di una treemap desktop. Testare orientamento portrait e landscape.

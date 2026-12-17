@@ -1,0 +1,519 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f5f0e6;
+  color: #302820;
+  font:
+    16px system-ui,
+    sans-serif;
+}
+button,
+a,
+summary {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+button:disabled {
+  cursor: default;
+}
+.wrap {
+  width: min(90%, 1440px);
+  margin: auto;
+}
+header {
+  background: #143d33;
+  color: #fff9e8;
+}
+header .wrap,
+nav,
+a,
+aside,
+button,
+section,
+footer,
+footer span,
+.trail,
+.trail div,
+.trail span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header .wrap,
+section,
+footer,
+.trail,
+dialog > button {
+  justify-content: space-between;
+}
+.brand {
+  font:
+    500 24px Georgia,
+    serif;
+  letter-spacing: -0.7px;
+  gap: 6px;
+}
+.brand svg {
+  color: #e1ba76;
+  margin-right: 6px;
+}
+em {
+  color: #e9cf9c;
+  font-size: 0.81em;
+}
+nav {
+  gap: 34px;
+}
+nav a {
+  height: 76px;
+  font-size: 14px;
+  opacity: 0.76;
+  position: relative;
+}
+nav a:hover,
+nav [aria-current] {
+  opacity: 1;
+}
+nav [aria-current]:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  background: #e6bc76;
+  width: 100%;
+  height: 3px;
+}
+.trail {
+  margin: 26px 0 15px;
+  font-size: 14px;
+}
+
+.trail button:enabled:hover {
+  text-decoration: underline;
+}
+.trail button:disabled {
+  color: #60695e;
+}
+b {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 650;
+  background: #efe6ce;
+  border-radius: 20px;
+  padding: 6px 12px;
+  color: #785321;
+  white-space: nowrap;
+}
+b:before {
+  content: "";
+  display: inline-block;
+  background: #ba802a;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+}
+h1,
+h2 {
+  font:
+    500 clamp(38px, 4.4vw, 70px)/1.14 Georgia,
+    serif;
+  margin: 0;
+  letter-spacing: -0.045em;
+  outline: none;
+}
+p {
+  margin: 9px 0 0;
+  color: #586359;
+  line-height: 1.5;
+}
+aside {
+  align-self: flex-end;
+}
+aside button {
+  border: 1px solid #c6cabc;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  background: #fffdf780;
+}
+aside button:hover,
+dialog > button:hover {
+  background: #e8ebdd;
+}
+.find {
+  padding: 0 18px;
+}
+.scene {
+  margin-top: 27px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.map,
+.leaf {
+  position: relative;
+  height: 100%;
+}
+.tile,
+.leaf {
+  background:
+    radial-gradient(ellipse at top left, #ffffff0e, transparent 70%),
+    linear-gradient(125deg, transparent 47%, #0002), var(--base);
+  color: #fff9e9;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.tile {
+  position: absolute;
+  display: block;
+  padding: 0;
+  transition: filter 0.25s;
+  container-type: size;
+}
+.tile span,
+.tile small {
+  display: block;
+  position: relative;
+  margin: 0 7cqw;
+  max-width: 86%;
+  overflow-wrap: anywhere;
+}
+.tile span {
+  font:
+    500 1em/1.13 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  text-shadow: 0 1px 5px #0002;
+}
+.tile small {
+  font: 500 15px system-ui;
+  margin-top: 8px;
+}
+.tile svg:first-child,
+.leaf svg {
+  position: absolute;
+  width: var(--art);
+  right: -4%;
+  bottom: -10%;
+  opacity: 0.31;
+  transition: transform 0.4s;
+}
+.tile svg:last-child {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.tile:hover,
+.tile:focus-visible {
+  filter: brightness(1.11);
+}
+.tile:hover svg:first-child {
+  transform: scale(1.09) rotate(-4deg);
+}
+.tile:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -5px;
+}
+footer {
+  padding: 19px 0 30px;
+  color: #56665b;
+  font-size: 14px;
+}
+.wide header {
+  display: none;
+}
+.wide main {
+  padding-top: 20px;
+  width: 96%;
+}
+.leaf {
+  --base: #285647;
+  --art: min(55%, 490px);
+  padding: 8%;
+}
+.leaf p {
+  color: inherit;
+  max-width: 60%;
+  font-size: 20px;
+}
+h2 {
+  margin-top: 22px;
+}
+dialog {
+  background: #faf9ef;
+  color: inherit;
+  width: min(92%, 500px);
+  border: 0;
+  border-radius: 12px;
+  padding: 20px;
+  max-height: 70svh;
+}
+dialog::backdrop {
+  background: #09251ebb;
+}
+dialog section {
+  position: sticky;
+  top: -20px;
+  background: inherit;
+  padding: 15px 0;
+}
+dialog > button {
+  width: 100%;
+  padding: 13px;
+  border-top: 1px solid #ddd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    animation: enter 0.4s cubic-bezier(0.15, 0.7, 0.21, 1);
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.2;
+      transform: scale(0.8);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@media (max-width: 760px) {
+  header .wrap {
+    flex-direction: column;
+    padding-top: 16px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  nav a {
+    height: 42px;
+  }
+  nav {
+    gap: 25px;
+  }
+  .trail {
+    margin: 16px 0;
+    font-size: 12px;
+  }
+  h1 {
+    font-size: clamp(29px, 7vw, 42px);
+  }
+  section {
+    position: relative;
+  }
+  main > section {
+    display: block;
+  }
+  h1 {
+    padding-right: 98px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  aside {
+    position: absolute;
+    right: 0;
+    top: 0;
+    gap: 5px;
+  }
+  .find {
+    padding: 0 12px;
+  }
+  .find span {
+    display: none;
+  }
+  p {
+    font-size: 14px;
+  }
+  .scene {
+    margin-top: 18px;
+  }
+  .tile svg:last-child {
+    width: 16px;
+    right: 9px;
+    top: 8px;
+  }
+  .tile small,
+  footer {
+    font-size: 12px;
+  }
+
+  .leaf p {
+    max-width: 100%;
+  }
+}
+.shell {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+main.wrap,
+.scene {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+main.wrap {
+  margin: 0 auto;
+}
+.trail,
+.wide .trail {
+  display: flex;
+  margin: 10px 0 6px;
+}
+.trail div {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.trail span {
+  min-width: 0;
+}
+.trail button {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 44px;
+}
+nav a,
+button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.tile {
+  min-height: 0;
+  min-width: 0;
+  background:
+    linear-gradient(100deg, #170b0466, #170b0455 72%, #170b0433), var(--base);
+  color: white;
+}
+.tile.gold {
+  background: var(--base);
+  color: #241906;
+}
+
+.tile svg:first-child {
+  mask-image: linear-gradient(90deg, transparent, #000 67%);
+}
+.tile small {
+  font-size: clamp(12px, 5cqw, 17px);
+}
+footer {
+  min-height: 48px;
+  padding: 2px 0;
+}
+.leaf {
+  overflow: auto;
+}
+main > article {
+  margin-top: 42px;
+}
+main > article h1 {
+  margin-top: 22px;
+}
+.live .scene {
+  animation-duration: 0.8s;
+}
+.live h1 {
+  font-size: clamp(26px, 4vw, 60px);
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: 95%;
+  }
+  header .wrap {
+    padding-top: 6px;
+    gap: 0;
+  }
+  .brand {
+    font-size: 19px;
+    height: 44px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  nav {
+    gap: 20px;
+  }
+  .trail,
+  .wide .trail {
+    margin: 0;
+  }
+  .trail span:not(:first-child):not(:last-child):not(:nth-last-child(2)) {
+    display: none;
+  }
+  .trail div,
+  .trail span {
+    gap: 2px;
+  }
+  .trail span:first-child {
+    flex-shrink: 0;
+  }
+  h1 {
+    font-size: clamp(22px, 6.6vw, 36px);
+    overflow-wrap: anywhere;
+  }
+  .scene {
+    margin-top: 12px;
+  }
+  p {
+    margin-top: 2px;
+  }
+  footer {
+    font-size: 11px;
+  }
+  footer span {
+    gap: 4px;
+  }
+  .tile svg:last-child {
+    top: 5px;
+  }
+}
+@media (max-height: 500px) {
+  header .wrap {
+    flex-direction: row;
+    padding: 0;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  nav a {
+    height: 44px;
+    font-size: 12px;
+  }
+  main > section p,
+  .brand em {
+    display: none;
+  }
+  h1 {
+    font-size: 24px !important;
+  }
+  .trail,
+  .wide .trail {
+    margin: 0;
+  }
+  .scene {
+    margin-top: 3px;
+  }
+  footer {
+    min-height: 28px;
+  }
+  .wide main {
+    padding-top: 0;
+  }
+}

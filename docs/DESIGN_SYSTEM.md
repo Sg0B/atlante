@@ -1,0 +1,5 @@
+# Design system — proposta v0.1
+Atlante naturalistico contemporaneo, carta avorio, tipografia editoriale, data art. Evitare estetica pub, boccali e decorazioni gratuite. Sfondo #F5F0E6, testo #302820; Ale #98613D, Lager #C5A65B, Acide/miste #718F65, Speciali #9784A3, non classificato #777777. Famiglie e palette provvisorie, da validare con tassonomia. Colori stabili per nodo, sfumature per discendenti, contrasto verificato; etichette e legenda oltre al colore. Titoli serif, interfaccia sans-serif, font di sistema inizialmente. Mobile-first, touch target 44px, breadcrumb, ricerca, filtri comuni, navigazione tastiera e alternativa testuale ai grafici. Animazioni brevi 250–450ms, rispettare prefers-reduced-motion. Live: tipografia leggibile a distanza, transizioni lente, nessuna interazione necessaria. Non codificare colori direttamente nei singoli grafici.
+
+## Mobile-first
+Header e navigazione compatti; shell con 100dvh (fallback 100vh), safe-area-inset, area grafica flex:1 e min-height:0. Etichette adattive, breadcrumb compatto e controlli touch. Celle troppo piccole accessibili anche tramite elenco alternativo; non falsare le proporzioni per ingrandirle.
