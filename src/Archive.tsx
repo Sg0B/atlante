@@ -71,7 +71,9 @@ export function SearchArchive({
   const [text, set] = useState("");
   const q = text.trim().toLowerCase();
   const hit = (s: string) => s.toLowerCase().includes(q);
-  const nodes = root.descendants().slice(1);
+  const [limit, extend] = useState(60);
+  const [visible, setVisible] = useState(false);
+  const nodes = visible ? root.descendants().slice(1) : [];
   const beers = nodes.filter(
     (n) =>
       n.data.beer &&
@@ -82,13 +84,13 @@ export function SearchArchive({
           ))),
   );
   const categories = nodes.filter((n) => !n.data.beer && hit(n.data.name));
-  const makers = breweries.filter((m) => hit(m.name));
+  const makers = visible ? breweries.filter((m) => hit(m.name)) : [];
   function results(title: string, list: Branch[]) {
     return (
       list.length > 0 && (
         <>
           <h3>{title}</h3>
-          {list.map((n) => (
+          {list.slice(0, limit).map((n) => (
             <button
               key={n.data.id}
               onClick={() => {
@@ -114,12 +116,18 @@ export function SearchArchive({
         aria-label="Cerca"
         onClick={() => {
           set("");
+          setVisible(true);
           ref.current?.showModal();
         }}
       >
         <Search size={19} />
       </button>
-      <dialog className="search" aria-label="Ricerca" ref={ref}>
+      <dialog
+        onClose={() => setVisible(false)}
+        className="search"
+        aria-label="Ricerca"
+        ref={ref}
+      >
         <section>
           Cerca
           <button
@@ -135,7 +143,10 @@ export function SearchArchive({
           type="search"
           placeholder="Birra, birrificio, famiglia o stile"
           value={text}
-          onChange={(e) => set(e.target.value)}
+          onChange={(e) => {
+            extend(60);
+            set(e.target.value);
+          }}
         />
         <div className="hits" key={q}>
           {makers.length > 0 && (
@@ -157,6 +168,11 @@ export function SearchArchive({
           )}
           {results("Famiglie e stili", categories)}
           {results("Birre", beers)}
+          {Math.max(beers.length, categories.length) > limit && (
+            <button onClick={() => extend(limit + 100)}>
+              Mostra altri risultati
+            </button>
+          )}
           {!makers.length && !categories.length && !beers.length && (
             <p role="status">Nessun risultato. Prova un altro nome.</p>
           )}

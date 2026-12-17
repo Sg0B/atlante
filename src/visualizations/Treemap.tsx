@@ -101,7 +101,7 @@ export function Treemap({ node, open }: ViewProps) {
                 } as CSSProperties
               }
             >
-              <GenerativePattern motif={motif} seed={r.data.id} />
+              {!tiny && <GenerativePattern motif={motif} seed={r.data.id} />}
               {!tiny && (
                 <>
                   <span style={{ fontSize: font }}>{parts.join("\n")}</span>

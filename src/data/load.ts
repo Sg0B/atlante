@@ -1,8 +1,8 @@
 import type { Beer } from "../engine";
-import { schema } from "./schema";
+import { validate } from "./validate";
 function index<T extends { id: string }>(items: T[]) {
   const map = new Map(items.map((item) => [item.id, item]));
-  if (map.size !== items.length) throw Error("ID duplicato");
+
   return (id: string) => {
     const item = map.get(id);
     if (!item) throw Error("Riferimento assente " + id);
@@ -10,11 +10,11 @@ function index<T extends { id: string }>(items: T[]) {
   };
 }
 export function parseDataset(raw: unknown) {
-  const data = schema.parse(raw);
+  const data = validate.parse(raw);
   const taxon = index(data.taxonomy),
     brewery = index(data.breweries),
     tag = index(data.tags);
-  index(data.beers);
+
   function path(id: string | null) {
     const result: string[] = [];
     while (id !== null) {
@@ -26,8 +26,6 @@ export function parseDataset(raw: unknown) {
     }
     return result;
   }
-  const paths = data.taxonomy.map((n) => JSON.stringify(path(n.id)));
-  if (new Set(paths).size !== paths.length) throw Error("Percorso duplicato");
   const aliases = new Map<string, string[]>();
   for (const s of data.synonyms) {
     taxon(s.taxonomyId);
@@ -58,14 +56,21 @@ export async function loadDataset(
   url?: string,
   signal?: AbortSignal,
 ): Promise<Dataset> {
-  if (!url) return parseDataset((await import("./demo.json")).default);
+  if (!url) {
+    if (import.meta.env.VITE_DATASET_KIND === "catalog")
+      throw Error("URL del catalogo mancante");
+    return parseDataset((await import("./demo.json")).default);
+  }
   const response = await fetch(url, {
     credentials: "omit",
     signal,
     cache: "no-store",
   });
   if (!response.ok) throw Error("HTTP " + response.status);
-  return parseDataset(await response.json());
+  const result = parseDataset(await response.json());
+  if (result.kind !== (import.meta.env.VITE_DATASET_KIND || "demo"))
+    throw Error("Tipo di archivio inatteso");
+  return result;
 }
 export function matches(b: Beer, q: URLSearchParams) {
   const search = q.get("q")?.trim().toLowerCase();

@@ -14,6 +14,7 @@ Il percorso gerarchico e i filtri restringono l'esposizione. Il numero di birre 
 | --- | --- | --- |
 | interval nella query | 60 | Secondi interi da 10 a 3600. Prevale sulla configurazione Vite |
 | VITE_LIVE_INTERVAL | 60 | Durata di base in secondi, da 10 a 3600 |
+| VITE_DATASET_KIND | demo | Usare catalog solo con archivio reale verificato e URL configurato |
 | VITE_DATASET_URL | assente | URL pubblico di un [dataset conforme](DATASETS.md) |
 | VITE_LIVE_REFRESH | 300 | Secondi tra fine richiesta e controllo successivo, da 30 a 3600 |
 

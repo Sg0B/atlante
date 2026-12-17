@@ -1,6 +1,10 @@
-# Atlante Birraio di Giacomo · Sprint 04 · Atlante Live
+# Atlante Birraio di Giacomo · Sprint 05 · Integrazione archivio
 
 Prototipo frontend in italiano. Le 46 birre, i birrifici e le collaborazioni di `src/data/demo.json` sono fittizi. La tassonomia è provvisoria. Le aree rappresentano birre distinte, senza indicazioni di vendita o disponibilità.
+
+## Verificare un archivio
+
+Usare `/admin/import` per controllare un file sul dispositivo, revisionare avvisi e scaricare il JSON v1. [Formato e procedura](docs/DATASETS.md) · [Schema JSON](docs/dataset.schema.json) · [CSV demo](docs/demo-import.csv) · [Prove di scala](docs/SCALE.md). Nessun archivio reale è incluso.
 
 ## Avvio locale
 
@@ -15,7 +19,7 @@ Aprire http://localhost:5173/ o l'indirizzo stampato da Vite.
 
 - Su `/` selezionare un territorio, stile ed eventuale sottostile fino alla birra. Tornare ai livelli precedenti tramite il percorso, il pulsante in basso o la cronologia. Il parametro n conserva la selezione. Elenco offre gli stessi nodi anche con celle piccole. Tab e Invio permettono la navigazione da tastiera.
 - Su `/live` la presentazione automatica cambia grafico ogni 60 secondi. Vedere [guida Live](docs/LIVE.md) per intervalli, comandi e prove di durata. Per nascondere la cornice del browser usare Schermo intero. Se il browser non lo consente viene ampliata l'area interna. Esc o Riduci per uscire. Nessun comando amministrativo.
-- `/admin` mostra solo il segnaposto Laboratorio Birraio.
+- `/admin` rimanda al verificatore locale del Laboratorio Birraio.
 
 ## Verifiche
 
@@ -25,6 +29,7 @@ npm run typecheck
 npm test
 npx playwright install chromium
 npm run e2e
+npm run test:scale
 npm run build
 npm run preview
 ```
@@ -47,7 +52,7 @@ Condividi prepara un URL con la vista corrente fissata anche per i giorni succes
 
 In basso, Visualizzazione cambia grafico senza perdere il nodo corrente. Filtri combina una ricerca per testo o sinonimo con birrificio, tag e disponibilità. I filtri agiscono sull’intero archivio. Se escludono il nodo selezionato si torna alla radice. Azzera ripristina tutti i record. Il link conserva view, n, q, brewery, tag e stock. Le query sono visibili nella cronologia del browser.
 
-Le cinque viste sono disponibili anche su /live. Vedere [visualizzazioni](docs/VISUALIZATIONS.md), [design](docs/DESIGN_SYSTEM.md) e [contratto JSON](docs/DATASETS.md). Il file esterno si configura con VITE_DATASET_URL in fase di avvio o build. Senza configurazione si carica la demo. Nessun backend, autenticazione, scrittura o modifica infrastrutturale.
+Le cinque viste sono disponibili anche su /live. Vedere [visualizzazioni](docs/VISUALIZATIONS.md), [design](docs/DESIGN_SYSTEM.md) e [contratto JSON](docs/DATASETS.md). Il catalogo esterno richiede VITE_DATASET_KIND=catalog e VITE_DATASET_URL in fase di avvio o build. Senza configurazione si carica la demo. Nessun backend, autenticazione, scrittura o modifica infrastrutturale.
 
 ## Verifiche e limiti
 

@@ -25,3 +25,7 @@ Import cassa, sincronizzazione menu autorizzata, nuove visualizzazioni. Cronolog
 
 ## Mobile-first
 Criteri Sprint 01 aggiuntivi: verificare viewport 320x568, 390x844, 430x932 e desktop 1440x900; nessuno overflow orizzontale, zoom gerarchico a piena area utile, rotazione senza perdita del nodo selezionato. Documentare verifiche realmente eseguite.
+
+## Sprint 05 — Real Data Integration
+
+Contratto v1 stabilizzato, validazione strutturale e relazionale, revisione duplicati e anteprima locale JSON e CSV. Separazione dei bundle per il catalogo e la demo. Prove sulle cinque viste fino a 5.000 birre sintetiche. Restano da ricevere e verificare i dati autentici. Nessuna pubblicazione automatica.

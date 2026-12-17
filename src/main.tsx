@@ -25,7 +25,7 @@ import {
 import { createAtlas, type Branch } from "./engine";
 import { matches, type Dataset } from "./data/load";
 import { Filters, fields } from "./Filters";
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { registry } from "./visualizations";
 import { BeerCard, BreweryCard, Share, SearchArchive } from "./Archive";
 import { daily } from "./public";
@@ -240,9 +240,8 @@ function App({ records, kind, breweries }: Dataset) {
           <article>
             <b>{badge}</b>
             <h1>Laboratorio Birraio</h1>
-            <p>
-              Area amministrativa in preparazione. Nessuna modifica disponibile.
-            </p>
+            <a href="/admin/import">Verifica JSON o CSV →</a>
+            <p>Verifica un archivio prima della pubblicazione.</p>
           </article>
         ) : (
           <>
@@ -476,4 +475,15 @@ function Source() {
     </article>
   );
 }
-createRoot(document.getElementById("root")!).render(<Source />);
+const ImportPage = lazy(() =>
+  import("./ImportPage").then((m) => ({ default: m.ImportPage })),
+);
+createRoot(document.getElementById("root")!).render(
+  route === "/admin/import" ? (
+    <Suspense fallback={<p>Caricamento…</p>}>
+      <ImportPage />
+    </Suspense>
+  ) : (
+    <Source />
+  ),
+);

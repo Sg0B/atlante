@@ -22,7 +22,14 @@ export interface Entry {
   children?: Entry[];
 }
 export type Branch = HierarchyNode<Entry>;
-const normalize = (s: string) => s.toLowerCase().trim().replace(/\s+/g, " ");
+const normalize = (s: string) =>
+  s.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
+export function identity(beer: Pick<Beer, "name" | "breweryIds">) {
+  return JSON.stringify([
+    normalize(beer.name),
+    [...new Set(beer.breweryIds)].sort(),
+  ]);
+}
 export function createAtlas(
   records: Beer[],
   filter: (b: Beer) => boolean = () => true,
@@ -34,10 +41,7 @@ export function createAtlas(
   for (const beer of records.filter(filter)) {
     if (seen.has(beer.id)) continue;
     seen.add(beer.id);
-    const key = JSON.stringify([
-      normalize(beer.name),
-      [...new Set(beer.breweries.map(normalize))].sort(),
-    ]);
+    const key = identity(beer);
     if (keys.has(key)) review.push(beer);
     keys.add(key);
     let parent = data;

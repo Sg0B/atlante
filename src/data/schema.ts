@@ -14,10 +14,11 @@ export const schema = z.strictObject({
       breweryIds: id.array(),
       tagIds: id.array(),
       taxonomyId: id.nullable(),
-      declaredStyle: text.nullable(),
+      declaredStyle: z.string().regex(/\S/).nullable(),
       source: text,
       status: z.enum(["identificata", "parziale", "da identificare"]),
       availability: z.boolean().nullable(),
     })
     .array(),
 });
+export type ArchiveFile = z.infer<typeof schema>;
