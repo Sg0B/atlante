@@ -446,3 +446,177 @@ article {
     display: none;
   }
 }
+.stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.plot {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.plot > svg {
+  display: block;
+  grid-area: 1/1;
+}
+.plot .pattern {
+  position: static;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+.plot text {
+  font-family: var(--display);
+  letter-spacing: -0.04em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.mark {
+  cursor: pointer;
+  outline: none;
+}
+.mark:hover > circle,
+.mark:focus-visible circle,
+.mark:hover > path,
+.mark:focus-visible path,
+.mark:hover g circle {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.mark:focus-visible {
+  outline: 2px dashed var(--ink);
+}
+.keyList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 32%;
+  overflow: auto;
+  align-content: start;
+}
+.keyList button {
+  padding: 0 6px;
+  justify-content: flex-start;
+  border-top: 1px solid;
+  text-align: left;
+  font-size: 13px;
+}
+.keyList i {
+  height: 14px;
+  width: 14px;
+  flex-shrink: 0;
+}
+.keyList strong {
+  margin-left: auto;
+  font: 18px var(--display);
+}
+.keyList span {
+  overflow-wrap: anywhere;
+}
+.keyList button:hover,
+.active {
+  color: var(--paper);
+  background: var(--ink);
+}
+.selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+select,
+input {
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 44px;
+  border: 1px solid;
+  border-radius: 0;
+  padding: 5px;
+}
+select {
+  cursor: pointer;
+}
+.selector select {
+  border: 0;
+  font-weight: 700;
+  width: clamp(155px, 48vw, 198px);
+}
+footer {
+  border-top: 1px solid;
+}
+footer aside {
+  margin-left: auto;
+  gap: 8px;
+}
+footer aside button {
+  padding: 0 9px;
+}
+form label {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+form button {
+  padding: 0 12px;
+}
+.empty {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  font: 24px var(--display);
+}
+.empty button {
+  text-decoration: underline;
+  font: 16px Space;
+}
+@media (max-width: 679px) {
+  footer .back span,
+  footer .caption {
+    display: none;
+  }
+  footer {
+    font-size: 13px;
+  }
+  header .brand {
+    flex-shrink: 0;
+  }
+}
+@media (min-aspect-ratio: 11/10) {
+  .stage {
+    flex-direction: row;
+    gap: 2vw;
+  }
+  .keyList {
+    width: clamp(145px, 28vw, 460px);
+    max-height: 100%;
+    grid-template-columns: 1fr;
+    align-self: center;
+  }
+  .keyList button {
+    font-size: clamp(13px, 1.55vw, 28px);
+    min-height: max(44px, 9vh);
+  }
+  .keyList strong {
+    font-size: clamp(16px, 3vw, 54px);
+  }
+}
+.plot text {
+  text-transform: uppercase;
+}
+.plot .mark g text {
+  text-transform: none;
+}
+@media (min-height: 710px) and (max-aspect-ratio: 1/1) {
+  .keyList button {
+    font-size: clamp(14px, 3.8vw, 22px);
+    min-height: 6.7dvh;
+  }
+  .keyList strong {
+    font-size: clamp(20px, 7vw, 36px);
+  }
+}

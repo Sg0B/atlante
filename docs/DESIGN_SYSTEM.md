@@ -28,3 +28,6 @@ Gli abbinamenti provvisori sono esclusivamente grafici. Il tema segue l'antenato
 Usare appearance(nodo) e GenerativePattern con motif e seed derivato dall'ID stabile. La composizione SVG resta ripetibile e viene ritagliata al ridimensionamento. phase e density consentono sviluppi futuri pilotati dai dati. Nessun ciclo di animazione permanente. Zoom di 380 ms, 700 ms in Live. Con prefers-reduced-motion le transizioni vengono disattivate.
 
 Conservare etichette, focus visibile, cronologia e pulsanti di almeno 44 px. La vista Elenco permette di raggiungere anche le celle troppo piccole senza alterare la proporzionalità delle superfici.
+
+## Sprint 02
+Nelle viste SVG mantenere la geometria dei cerchi durante la rotazione. La legenda interattiva passa sotto la figura in verticale e al suo fianco in orizzontale. Nomi e pesi rimangono disponibili nella legenda e in Elenco. Il selettore nativo e Filtri condividono la fascia inferiore. Le bolle riprendono i pattern del territorio. Negli anelli e nei rami più densi si privilegiano colori, spessori ed etichette.

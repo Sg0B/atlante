@@ -25,3 +25,40 @@ export const registry: Record<string, Module> = {
     live: true,
   },
 };
+import { Packing, Sunburst, Dendrogram } from "./Radial";
+import { Bubbles } from "./Bubbles";
+function register(
+  id: string,
+  title: string,
+  description: string,
+  Component: Module["Component"],
+) {
+  registry[id] = {
+    id,
+    title,
+    description,
+    Component,
+    requires: ["hierarchy"],
+    mobile: true,
+    live: true,
+  };
+}
+register(
+  "packing",
+  "Circle Packing",
+  "Ogni cerchio interno è una birra",
+  Packing,
+);
+register("sunburst", "Sunburst", "Ogni anello è un livello", Sunburst);
+register(
+  "radial",
+  "Radial Dendrogram",
+  "Ogni ramo termina in una birra",
+  Dendrogram,
+);
+register(
+  "bubbles",
+  "Force-directed Bubbles",
+  "Area proporzionale alle birre",
+  Bubbles,
+);

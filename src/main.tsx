@@ -16,35 +16,55 @@ import {
 } from "lucide-react";
 import "./style.css";
 import { createAtlas, type Branch } from "./engine";
-import { demo } from "./data/demo";
+import { loadDataset, matches, type Dataset } from "./data/load";
+import { Filters, fields } from "./Filters";
+import { useMemo } from "react";
 import { registry } from "./visualizations";
 import { GenerativePattern } from "./design/GenerativePattern";
 import { appearance } from "./design/theme";
-const atlas = createAtlas(demo);
+
 const route = location.pathname.replace(/\/$/, "");
 const live = route === "/live",
   admin = route === "/admin";
-const current = () =>
-  atlas.resolve(new URLSearchParams(location.search).get("n") ?? "");
-function App() {
-  const [node, set] = useState(current),
-    [wide, expand] = useState(false);
+function App({ records, kind }: Dataset) {
+  const [query, update] = useState(location.search);
+  const params = new URLSearchParams(query);
+  const atlas = useMemo(() => {
+    const q = new URLSearchParams(query);
+    return createAtlas(records, (b) => matches(b, q));
+  }, [records, query]);
+  const node = atlas.resolve(params.get("n") ?? "");
+  const [wide, expand] = useState(false);
   const [origin, anchor] = useState("center");
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const view = registry.treemap;
+  const view =
+    Object.values(registry).find((v) => v.id === params.get("view")) ??
+    registry.treemap;
   const beer = node.data.beer;
-  function open(n: Branch, point = "center") {
+  const badge = kind === "demo" ? "Dati demo" : "Archivio";
+  function navigate(q: URLSearchParams, point = "center") {
     anchor(point);
     dialog.current?.close();
-    if (n === node) return;
-    history.pushState(
-      null,
-      "",
-      location.pathname +
-        (n.depth ? "?n=" + encodeURIComponent(n.data.id) : ""),
-    );
-    set(n);
+    const url = location.pathname + (q.size ? "?" + q : "");
+    if (url !== location.pathname + location.search)
+      history.pushState(null, "", url);
+    update(location.search);
+  }
+  function open(n: Branch, point = "center") {
+    if (n.depth) params.set("n", n.data.id);
+    else params.delete("n");
+    navigate(params, point);
+  }
+  function apply(f: FormData) {
+    for (const key of fields) {
+      const value = String(f.get(key) ?? "").trim();
+      if (value) params.set(key, value);
+      else params.delete(key);
+    }
+    if (!node.leaves().some((n) => n.data.beer && matches(n.data.beer, params)))
+      params.delete("n");
+    navigate(params);
   }
   async function toggle() {
     if (document.fullscreenElement) {
@@ -63,9 +83,12 @@ function App() {
   }
   useEffect(() => {
     const back = () => {
+      document
+        .querySelectorAll<HTMLDialogElement>("dialog[open]")
+        .forEach((d) => d.close());
       dialog.current?.close();
       anchor("center");
-      set(current());
+      update(location.search);
     };
     const key = (e: KeyboardEvent) => {
       if (
@@ -98,7 +121,7 @@ function App() {
             Atlante Birraio <em>di Giacomo</em>
           </a>
           <nav>
-            <b>Dati demo</b>
+            <b>{badge}</b>
             {(
               [
                 ["", "Atlante", Map],
@@ -110,7 +133,7 @@ function App() {
                 <a
                   key={url}
                   aria-current={route === url ? "page" : undefined}
-                  href={url || "/"}
+                  href={(url || "/") + (url === "/admin" ? "" : query)}
                 >
                   <Icon size={17} />
                   {text}
@@ -123,7 +146,7 @@ function App() {
       <main className="wrap">
         {admin ? (
           <article>
-            <b>Dati demo</b>
+            <b>{badge}</b>
             <h1>Laboratorio Birraio</h1>
             <p>
               Area amministrativa in preparazione. Nessuna modifica disponibile.
@@ -153,7 +176,7 @@ function App() {
                 {!beer && <p>{node.value} birre</p>}{" "}
               </div>
               <aside>
-                {wide && <b>Dati demo</b>}
+                {wide && <b>{badge}</b>}
                 {!beer && (
                   <button
                     aria-label="Elenco"
@@ -175,17 +198,28 @@ function App() {
             <div
               className="scene"
               style={{ transformOrigin: origin }}
-              key={node.data.id}
+              key={view.id + node.data.id}
             >
-              {beer ? (
+              {!node.value ? (
+                <div className="empty">
+                  Nessuna birra trovata
+                  <button onClick={() => apply(new FormData())}>
+                    Azzera filtri
+                  </button>
+                </div>
+              ) : beer ? (
                 <article className="leaf" style={appearance(node).style}>
                   <GenerativePattern
                     motif={appearance(node).motif}
                     seed={node.data.id}
                   />
-                  <small>BIRRA DIMOSTRATIVA</small>
+                  <small>
+                    {kind === "demo" ? "BIRRA DIMOSTRATIVA" : "BIRRA"}
+                  </small>
                   <h2>{beer.declaredStyle ?? "Stile da identificare"}</h2>
-                  <p>{beer.breweries.join(" × ")}</p>
+                  <p>
+                    {beer.breweries.join(" × ") || "Birrificio da identificare"}
+                  </p>
                   <p>{beer.source}</p>
                 </article>
               ) : (
@@ -194,20 +228,40 @@ function App() {
             </div>
             <footer>
               {node.parent ? (
-                <button onClick={() => open(node.parent!)}>
-                  <ArrowLeft size={17} /> Torna a {node.parent.data.name}
+                <button
+                  className="back"
+                  aria-label={"Torna a " + node.parent.data.name}
+                  onClick={() => open(node.parent!)}
+                >
+                  <ArrowLeft size={17} />
+                  <span>Torna a {node.parent.data.name}</span>
                 </button>
               ) : (
-                <span>
-                  <Info size={16} /> L’area indica il numero di birre
+                <span className="caption">
+                  <Info size={16} />
+                  {view.description}
                 </span>
               )}
-              {!beer && (
-                <span>
+              <aside>
+                <Filters records={records} params={params} apply={apply} />
+                <label className="selector">
                   <PanelsTopLeft size={17} />
-                  {view.title}
-                </span>
-              )}
+                  <select
+                    aria-label="Visualizzazione"
+                    value={view.id}
+                    onChange={(e) => {
+                      params.set("view", e.target.value);
+                      navigate(params);
+                    }}
+                  >
+                    {Object.values(registry).map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </aside>
             </footer>
             <dialog ref={dialog} aria-label="Elenco">
               <section>
@@ -232,4 +286,15 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+root.render(<p role="status">Caricamento archivio…</p>);
+loadDataset(import.meta.env.VITE_DATASET_URL)
+  .then((data) => root.render(<App {...data} />))
+  .catch(() =>
+    root.render(
+      <article role="alert">
+        Archivio non disponibile. Verifica il file JSON e i riferimenti tra i
+        dati.<button onClick={() => location.reload()}>Riprova</button>
+      </article>,
+    ),
+  );

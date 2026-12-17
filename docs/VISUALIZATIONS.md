@@ -14,3 +14,17 @@ Atlante del giorno: selezione deterministica per data Europe/Rome fra moduli com
 
 ## Mobile-first
 Usare ResizeObserver sul contenitore e ricalcolare d3.treemap().size([width,height]) a ogni variazione utile, mantenendo il nodo selezionato. Nessuna semplice scalatura di una treemap desktop. Testare orientamento portrait e landscape.
+
+## Sprint 02 · motore condiviso
+
+Le cinque viste di src/visualizations/index.tsx ricevono node e open. Le geometrie D3 operano su copie o su punti derivati dalla selezione. I nodi grafici rimandano alla gerarchia filtrata originale. Non effettuare richieste di rete nei grafici.
+
+| Parametro view | Rappresentazione |
+| --- | --- |
+| treemap | Superficie proporzionale al conteggio al livello corrente |
+| packing | Cerchi annidati con una foglia per birra. Gli spazi interni influenzano le superfici dei gruppi |
+| sunburst | Angolo proporzionale al conteggio e anello per profondità |
+| radial | Dendrogramma con foglie allineate sul bordo. Le distanze non indicano affinità gustative |
+| bubbles | Una bolla per figlio diretto. Area proporzionale al conteggio. Simulazione D3 di attrazione e collisione a iterazioni finite, senza timer attivo |
+
+Il selettore conserva la posizione. Le viste SVG hanno una legenda attiva per il livello seguente. Il focus o il tocco su un segno porta direttamente al nodo selezionato. Indice, percorso, pulsante indietro e cronologia risalgono la gerarchia. Il dettaglio birra conclude la navigazione. Live condivide le viste manuali. Rotazione automatica e ulteriori moduli rimangono futuri.

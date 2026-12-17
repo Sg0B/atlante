@@ -1,6 +1,6 @@
-# Atlante Birraio di Giacomo · Sprint 01.1 · Generative Museum
+# Atlante Birraio di Giacomo · Sprint 02 · Generative Visualization Engine
 
-Prototipo frontend in italiano. Le 46 birre, i birrifici e le collaborazioni di `src/data/demo.ts` sono fittizi. La tassonomia è provvisoria. Le aree rappresentano birre distinte, senza indicazioni di vendita o disponibilità.
+Prototipo frontend in italiano. Le 46 birre, i birrifici e le collaborazioni di `src/data/demo.json` sono fittizi. La tassonomia è provvisoria. Le aree rappresentano birre distinte, senza indicazioni di vendita o disponibilità.
 
 ## Avvio locale
 
@@ -31,12 +31,12 @@ npm run preview
 
 In alternativa all'installazione di Chromium usare `CHROMIUM_PATH=/usr/bin/chromium npm run e2e` su Linux con Chromium già installato. Playwright avvia Vite sulla porta 5173 o riutilizza il server locale. La build statica finisce in dist. L'anteprima locale di Vite gestisce le route dirette.
 
-Verificati con Node 24 e Chromium headless in ambiente Linux. Lint, TypeScript, 8 test Vitest, 8 test Playwright e build completati. Test su viewport simulati 320×568, 390×844, 430×932 e 1440×900, con inversione di larghezza e altezza al livello Ale, controllo degli ingombri, approfondimento fino a Bosco Alto, cronologia e ritorno all'indice. Verificati anche elenco, link diretto, movimento ridotto, admin e fullscreen Live a 1600×900. Restano da provare dispositivi fisici e altri motori browser.
+## Esplorazione
 
-## Architettura e limiti
+In basso, Visualizzazione cambia grafico senza perdere il nodo corrente. Filtri combina una ricerca per testo o sinonimo con birrificio, tag e disponibilità. I filtri agiscono sull’intero archivio. Se escludono il nodo selezionato si torna alla radice. Azzera ripristina tutti i record. Il link conserva view, n, q, brewery, tag e stock. Le query sono visibili nella cronologia del browser.
 
-`src/engine.ts` filtra prima di aggregare e conta una volta ciascun ID. Nomi normalizzati e insiemi di birrifici uguali con ID diversi vengono segnalati in review e restano distinti. Le voci senza famiglia confluiscono nei Territori inesplorati. La palette è in `src/design/theme.ts`. Il componente `GenerativePattern` disegna sei motivi SVG con seed stabile. I test verificano ripetibilità, ereditarietà dei temi e ingombri delle celle. Vedere docs/DESIGN_SYSTEM.md.
+Le cinque viste sono disponibili anche su /live. Vedere [visualizzazioni](docs/VISUALIZATIONS.md), [design](docs/DESIGN_SYSTEM.md) e [contratto JSON](docs/DATASETS.md). Il file esterno si configura con VITE_DATASET_URL in fase di avvio o build. Senza configurazione si carica la demo. Nessun backend, autenticazione, scrittura o rotazione automatica.
 
-`src/visualizations/index.tsx` registra i moduli. Treemap usa D3 su una copia del nodo, ResizeObserver per misurare la superficie e React per pulsanti e transizioni. La shell in `src/main.tsx` gestisce selezione, elenco, percorso, dettaglio minimo e fullscreen.
+## Verifiche e limiti
 
-Nessun backend, accesso autenticato, endpoint di scrittura, archivio reale, import o deploy. Ricerca e schede complete sono previste per lo Sprint 02. La rotazione Live attende gli altri moduli dello Sprint 03. Vedere AGENTS.md e docs/ per requisiti e roadmap.
+Node 24 e Chromium headless su Linux. Treemap a 320×568, 390×844, 430×932 e 1440×900, rotazione e fullscreen. Per i quattro nuovi grafici test a 320×568, 844×390 e 1440×900 con tocco simulato, tastiera, selezione fino a Bosco Alto e cronologia. Filtri e stato vuoto verificati anche in Live. Servono ancora prove su dispositivi fisici e con cataloghi reali di grandi dimensioni.

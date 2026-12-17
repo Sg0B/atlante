@@ -1,5 +1,6 @@
 import { hierarchy, type HierarchyNode } from "d3";
 export interface Beer {
+  keywords?: string[];
   id: string;
   name: string;
   breweries: string[];
