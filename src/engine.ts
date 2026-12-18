@@ -20,15 +20,28 @@ export interface Beer {
   availability: boolean | null;
 }
 export const unknown = "Territori inesplorati";
-/** Gruppo visivo temporaneo: voci assegnate direttamente a un nodo che ha anche sottostili. Non esiste nel DB. */
-export const ungrouped = "Senza sottostile";
+/**
+ * Gruppo residuale virtuale (DATA-03): voci assegnate direttamente a un nodo che ha
+ * anche sottostili. Porta esattamente il nome del nodo (IPA, Lager, Sidri…), non
+ * esiste nel DB e non è un nodo della tassonomia. Le voci senza classificazione
+ * restano invece nei Territori inesplorati: le due condizioni non si confondono.
+ */
+export const residualSuffix = "/~senza-sottostile";
+/** Etichetta pubblica dello stile: dichiarato, altrimenti il nodo assegnato. Mai un dichiarato inventato. */
+export function styleLabel(beer: Beer) {
+  if (beer.declaredStyle) return { text: beer.declaredStyle, declared: true };
+  const assigned = beer.substyle || beer.style || beer.family;
+  return assigned
+    ? { text: assigned, declared: false }
+    : { text: "Stile da identificare", declared: false };
+}
 export interface Entry {
   id: string;
   name: string;
   beer?: Beer;
   /** Taxonomy ID reale del nodo (assente su radice, Territori inesplorati e voci). */
   taxonomyId?: string;
-  /** Vero solo per il gruppo visivo Senza sottostile. */
+  /** Vero solo per il gruppo residuale virtuale (stesso nome del nodo genitore). */
   group?: boolean;
   /** Solo sui territori (famiglie): bevanda della tassonomia autonoma. */
   beverageType?: BeverageType;
@@ -76,8 +89,8 @@ export function identity(
 }
 /**
  * Le voci assegnate direttamente a un nodo che ha anche sottostili vanno in un
- * gruppo visivo Senza sottostile, che eredita il nodo: restano raggiungibili e
- * contate una volta sola. Le foglie mostrano direttamente le schede.
+ * gruppo residuale con il nome del nodo, che ne eredita l'identità: restano
+ * raggiungibili e contate una volta sola. Le foglie mostrano direttamente le schede.
  */
 function group(entry: Entry) {
   const children = entry.children ?? [];
@@ -88,8 +101,9 @@ function group(entry: Entry) {
   entry.children = [
     ...children.filter((c) => !c.beer),
     {
-      id: entry.id + "/~senza-sottostile",
-      name: ungrouped,
+      // ID invariato rispetto a VISUAL-01: i collegamenti esistenti restano validi.
+      id: entry.id + residualSuffix,
+      name: entry.name,
       group: true,
       ...(entry.taxonomyId ? { taxonomyId: entry.taxonomyId } : {}),
       children: direct,

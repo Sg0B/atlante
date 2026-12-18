@@ -123,11 +123,13 @@ test("root → Ale → IPA → Double IPA → scheda → indietro, colori e moti
   await tile(page, "IPA").click();
   await expect(page.locator("h1")).toHaveText("IPA");
   await ready(page);
-  await expect(tile(page, "Senza sottostile")).toHaveAttribute(
+  // Gruppo residuale: stesso nome del nodo, mai "Senza sottostile".
+  await expect(page.getByText("Senza sottostile")).toHaveCount(0);
+  await expect(tile(page, "IPA")).toHaveAttribute(
     "aria-label",
-    "Senza sottostile · 29 birre",
+    "IPA · 29 birre",
   );
-  await expect(tile(page, "Senza sottostile")).toHaveCSS(
+  await expect(tile(page, "IPA")).toHaveCSS(
     "background-color",
     hex(token("ipa").background),
   );

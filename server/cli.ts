@@ -3,6 +3,7 @@ import { createInterface } from "node:readline/promises";
 import { listUsers, removeUser, setUser } from "./auth";
 import { backupDatabase, restoreDatabase, verifyBackup } from "./backup";
 import { importDataset } from "./catalog";
+import { applyChangePlan } from "./changes";
 import { readConfig } from "./config";
 import { openDatabase, schemaVersion } from "./db";
 
@@ -12,6 +13,9 @@ const usage = `Uso: node build/server/cli.js <comando>
   user:remove <nome>          elimina l'utente e le sue sessioni
   user:list                   elenca gli utenti
   import <file.json|-> [--dry-run]  importa un archivio v1 o v2 in una transazione (- = stdin)
+  changes <piano.json|-> [--apply] [--approve id,id]
+                              modifiche puntuali per ID (DATA-03): senza --apply è un dry-run;
+                              con --apply crea prima un backup in BACKUP_DIR
   backup                      crea un backup coerente in BACKUP_DIR
   verify <file>               controlla integrità e versione di un backup
   restore <file>              ripristina un backup (solo a server fermo)`;
@@ -71,6 +75,29 @@ switch (command) {
     const report = importDataset(db, JSON.parse(text), {
       dryRun: flag === "--dry-run",
       expectedKind: config.DATASET_KIND,
+    });
+    console.log(JSON.stringify(report, null, 2));
+    db.close();
+    break;
+  }
+  case "changes": {
+    if (!arg) throw Error(usage);
+    const rest = process.argv.slice(4);
+    const apply = rest.includes("--apply");
+    const i = rest.indexOf("--approve");
+    const approve =
+      i >= 0 ? (rest[i + 1] ?? "").split(",").filter(Boolean) : [];
+    const text = arg === "-" ? await stdin() : readFileSync(arg, "utf8");
+    const db = open();
+    // Backup coerente prima di ogni scrittura: il ripristino usa il comando restore.
+    if (apply)
+      console.error(
+        "Backup:",
+        await backupDatabase(db, config.BACKUP_DIR, "pre-changes"),
+      );
+    const report = applyChangePlan(db, JSON.parse(text), {
+      dryRun: !apply,
+      approve,
     });
     console.log(JSON.stringify(report, null, 2));
     db.close();

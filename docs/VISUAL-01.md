@@ -28,7 +28,7 @@ Salvaguardia contrasto: se il composto del motivo all'opacità massima scende so
 - Definizioni `<pattern>` condivise per istanza (prefisso `useId`), deduplicate per stile effettivo, ricreate da React a ogni livello.
 - Gutter 2 px carta `#F5F0E7` e hairline interna sottile. Nessuna ombra, nessun angolo arrotondato.
 - Testo (`src/visualizations/label.ts`): nome e numero impilati, misurati con canvas sui font locali caricati; il nome va a capo su 1–3 righe e si riduce invece di essere troncato. Poi nome su una riga, poi solo numero, poi nessuna etichetta. Nome e numero restano nel nome accessibile e nell'Elenco (righe ≥ 44 px).
-- Gruppo visivo **Senza sottostile**: voci assegnate direttamente a un nodo che ha anche sottostili. Eredita il token del nodo, non esiste nel DB, ogni voce è contata una volta.
+- Gruppo residuale virtuale (da DATA-03 porta il nome esatto del nodo, ad esempio **IPA** dentro IPA; prima era "Senza sottostile"): voci assegnate direttamente a un nodo che ha anche sottostili. Eredita il token del nodo, non esiste nel DB, ogni voce è contata una volta.
 - La superficie resta il numero di schede nel filtro corrente.
 
 ## Altre visualizzazioni

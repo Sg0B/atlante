@@ -9,6 +9,7 @@ import {
   beverageLabel,
   countText,
   producerLabel,
+  styleLabel,
   type Branch,
   type Beer,
 } from "./engine";
@@ -209,6 +210,7 @@ export function BeerCard({
   // Velo piatto del colore della scheda: il motivo continua, attenuato, sotto le informazioni.
   const [r, g, b] = rgb(token.background);
   const longest = Math.max(...beer.name.split(/\s+/).map((w) => w.length), 4);
+  const label = styleLabel(beer);
   return (
     <article className="record" style={style}>
       <div className="sheet">
@@ -222,8 +224,8 @@ export function BeerCard({
             · {beer.status}
           </small>
           <h2 lang="it">{beer.name}</h2>
-          <p className="declared">
-            {beer.declaredStyle ?? "Stile da identificare"}
+          <p className="declared" data-declared={label.declared}>
+            {label.text}
           </p>
         </header>
         <div
@@ -249,6 +251,12 @@ export function BeerCard({
             </dd>
             <dt>Disponibilità</dt>
             <dd>{availability(beer)}</dd>
+            {!beer.declaredStyle && (
+              <>
+                <dt>Stile dichiarato</dt>
+                <dd>Non indicato</dd>
+              </>
+            )}
             {!!beer.tags.length && (
               <>
                 <dt>Tag</dt>
@@ -293,7 +301,7 @@ export function BreweryCard({
         {beers.map((b) => (
           <button key={b.id} onClick={() => choose(b.id)}>
             {b.name}
-            <small>{b.declaredStyle ?? "Stile da identificare"}</small>
+            <small>{styleLabel(b).text}</small>
             <ArrowUpRight size={16} />
           </button>
         ))}
