@@ -15,7 +15,8 @@
     "start": "node build/server/index.js",
     "admin": "node build/server/cli.js",
     "test:scale": "node scripts/scale.mjs",
-    "leggimenu": "node build/server/leggimenu.js"
+    "leggimenu": "node build/server/leggimenu.js",
+    "icons": "node tools/icons/icons.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",
