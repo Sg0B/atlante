@@ -11,3 +11,8 @@ build/
 *.sqlite-*
 !.env.example
 .e2e-data/
+# DATA-03: manifest, audit e piani contengono il catalogo privato di lavoro.
+DATA-03-*.json
+atlante-audit-*.json
+piano-*.json
+changes-*.json

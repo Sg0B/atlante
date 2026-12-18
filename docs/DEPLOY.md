@@ -44,6 +44,15 @@ docker compose exec -T atlante node build/server/cli.js import - --dry-run < arc
 docker compose exec -T atlante node build/server/cli.js import - < archivio.json
 ```
 
+## Modifiche puntuali (DATA-03)
+
+Piani di modifica per ID, mai un reimport. Il dry-run è il comportamento predefinito; `--apply` crea prima un backup `pre-changes-*.sqlite`. Vedere [DATA-03](DATA-03.md).
+
+```sh
+docker compose exec -T atlante node build/server/cli.js changes - < piano-data03.json > changes-dryrun.json
+docker compose exec -T atlante node build/server/cli.js changes - --apply < piano-data03.json > changes-apply.json
+```
+
 ## Backup e ripristino
 
 ```sh

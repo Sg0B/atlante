@@ -12,6 +12,7 @@ export default defineConfig({
         index: "server/index.ts",
         cli: "server/cli.ts",
         leggimenu: "tools/leggimenu/cli.ts",
+        data03: "tools/data03/cli.ts",
       },
       output: { entryFileNames: "[name].js" },
     },

@@ -37,4 +37,4 @@ Il parametro maker identifica un birrificio tramite ID, mentre brewery filtra pe
 
 ## VISUAL-01 · colori
 
-Tutte le viste leggono il colore da `appearance(nodo).chart` (token del ramo specifico). Solo la Treemap usa i motivi SVG. Le voci assegnate direttamente a un nodo che ha anche sottostili formano il gruppo visivo Senza sottostile, presente in tutte le viste. Vedere [VISUAL-01](VISUAL-01.md).
+Tutte le viste leggono il colore da `appearance(nodo).chart` (token del ramo specifico). Solo la Treemap usa i motivi SVG. Le voci assegnate direttamente a un nodo che ha anche sottostili formano un gruppo residuale virtuale con il nome esatto del nodo (IPA, Lager, Sidri…), presente in tutte le viste; non è un nodo della tassonomia e non si confonde con i Territori inesplorati (voci senza classificazione). Vedere [DATA-03](DATA-03.md). Vedere [VISUAL-01](VISUAL-01.md).

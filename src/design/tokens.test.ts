@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import registry from "./visual-registry.json";
 import fixture from "../../e2e/fixtures/visual-rc2.json";
 import { parseDataset } from "../data/load";
-import { createAtlas, tally, ungrouped, type Branch } from "../engine";
+import { createAtlas, tally, type Branch } from "../engine";
 import { appearance, tokenOf } from "./theme";
 import {
   blend,
@@ -144,7 +144,7 @@ test("geometria locale: solo tracciati, niente script o risorse esterne", () => 
   }
 });
 
-test("fixture RC2: conteggi per famiglia e gruppo Senza sottostile", () => {
+test("fixture RC2: conteggi per famiglia e gruppo residuale con il nome del nodo", () => {
   const { records } = parseDataset(fixture);
   const { root } = createAtlas(records);
   const counts = (n: Branch) =>
@@ -164,13 +164,13 @@ test("fixture RC2: conteggi per famiglia e gruppo Senza sottostile", () => {
     "Stout e Porter": 69,
     "Belghe e d'abbazia": 36,
     "Birre di frumento": 28,
-    [ungrouped]: 5,
+    Ale: 5,
   });
   const ipa = ale.children!.find((n) => n.data.name === "IPA")!;
   expect(counts(ipa)).toMatchObject({
     "Double IPA": 30,
     NEIPA: 30,
-    [ungrouped]: 29,
+    IPA: 29,
   });
   // Ogni scheda una sola volta.
   const ids = root.leaves().map((n) => n.data.id);

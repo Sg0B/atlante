@@ -1,5 +1,5 @@
 import { appearance } from "../design/theme";
-import { beverageLabel, countText, producerLabel } from "../engine";
+import { beverageLabel, countText, producerLabel, styleLabel } from "../engine";
 import { MotifFill } from "../design/Motif";
 import type { spotlight } from "./player";
 export function Spotlight({
@@ -41,7 +41,7 @@ export function Spotlight({
             </>
           ) : (
             <>
-              <p>{beer.declaredStyle ?? "Stile da identificare"}</p>
+              <p>{styleLabel(beer).text}</p>
               <small>
                 {beer.producers.join(" × ") || "Produttore da identificare"}
               </small>

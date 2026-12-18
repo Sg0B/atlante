@@ -19,7 +19,10 @@ const stamp = (d = new Date()) =>
  */
 export async function backupDatabase(db: DB, dir: string, label = "atlante") {
   mkdirSync(dir, { recursive: true });
-  const target = join(dir, `${label}-${stamp()}.sqlite`);
+  // Due backup nello stesso secondo non si sovrascrivono: il secondo prende un suffisso.
+  const base = join(dir, `${label}-${stamp()}`);
+  let target = base + ".sqlite";
+  for (let i = 2; existsSync(target); i++) target = `${base}-${i}.sqlite`;
   await db.backup(target);
   // Il backup diventa un file unico e autosufficiente, senza -wal/-shm accanto.
   const copy = new Database(target, { fileMustExist: true });

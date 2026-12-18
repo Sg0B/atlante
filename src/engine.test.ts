@@ -1,5 +1,12 @@
 import { expect, test } from "vitest";
-import { countLabel, createAtlas, tally, unknown } from "./engine";
+import {
+  countLabel,
+  createAtlas,
+  residualSuffix,
+  styleLabel,
+  tally,
+  unknown,
+} from "./engine";
 import { demo } from "./data/demo";
 import { layout } from "./visualizations/Treemap";
 const { root, path, resolve } = createAtlas(demo);
@@ -58,4 +65,56 @@ test("birre e sidri: territorio autonomo e conteggi separati", () => {
   expect(
     root.children!.filter((n) => n.data.beverageType === "beer").length,
   ).toBe(4);
+});
+
+test("DATA-03: gruppo residuale con il nome esatto del nodo, distinto dai non classificati", () => {
+  const base = demo[0];
+  const make = (id: string, over: Partial<typeof base>) => ({
+    ...base,
+    id,
+    name: id,
+    producerIds: [id],
+    ...over,
+  });
+  const records = [
+    make("a", {
+      family: "Ale",
+      style: "IPA",
+      substyle: "",
+      taxonomyPath: ["ale", "ipa"],
+    }),
+    make("b", {
+      family: "Ale",
+      style: "IPA",
+      substyle: "Double IPA",
+      taxonomyPath: ["ale", "ipa", "double-ipa"],
+    }),
+    make("c", { family: "", style: "", substyle: "", taxonomyPath: [] }),
+  ];
+  const { root, resolve } = createAtlas(records);
+  const ipa = resolve("atlas/Ale/IPA");
+  const residual = ipa.children!.find((n) => n.data.group)!;
+  expect(residual.data.name).toBe("IPA");
+  expect(residual.data.taxonomyId).toBe("ipa");
+  expect(residual.data.id).toBe("atlas/Ale/IPA" + residualSuffix);
+  expect(residual.leaves().map((n) => n.data.beer!.id)).toEqual(["a"]);
+  // Chi non ha classificazione resta nei Territori inesplorati, non nel residuale.
+  const lost = root.children!.find((n) => n.data.name === unknown)!;
+  expect(lost.data.group).toBeUndefined();
+  expect(root.value).toBe(3);
+});
+
+test("DATA-03: stile pubblico dichiarato, altrimenti il nodo assegnato", () => {
+  const base = { ...demo[0], family: "Ale", style: "Scotch Ale", substyle: "" };
+  expect(styleLabel({ ...base, declaredStyle: "Wee Heavy" })).toEqual({
+    text: "Wee Heavy",
+    declared: true,
+  });
+  expect(styleLabel({ ...base, declaredStyle: null })).toEqual({
+    text: "Scotch Ale",
+    declared: false,
+  });
+  expect(
+    styleLabel({ ...base, declaredStyle: null, family: "", style: "" }),
+  ).toEqual({ text: "Stile da identificare", declared: false });
 });
