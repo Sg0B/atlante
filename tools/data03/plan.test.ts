@@ -73,7 +73,7 @@ test("istantanea del manifest diversa dall'audit: errore, nessuna identità dedo
   );
 });
 
-test("approvazione implicita, identità incerta e rinomina invariata", () => {
+test("approvazione implicita, nota e rinomina invariata", () => {
   const p = buildPlan(
     decisions({
       confirmation: "implicit",
@@ -85,7 +85,7 @@ test("approvazione implicita, identità incerta e rinomina invariata", () => {
   );
   expect(p.records[0].decision).toMatchObject({
     requiresApproval: "implicit",
-    keepStatus: true,
+    note: "variante incerta",
     rename: null,
     status: null,
   });

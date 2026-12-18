@@ -84,7 +84,6 @@ const decision = (
   rename: null,
   addTags: [],
   status: null,
-  keepStatus: false,
   requiresApproval: null,
   note: null,
   ...over,
@@ -114,7 +113,6 @@ function makePlan(decisions: Record<string, Rec["decision"]> = {}): ChangePlan {
     rules: {
       refineDeclared: true,
       ddhTag: "ddh",
-      promoteStatus: true,
       blockingFlags: ["verifica_specifica"],
     },
     records: archive.drinks.map((d) => ({
@@ -180,7 +178,8 @@ test("decisioni: alias, rinomina, nodi nuovi solo se servono, tag risolti per no
   expect(row("d-alfa")).toMatchObject({
     name: "Alfa Doppia",
     taxonomyId: "double-ipa",
-    status: "identificata",
+    // Approvare lo stile non conferma l'identità: lo stato resta.
+    status: "parziale",
     // Il tag esistente "Senza glutine" è lo stesso Gluten Free: nessun doppione.
     tagIds: ["senza-glutine"],
     availability: true,
@@ -277,26 +276,45 @@ test("approvazione implicita: applicata solo con --approve", () => {
   expect(row("d-eta").taxonomyId).toBe("best-bitter");
 });
 
-test("stato esplicito e identità incerta", () => {
-  applyChangePlan(
-    db,
-    makePlan({
-      "d-alfa": decision({ style: "IPA", status: "da identificare" }),
-      "d-eta": decision({ style: "Bitter", keepStatus: true }),
-    }),
-  );
+test("stato: cambia solo con una decisione esplicita", () => {
+  db.prepare(
+    "UPDATE drinks SET status = 'da identificare' WHERE id = 'd-gamma'",
+  ).run();
+  const plan = makePlan({
+    "d-alfa": decision({ style: "IPA", status: "da identificare" }),
+    "d-eta": decision({ style: "Best Bitter" }),
+    "d-mela": decision({ style: "Sidro alla frutta", status: "identificata" }),
+  });
+  plan.records.find((r) => r.id === "d-gamma")!.expect.status =
+    "da identificare";
+  const r = applyChangePlan(db, plan);
   expect(row("d-alfa").status).toBe("da identificare");
-  expect(row("d-eta").status).toBe("parziale");
+  // Stile approvato, identità non confermata: stato precedente.
+  expect(row("d-eta")).toMatchObject({
+    taxonomyId: "best-bitter",
+    status: "parziale",
+  });
+  expect(row("d-mela")).toMatchObject({
+    taxonomyId: "sidro-frutta",
+    status: "identificata",
+  });
+  // Nessuna promozione automatica, nemmeno con nome, produttore e stile coincidenti.
+  expect(row("d-gamma").status).toBe("da identificare");
+  const statusChanges = r.changed.filter((c) => c.fields.status);
+  expect(statusChanges.map((c) => [c.id, c.origin])).toEqual([
+    ["d-alfa", "decisione"],
+    ["d-mela", "decisione"],
+  ]);
 });
 
-test("regole automatiche: dichiarato esatto, nessuna retrocessione, DDH, stato prudente", () => {
+test("regole automatiche: dichiarato esatto, nessuna retrocessione, DDH, stato invariato", () => {
   const plan = makePlan();
   plan.records.find((r) => r.id === "d-eta")!.flags = ["verifica_specifica"];
   const r = applyChangePlan(db, plan);
-  // Sinonimo esatto DIPA → Double IPA e stato completo.
+  // Sinonimo esatto DIPA → Double IPA; lo stato non cambia.
   expect(row("d-beta")).toMatchObject({
     taxonomyId: "double-ipa",
-    status: "identificata",
+    status: "parziale",
   });
   expect(
     db
@@ -308,13 +326,9 @@ test("regole automatiche: dichiarato esatto, nessuna retrocessione, DDH, stato p
   expect(row("d-delta").taxonomyId).toBe("baltic");
   // Dichiarato più generico del nodo: resta il nodo più preciso.
   expect(row("d-eps").taxonomyId).toBe("double-ipa");
-  // DDH dal nome; stile ampio non vuol dire incompleto.
-  expect(row("d-gamma")).toMatchObject({
-    tagIds: ["ddh"],
-    status: "identificata",
-  });
-  // Il nome ripete il produttore: non basta per l'identificazione.
-  expect(row("d-zeta").status).toBe("parziale");
+  // DDH dal nome, stato invariato.
+  expect(row("d-gamma")).toMatchObject({ tagIds: ["ddh"], status: "parziale" });
+  expect(r.changed.every((c) => !c.fields.status)).toBe(true);
   expect(r.heldForReview).toEqual([
     { id: "d-eta", name: "Eta", reasons: ["verifica_specifica"] },
   ]);

@@ -164,7 +164,6 @@ export function buildPlan(decisions: Decisions, audit: Audit): ChangePlan {
     rules: {
       refineDeclared: true,
       ddhTag: "ddh",
-      promoteStatus: true,
       blockingFlags,
     },
     records: audit.records.map((r) => {
@@ -189,7 +188,6 @@ export function buildPlan(decisions: Decisions, audit: Audit): ChangePlan {
                 ...new Set(d.addTags.map((t) => tagOf[t.toLowerCase()])),
               ],
               status: d.status ? statusOf[d.status] : null,
-              keepStatus: Boolean(d.note),
               requiresApproval: d.confirmation ?? null,
               note: d.note ?? null,
             }

@@ -21,6 +21,16 @@ async function fixture(page: Page) {
         tagIds: ["ddh", "gluten-free"],
       },
     );
+    // Stesso trattamento con identità non confermata: lo stato non decide l'etichetta.
+    Object.assign(
+      data.drinks.find((d: { id: string }) => d.id === "v003"),
+      {
+        taxonomyId: "scotch-ale",
+        declaredStyle: null,
+        status: "da identificare",
+        producerIds: [],
+      },
+    );
     // Nodo nuovo approvato: eredita l'identità grafica del genitore.
     data.taxonomy.push({
       id: "best-bitter",
@@ -85,4 +95,24 @@ test("gruppo residuale con il nome del nodo in treemap e viste radiali", async (
   await expect(
     page.getByRole("button", { name: /^Best Bitter · 1 birra$/ }),
   ).toBeVisible();
+});
+
+test("etichetta dello stile e gruppo residuale indipendenti dallo stato", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await fixture(page);
+  await page.goto("/?n=beer%2Fv003");
+  const card = page.locator(".record");
+  await expect(card.locator("header small")).toContainText("da identificare");
+  await expect(card.locator(".declared")).toHaveText("Scotch Ale");
+  await expect(card.locator(".declared")).toHaveAttribute(
+    "data-declared",
+    "false",
+  );
+  await expect(card.locator("dd", { hasText: "Non indicato" })).toBeVisible();
+  // Le due voci (identificata e da identificare) stanno nello stesso nodo, contate una volta.
+  await page.goto("/?view=treemap&n=atlas%2FAle%2FScotch%2520Ale");
+  await expect(page.locator("h1")).toHaveText("Scotch Ale");
+  await expect(page.locator(".tile", { hasText: "Scheda 003" })).toHaveCount(1);
 });

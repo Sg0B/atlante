@@ -39,8 +39,6 @@ export const changePlanSchema = z.strictObject({
     refineDeclared: z.boolean(),
     /** Tag DDH se esplicito nel nome o nello stile dichiarato. */
     ddhTag: id.nullable(),
-    /** Stato identificata quando nome, produttore e stile sono sufficienti. */
-    promoteStatus: z.boolean(),
     /** Segnalazioni dell'audit che escludono le regole automatiche. */
     blockingFlags: text.array(),
   }),
@@ -56,17 +54,15 @@ export const changePlanSchema = z.strictObject({
         status,
       }),
       flags: text.array(),
-      /** Proposta o nota dell'audit presente: niente promozione automatica dello stato. */
+      /** Proposta o nota di revisione presente nell'audit. */
       reviewed: z.boolean(),
       decision: z
         .strictObject({
           style: text.nullable(),
           rename: text.nullable(),
           addTags: id.array(),
-          /** Stato esplicito approvato; altrimenti identificata se c'è un produttore. */
+          /** Stato esplicito approvato; senza, lo stato attuale resta invariato. */
           status: status.nullable(),
-          /** Identità incerta: lo stato resta quello attuale. */
-          keepStatus: z.boolean(),
           /** Approvazione non esplicita: si applica solo con --approve <id>. */
           requiresApproval: z.string().nullable(),
           note: z.string().nullable(),
@@ -446,13 +442,9 @@ export function applyChangePlan(
           target.taxonomyId = r.id;
         }
         if (d.rename) target.name = d.rename;
+        // Lo stato cambia solo con una decisione esplicita: approvare lo stile
+        // non conferma l'identità completa della voce.
         if (d.status) target.status = d.status;
-        else if (
-          !d.keepStatus &&
-          producers.length &&
-          (target.taxonomyId ?? row.taxonomyId)
-        )
-          target.status = "identificata";
         wantTags.push(...d.addTags);
       } else {
         // Regole automatiche: solo dichiarazioni esplicite e corrispondenze esatte.
@@ -477,7 +469,6 @@ export function applyChangePlan(
         const declared = row.declaredStyle
           ? existing(row.declaredStyle, row.beverageType)
           : [];
-        let node = row.taxonomyId;
         if (
           plan.rules.refineDeclared &&
           !blocking.length &&
@@ -490,24 +481,8 @@ export function applyChangePlan(
             !ancestors(row.taxonomyId).includes(exact)
           ) {
             target.taxonomyId = exact;
-            node = exact;
           }
         }
-        if (
-          plan.rules.promoteStatus &&
-          !blocking.length &&
-          !rec.reviewed &&
-          row.status !== "identificata" &&
-          producers.length &&
-          // Un nome che ripete il produttore o lo stile non identifica la voce.
-          ![...producers, row.declaredStyle ?? ""].some(
-            (p) => normalizeName(p) === normalizeName(row.name),
-          ) &&
-          node &&
-          declared.length === 1 &&
-          declared[0] === node
-        )
-          target.status = "identificata";
       }
       if (
         plan.rules.ddhTag &&

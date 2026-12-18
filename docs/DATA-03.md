@@ -34,15 +34,15 @@ I nodi nuovi non hanno una voce nel `visual-registry.json`: `resolveToken` eredi
 
 ## Regole automatiche sulle voci senza decisione
 
-Solo dichiarazioni esplicite, mai fatti esterni o rinomine:
+Solo dichiarazioni esplicite, mai fatti esterni, rinomine o cambi di stato:
 
 1. **Stile dichiarato esatto**: se lo stile dichiarato coincide con un solo nodo o sinonimo ed è diverso dal nodo assegnato, la voce passa a quel nodo (`classification = automatica`). Mai verso un antenato più generico (ad esempio West Coast IPA dichiarata IPA resta West Coast IPA).
 2. **DDH**: tag DDH se la sigla isolata o “double dry hop…” compare nel nome o nello stile dichiarato.
-3. **Stato**: `identificata` solo se ci sono produttore e stile dichiarato che corrisponde esattamente al nodo assegnato, il nome non ripete produttore o stile, e l'audit non ha proposte, note o segnalazioni bloccanti. Uno stile ampio non rende la voce incompleta.
+3. **Stato**: nessuna promozione automatica. Approvare uno stile non conferma l'identità completa della voce: lo stato cambia solo con un valore esplicito nella decisione (ad esempio Scotch Ale e Hefeweizen → `da identificare`), altrimenti resta quello attuale.
 
 Segnalazioni bloccanti: `verifica_specifica`, `stile_misto_o_mappatura_da_rivedere`, `produttore_assente`. Le voci escluse finiscono in `heldForReview`.
 
-Le decisioni con approvazione implicita (`confirmation`) restano in `awaitingApproval` finché non si passa `--approve <id>`. Una decisione con `note` (identità incerta) conserva lo stato attuale.
+Le decisioni con approvazione implicita (`confirmation`) restano in `awaitingApproval` finché non si passa `--approve <id>`. Gruppo residuale ed etichette degli stili dipendono solo dalla classificazione, mai dallo stato di identificazione.
 
 ## Visualizzazione
 
