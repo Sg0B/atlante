@@ -8,7 +8,11 @@ export default defineConfig({
     emptyOutDir: true,
     target: "node24",
     rollupOptions: {
-      input: { index: "server/index.ts", cli: "server/cli.ts" },
+      input: {
+        index: "server/index.ts",
+        cli: "server/cli.ts",
+        leggimenu: "tools/leggimenu/cli.ts",
+      },
       output: { entryFileNames: "[name].js" },
     },
   },

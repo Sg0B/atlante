@@ -15,3 +15,6 @@ Solo birre e sidri (beverageType beer, cider); nessun'altra bevanda. Il sidro ha
 
 ## Laboratorio Birraio · Sprint 07
 L'area /admin (src/admin) è un chunk separato e privilegia lo smartphone: campi a 16 px, pulsanti di almeno 48 px, navigazione in basso. Nessuna route di cancellazione: le voci storiche si modificano, non si eliminano. La classificazione automatica usa solo src/data/classify.ts; le incertezze vanno in revisione (classification da_rivedere), mai indovinate. Il verificatore locale /admin/import non invia nulla finché l'utente non sceglie di salvare. Niente servizi AI a pagamento, prezzi, quantità, recensioni o magazzino.
+
+## DATA-01 · Leggimenu
+Lo script in tools/leggimenu estrae solo i campi previsti da docs/DATA-01.md. Niente prezzi, immagini o descrizioni integrali. Non aggirare blocchi del sito: al primo rifiuto ci si ferma. L'output va in data/ (non versionato) e non si importa mai automaticamente. Le classificazioni non certe restano senza nodo.

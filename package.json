@@ -5,16 +5,17 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && npm run build:server",
-    "test": "vitest run src server",
+    "test": "vitest run src server tools",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src server",
+    "lint": "eslint src server tools",
     "e2e": "playwright test",
     "dev:server": "node --watch --env-file-if-exists=.env build/server/index.js",
     "build:server": "vite build --config vite.server.config.ts",
     "start": "node build/server/index.js",
     "admin": "node build/server/cli.js",
-    "test:scale": "node scripts/scale.mjs"
+    "test:scale": "node scripts/scale.mjs",
+    "leggimenu": "node build/server/leggimenu.js"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",
@@ -23,6 +24,7 @@
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/archivo-black": "^5.3.1",
     "better-sqlite3": "^13.2.0",
+    "cheerio": "^1.2.0",
     "d3": "^7.9.2",
     "fastify": "^5.12.10",
     "lucide-react": "^1.94.0",
@@ -36,8 +38,8 @@
     "@playwright/test": "^1.66.0",
     "@types/better-sqlite3": "^9.6.0",
     "@types/d3": "^7.4.3",
-    "@types/papaparse": "^5.5.3",
     "@types/node": "^26.6.12",
+    "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

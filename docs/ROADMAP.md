@@ -36,7 +36,7 @@ L'Atlante include birre e sidri; esclusi vini, distillati, cocktail e altre beva
 
 - Sprint 05: contratto e CSV passano a v2; v1 accettato con conversione esplicita.
 - Sprint 06: database, API, import, ricerca, filtri, statistiche, Live e Laboratorio Birraio adeguati.
-- Sprint 07 e DATA-01: non presenti nel repository al momento dell'addendum; applicare gli stessi vincoli quando verranno definiti.
+- Sprint 07 e DATA-01: stessi vincoli, applicati quando sono stati definiti.
 
 ## Sprint 06 — Persistent Data Layer
 
@@ -45,3 +45,7 @@ Server Fastify e SQLite con migrazioni versionate, API pubbliche in sola lettura
 ## Sprint 07 — Laboratorio Birraio
 
 Area privata /admin mobile-first con accesso, inserimento rapido (bevanda, nome, produttore, stile), autocompletamento, classificazione automatica tramite tassonomia e sinonimi, coda Da rivedere, modifica delle voci, disponibilità facoltativa, import JSON e CSV con anteprima e salvataggio, duplicati segnalati, esportazione JSON e CSV v2, storico importazioni. Nessuna cancellazione, nessun prezzo, quantità, recensione o magazzino, nessun servizio AI. Restano da fare: gestione di tag e sinonimi da interfaccia, unione assistita dei duplicati, prove su telefoni fisici.
+
+## DATA-01 — Estrazione archivio Leggimenu
+
+Script una tantum (tools/leggimenu) che legge le categorie di birre e sidri del menu pubblico, dal sito o da pagine salvate dal browser, e produce file grezzi, candidati normalizzati in contratto v2, produttori, revisione, classificazioni incerte, report e proposta di archivio. Nessun prezzo, immagine o descrizione integrale. Nessuna importazione automatica, nessuna disponibilità assegnata. Da server cloud il sito risponde 403 (Cloudflare) e lo script si ferma senza aggirare il blocco. I file estratti restano fuori dal repository. Vedere [DATA-01](DATA-01.md). Restano da fare: revisione manuale dei candidati, approvazione della tassonomia proposta, importazione.
