@@ -46,7 +46,7 @@ for (const [width, height] of [
     await p.goBack();
     await expect(p.locator("h1")).toHaveText("American IPA");
     await p.getByText("Indice").click();
-    await expect(p.locator("h1")).toHaveText("Famiglie birrarie");
+    await expect(p.locator("h1")).toHaveText("Birre e sidri");
   });
 }
 test("elenco e link diretto con movimento ridotto", async ({ page: p }) => {
@@ -58,10 +58,11 @@ test("elenco e link diretto con movimento ridotto", async ({ page: p }) => {
   await expect(p.locator("h1")).toHaveText("Territori inesplorati");
   await expect(p.locator(".scene")).toHaveCSS("animation-name", "none");
 });
-test("admin non operativo", async ({ page: p }) => {
+test("admin protetto da accesso", async ({ page: p }) => {
   await p.goto("/admin");
   await expect(p.locator("h1")).toHaveText("Laboratorio Birraio");
-  await expect(p.locator("form,input,button")).toHaveCount(0);
+  await expect(p.getByLabel("Password")).toBeVisible();
+  await expect(p.getByText("Nuova voce")).toHaveCount(0);
 });
 test("live fullscreen", async ({ page: p }) => {
   await p.setViewportSize({ width: 1600, height: 900 });
@@ -91,7 +92,7 @@ test("pattern e testi entro le celle", async ({ page }) => {
         page.evaluate(() => {
           const tiles = [...document.querySelectorAll(".tile")];
           return (
-            tiles.length === 5 &&
+            tiles.length === 6 &&
             tiles.every((tile) => {
               const box = tile.getBoundingClientRect();
               const svg = tile

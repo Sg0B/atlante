@@ -1,5 +1,11 @@
 import { useRef, useState } from "react";
 import { preview, type Preview } from "./data/import";
+import { ServerImport } from "./admin/ServerImport";
+import { beverageLabel } from "./engine";
+const count = <T extends string>(
+  items: { type?: T; beverageType?: T }[],
+  t: T,
+) => items.filter((i) => (i.beverageType ?? i.type) === t).length;
 import "./import.css";
 function Report({ title, items }: { title: string; items: string[] }) {
   const [limit, more] = useState(25);
@@ -20,7 +26,14 @@ function Report({ title, items }: { title: string; items: string[] }) {
     </div>
   );
 }
-export function ImportPage() {
+export function ImportPage({
+  embedded = false,
+  saved,
+}: {
+  /** Dentro il Laboratorio: senza titolo né ritorno, e aggiorna l'archivio dopo il salvataggio. */
+  embedded?: boolean;
+  saved?: () => void;
+} = {}) {
   const [result, set] = useState<Preview>();
   const [busy, reading] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -52,18 +65,18 @@ export function ImportPage() {
     link.href = URL.createObjectURL(
       new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
     );
-    link.download = "atlante-" + data.kind + "-v1.json";
+    link.download = "atlante-" + data.kind + "-v2.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
   return (
     <main className="importer">
-      <a href="/admin">← Laboratorio Birraio</a>
-      <h1>Importa archivio</h1>
+      {!embedded && <a href="/admin">← Laboratorio Birraio</a>}
+      {embedded ? <h2>Importa archivio</h2> : <h1>Importa archivio</h1>}
       <p>Verifica locale · JSON o CSV UTF-8 · versione 1</p>
       <p>
-        Il file resta nel browser. Nessun salvataggio sul server. L’archivio
-        pubblico rimane invariato.
+        La verifica avviene nel browser. Il file arriva al server solo dopo
+        accesso, simulazione e conferma esplicita.
       </p>
       <label>
         Seleziona file
@@ -84,19 +97,26 @@ export function ImportPage() {
               <h2>
                 {data.kind === "demo" ? "Dati demo" : "Catalogo da verificare"}
               </h2>
+              {result.upgraded && (
+                <p>Formato v1 convertito in v2: tutte le voci sono birre.</p>
+              )}
               <p>
-                {data.beers.length} birre · {data.breweries.length} birrifici ·{" "}
+                {count(data.drinks, "beer")} birre ·{" "}
+                {count(data.drinks, "cider")} sidri ·{" "}
+                {count(data.producers, "brewery")} birrifici ·{" "}
+                {count(data.producers, "cidery")} produttori di sidro ·{" "}
                 {data.taxonomy.length} nodi · {data.synonyms.length} sinonimi ·{" "}
                 {data.tags.length} tag
               </p>
               <Report title="Da verificare" items={result.warnings} />
-              <h2>Anteprima · prime 10 birre</h2>
-              {data.beers.slice(0, 10).map((b) => (
+              <h2>Anteprima · prime 10 voci</h2>
+              {data.drinks.slice(0, 10).map((b) => (
                 <div className="sample" key={b.id}>
-                  <strong>{b.name}</strong> · {b.id}
+                  <strong>{b.name}</strong> · {beverageLabel[b.beverageType]} ·{" "}
+                  {b.id}
                   <p>
                     {b.declaredStyle ?? "Stile mancante"} ·{" "}
-                    {b.breweryIds.join(" × ") || "Birrificio sconosciuto"}
+                    {b.producerIds.join(" × ") || "Produttore sconosciuto"}
                   </p>
                 </div>
               ))}
@@ -107,6 +127,7 @@ export function ImportPage() {
               <button className="active" onClick={download}>
                 Conferma e scarica JSON
               </button>
+              <ServerImport file={data} saved={saved} />
             </>
           )}
           <button

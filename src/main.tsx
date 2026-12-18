@@ -22,7 +22,7 @@ import {
   Info,
 } from "lucide-react";
 
-import { createAtlas, type Branch } from "./engine";
+import { countLabel, createAtlas, type Branch } from "./engine";
 import { matches, type Dataset } from "./data/load";
 import { Filters, fields } from "./Filters";
 import { lazy, Suspense, useMemo } from "react";
@@ -43,7 +43,7 @@ function shortName(id: string) {
 const route = location.pathname.replace(/\/$/, "");
 const live = route === "/live",
   admin = route === "/admin";
-function App({ records, kind, breweries }: Dataset) {
+function App({ records, kind, producers }: Dataset) {
   const all = useMemo(() => createAtlas(records), [records]);
   const [today, refresh] = useState(() => daily(new Date()));
   useEffect(() => {
@@ -64,16 +64,16 @@ function App({ records, kind, breweries }: Dataset) {
     automatic && (selected.data.beer || !selected.value)
       ? atlas.root
       : selected;
-  const feature = live ? spotlight(player.current, node, breweries) : null;
+  const feature = live ? spotlight(player.current, node, producers) : null;
   const [wide, expand] = useState(false);
   const [origin, anchor] = useState("center");
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const producer = automatic
     ? undefined
-    : breweries.find((b) => b.id === params.get("maker"));
+    : producers.find((b) => b.id === params.get("maker"));
   const associated = producer
-    ? records.filter((b) => b.breweryIds.includes(producer.id))
+    ? records.filter((b) => b.producerIds.includes(producer.id))
     : [];
   const invalid =
     !automatic &&
@@ -274,12 +274,10 @@ function App({ records, kind, breweries }: Dataset) {
                   {invalid
                     ? "Voce non disponibile"
                     : (producer?.name ??
-                      (node.depth ? node.data.name : "Famiglie birrarie"))}
+                      (node.depth ? node.data.name : "Birre e sidri"))}
                 </h1>
                 {!invalid && !producer && !beer && (
-                  <p>
-                    {node.value} {node.value === 1 ? "birra" : "birre"}
-                  </p>
+                  <p>{countLabel(node)}</p>
                 )}{" "}
               </div>
               <aside>
@@ -299,7 +297,7 @@ function App({ records, kind, breweries }: Dataset) {
                 {wide && <b>{badge}</b>}
                 <SearchArchive
                   root={all.root}
-                  breweries={breweries}
+                  producers={producers}
                   open={show}
                   maker={maker}
                 />
@@ -478,10 +476,16 @@ function Source() {
 const ImportPage = lazy(() =>
   import("./ImportPage").then((m) => ({ default: m.ImportPage })),
 );
+// Il Laboratorio Birraio è un chunk separato: il pubblico non lo scarica.
+const Lab = lazy(() => import("./admin/Lab").then((m) => ({ default: m.Lab })));
 createRoot(document.getElementById("root")!).render(
   route === "/admin/import" ? (
     <Suspense fallback={<p>Caricamento…</p>}>
       <ImportPage />
+    </Suspense>
+  ) : admin ? (
+    <Suspense fallback={<p>Caricamento…</p>}>
+      <Lab />
     </Suspense>
   ) : (
     <Source />

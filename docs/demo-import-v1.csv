@@ -1,0 +1,9 @@
+version,kind,entity,id,name,parentId,alias,taxonomyId,breweryIds,tagIds,declaredStyle,source,status,availability
+1,demo,breweries,d0,Officina delle Felci,,,,,,,,,
+1,demo,breweries,d1,Orto di Carta,,,,,,,,,
+1,demo,tags,ddh,DDH,,,,,,,,,
+1,demo,taxonomy,ale,Ale,,,,,,,,,
+1,demo,taxonomy,ipa,IPA,ale,,,,,,,,
+1,demo,taxonomy,american,American IPA,ipa,,,,,,,,
+1,demo,synonyms,,,,India Pale Ale,ipa,,,,,,
+1,demo,beers,demo-bosco-alto,Bosco Alto,,,american,d0|d1,ddh,American IPA,Fixture sintetica v1,identificata,

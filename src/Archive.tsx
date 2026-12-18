@@ -4,8 +4,14 @@ import type { Dataset } from "./data/load";
 import { appearance } from "./design/theme";
 import { GenerativePattern } from "./design/GenerativePattern";
 import { availability, google, shareUrl } from "./public";
-import type { Branch, Beer } from "./engine";
-type Maker = Dataset["breweries"][number];
+import {
+  beverageLabel,
+  countText,
+  producerLabel,
+  type Branch,
+  type Beer,
+} from "./engine";
+type Maker = Dataset["producers"][number];
 export function Share({ view }: { view: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [copied, set] = useState(false);
@@ -58,12 +64,12 @@ export function Share({ view }: { view: string }) {
 }
 export function SearchArchive({
   root,
-  breweries,
+  producers,
   open,
   maker,
 }: {
   root: Branch;
-  breweries: Maker[];
+  producers: Maker[];
   open: (n: Branch) => void;
   maker: (id: string) => void;
 }) {
@@ -84,7 +90,7 @@ export function SearchArchive({
           ))),
   );
   const categories = nodes.filter((n) => !n.data.beer && hit(n.data.name));
-  const makers = visible ? breweries.filter((m) => hit(m.name)) : [];
+  const makers = visible ? producers.filter((m) => hit(m.name)) : [];
   function results(title: string, list: Branch[]) {
     return (
       list.length > 0 && (
@@ -101,7 +107,7 @@ export function SearchArchive({
               {n.data.name}
               <small>
                 {n.data.beer
-                  ? n.data.beer.breweries.join(" × ")
+                  ? n.data.beer.producers.join(" × ")
                   : n.parent?.data.name}
               </small>
             </button>
@@ -141,7 +147,7 @@ export function SearchArchive({
           autoFocus
           aria-label="Cerca in tutto l’archivio"
           type="search"
-          placeholder="Birra, birrificio, famiglia o stile"
+          placeholder="Birra, sidro, produttore, famiglia o stile"
           value={text}
           onChange={(e) => {
             extend(60);
@@ -151,7 +157,7 @@ export function SearchArchive({
         <div className="hits" key={q}>
           {makers.length > 0 && (
             <>
-              <h3>Birrifici</h3>
+              <h3>Produttori</h3>
               {makers.map((m) => (
                 <button
                   key={m.id}
@@ -167,7 +173,7 @@ export function SearchArchive({
             </>
           )}
           {results("Famiglie e stili", categories)}
-          {results("Birre", beers)}
+          {results("Birre e sidri", beers)}
           {Math.max(beers.length, categories.length) > limit && (
             <button onClick={() => extend(limit + 100)}>
               Mostra altri risultati
@@ -206,19 +212,23 @@ export function BeerCard({
       </div>
       <div>
         <small>
-          {kind === "demo" ? "BIRRA DIMOSTRATIVA" : "BIRRA"} · {beer.status}
+          {beverageLabel[beer.beverageType].toUpperCase()}
+          {kind === "demo"
+            ? " DIMOSTRATIV" + (beer.beverageType === "cider" ? "O" : "A")
+            : ""}{" "}
+          · {beer.status}
         </small>
         <h2>{beer.declaredStyle ?? "Stile da identificare"}</h2>
-        {beer.breweries.map((name, i) => (
+        {beer.producers.map((name, i) => (
           <button
-            key={beer.breweryIds[i]}
-            onClick={() => maker(beer.breweryIds[i])}
+            key={beer.producerIds[i]}
+            onClick={() => maker(beer.producerIds[i])}
           >
             {name}
             <ArrowUpRight size={20} />
           </button>
         ))}
-        {!beer.breweries.length && <p>Birrificio da identificare</p>}
+        {!beer.producers.length && <p>Produttore da identificare</p>}
         <dl>
           <dt>Classificazione</dt>
           <dd>
@@ -237,7 +247,7 @@ export function BeerCard({
           <dt>Fonte</dt>
           <dd>{beer.source}</dd>
         </dl>
-        <Google terms={[beer.name, ...beer.breweries]} />
+        <Google terms={[beer.name, ...beer.producers]} />
       </div>
     </article>
   );
@@ -254,13 +264,19 @@ export function BreweryCard({
   return (
     <article className="brew">
       <div>
-        <small>BIRRIFICIO</small>
+        <small>{producerLabel[maker.type].toUpperCase()}</small>
         <h2>{beers.length}</h2>
-        <p>{beers.length === 1 ? "Birra associata" : "Birre associate"}</p>
+        <p>
+          {countText({
+            beer: beers.filter((b) => b.beverageType === "beer").length,
+            cider: beers.filter((b) => b.beverageType === "cider").length,
+          })}{" "}
+          associati
+        </p>
         <Google terms={[maker.name]} />
       </div>
       <div>
-        {beers.length === 0 && <p>Nessuna birra associata.</p>}
+        {beers.length === 0 && <p>Nessuna voce associata.</p>}
         {beers.map((b) => (
           <button key={b.id} onClick={() => choose(b.id)}>
             {b.name}

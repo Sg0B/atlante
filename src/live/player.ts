@@ -22,23 +22,25 @@ export function frame(index: number, first: string | null) {
 export function spotlight(
   current: ReturnType<typeof frame>,
   node: Branch,
-  breweries: Dataset["breweries"],
+  producers: Dataset["producers"],
 ) {
   if (!current.feature || !node.value) return null;
   const leaves = node.leaves();
   const branch = leaves[current.item % leaves.length];
   if (current.feature === "brewery") {
-    const ids = new Set(leaves.flatMap((n) => n.data.beer!.breweryIds));
-    const options = breweries.filter((m) => ids.has(m.id));
+    const ids = new Set(leaves.flatMap((n) => n.data.beer!.producerIds));
+    const options = producers.filter((m) => ids.has(m.id));
     if (options.length) {
       const maker = options[current.item % options.length];
       const works = leaves.filter((n) =>
-        n.data.beer!.breweryIds.includes(maker.id),
+        n.data.beer!.producerIds.includes(maker.id),
       );
-      return { branch: works[0], maker, count: works.length };
+      const counts = { beer: 0, cider: 0 };
+      for (const w of works) counts[w.data.beer!.beverageType]++;
+      return { branch: works[0], maker, count: works.length, counts };
     }
   }
-  return { branch, maker: null, count: 1 };
+  return { branch, maker: null, count: 1, counts: null };
 }
 export function usePlayer(enabled: boolean, query: string) {
   const params = new URLSearchParams(query);

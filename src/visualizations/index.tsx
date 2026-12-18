@@ -18,7 +18,7 @@ export const registry: Record<string, Module> = {
   treemap: {
     id: "treemap",
     title: "Treemap",
-    description: "Superfici proporzionali al numero di birre distinte",
+    description: "Superfici proporzionali al numero di birre e sidri distinti",
     Component: Treemap,
     requires: ["hierarchy"],
     mobile: true,
@@ -46,19 +46,19 @@ function register(
 register(
   "packing",
   "Circle Packing",
-  "Ogni cerchio interno è una birra",
+  "Ogni cerchio interno è una birra o un sidro",
   Packing,
 );
 register("sunburst", "Sunburst", "Ogni anello è un livello", Sunburst);
 register(
   "radial",
   "Radial Dendrogram",
-  "Ogni ramo termina in una birra",
+  "Ogni ramo termina in una birra o in un sidro",
   Dendrogram,
 );
 register(
   "bubbles",
   "Force-directed Bubbles",
-  "Area proporzionale alle birre",
+  "Area proporzionale alle voci distinte",
   Bubbles,
 );

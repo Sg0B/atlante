@@ -8,10 +8,10 @@ test("le tre gerarchie conservano tutte le foglie e i pesi", () => {
     expect(layout.leaves().map((n) => n.data.id)).toEqual(
       root.leaves().map((n) => n.data.id),
     );
-    expect(layout.value).toBe(46);
+    expect(layout.value).toBe(50);
   }
   for (const s of sectors(root).children!)
-    expect((s.x1 - s.x0) / tau).toBeCloseTo(s.value! / 46);
+    expect((s.x1 - s.x0) / tau).toBeCloseTo(s.value! / 50);
   expect(root).not.toHaveProperty("x");
 });
 test("bolle nel viewport con area proporzionale", () => {

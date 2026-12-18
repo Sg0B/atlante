@@ -30,10 +30,10 @@ test("filtra per sinonimo ereditato, tag e birrificio", () => {
 test("rifiuta cicli, identificativi duplicati e riferimenti mancanti", () => {
   for (const bad of [
     { taxonomy: raw.taxonomy.map((t) => ({ ...t, parentId: t.id })) },
-    { beers: [raw.beers[0], raw.beers[0]] },
-    { breweries: [] },
+    { drinks: [raw.drinks[0], raw.drinks[0]] },
+    { producers: [] },
     { tags: [] },
-    { version: 2 },
+    { version: 3 },
   ]) {
     expect(() => parseDataset({ ...raw, ...bad })).toThrow();
   }
@@ -43,7 +43,7 @@ test("un errore esterno non carica la demo", async () => {
     .spyOn(globalThis, "fetch")
     .mockResolvedValueOnce(new Response("", { status: 404 }))
     .mockResolvedValueOnce(
-      Response.json({ ...raw, beers: raw.beers.slice(0, 1) }),
+      Response.json({ ...raw, drinks: raw.drinks.slice(0, 1) }),
     );
   try {
     await expect(loadDataset("/error")).rejects.toThrow("404");

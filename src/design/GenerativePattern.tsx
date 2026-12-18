@@ -108,6 +108,28 @@ export const GenerativePattern = memo(function GenerativePattern({
             fill="none"
           />
         ));
+      case "seeds": {
+        // Semi a goccia disposti a raggiera come nel torsolo, ripetuti su griglia sfalsata.
+        const step = 200 / n;
+        const seeds = [];
+        for (let row = -1; row * step < 110; row++)
+          for (let col = -1; col * step < 110; col++) {
+            const cx = col * step + (row % 2 ? step / 2 : 0) + rand() * 2,
+              cy = row * step * 0.9 + rand() * 2;
+            for (let k = 0; k < 5; k++) {
+              const a = (k * 72 + offset * 57.3 + row * 36) % 360;
+              seeds.push(
+                <path
+                  key={`${row}.${col}.${k}`}
+                  transform={`translate(${cx} ${cy}) rotate(${a}) translate(0 ${-step * 0.2})`}
+                  d={`M0 0C${step * 0.09} ${-step * 0.07} ${step * 0.07} ${-step * 0.2} 0 ${-step * 0.26}C${-step * 0.07} ${-step * 0.2} ${-step * 0.09} ${-step * 0.07} 0 0Z`}
+                  fill="currentColor"
+                />,
+              );
+            }
+          }
+        return seeds;
+      }
       case "cells": {
         const points = range(n * 2).map(
           () =>

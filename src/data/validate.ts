@@ -1,10 +1,16 @@
-import { schema } from "./schema";
+import {
+  pathV1,
+  schema,
+  schemaV1,
+  upgrade,
+  type ArchiveFile,
+} from "./schema";
 import { unknown } from "../engine";
 export const validate = schema.superRefine((data, ctx) => {
   function issue(path: (string | number)[], message: string) {
     ctx.addIssue({ code: "custom", path, message });
   }
-  for (const key of ["beers", "breweries", "taxonomy", "tags"] as const) {
+  for (const key of ["drinks", "producers", "taxonomy", "tags"] as const) {
     const ids = new Map<string, number>();
     data[key].forEach(({ id }, i) => {
       if (ids.has(id))
@@ -40,6 +46,13 @@ export const validate = schema.superRefine((data, ctx) => {
         return;
       }
     }
+    if (start.parentId === null && !start.beverageType)
+      issue(["taxonomy", i, "beverageType"], "Radice senza beverageType");
+    if (start.parentId !== null && start.beverageType)
+      issue(
+        ["taxonomy", i, "beverageType"],
+        "beverageType ammesso solo sulle radici",
+      );
     const key = JSON.stringify(path);
     if (paths.has(key)) issue(["taxonomy", i, "name"], "Percorso duplicato");
     if (path[0] === unknown)
@@ -49,20 +62,31 @@ export const validate = schema.superRefine((data, ctx) => {
       );
     paths.add(key);
   });
-  const breweries = new Set(data.breweries.map((x) => x.id)),
+  const root = (id: string) => {
+    let node = tax.get(id);
+    for (let i = 0; node?.parentId && i < 3; i++) node = tax.get(node.parentId);
+    return node;
+  };
+  const producers = new Set(data.producers.map((x) => x.id)),
     tags = new Set(data.tags.map((x) => x.id));
   data.synonyms.forEach((s, i) => {
     if (!tax.has(s.taxonomyId))
       issue(["synonyms", i, "taxonomyId"], "Nodo assente " + s.taxonomyId);
   });
-  data.beers.forEach((b, i) => {
+  data.drinks.forEach((b, i) => {
     if (b.taxonomyId !== null && !tax.has(b.taxonomyId))
-      issue(["beers", i, "taxonomyId"], "Nodo assente " + b.taxonomyId);
-    for (const key of ["breweryIds", "tagIds"] as const) {
-      const ids = key === "breweryIds" ? breweries : tags;
+      issue(["drinks", i, "taxonomyId"], "Nodo assente " + b.taxonomyId);
+    const family = b.taxonomyId === null ? undefined : root(b.taxonomyId);
+    if (family?.beverageType && family.beverageType !== b.beverageType)
+      issue(
+        ["drinks", i, "taxonomyId"],
+        `Tassonomia ${family.beverageType} per una bevanda ${b.beverageType}`,
+      );
+    for (const key of ["producerIds", "tagIds"] as const) {
+      const ids = key === "producerIds" ? producers : tags;
       b[key].forEach((id, j) => {
         if (!ids.has(id))
-          issue(["beers", i, key, j], "Riferimento assente " + id);
+          issue(["drinks", i, key, j], "Riferimento assente " + id);
       });
     }
     if (
@@ -71,6 +95,43 @@ export const validate = schema.superRefine((data, ctx) => {
         b.id.startsWith("synthetic-") ||
         b.source === "Fixture sintetica v1")
     )
-      issue(["beers", i, "source"], "Record di prova vietato nel catalogo");
+      issue(["drinks", i, "source"], "Record di prova vietato nel catalogo");
   });
 });
+
+export interface Issue {
+  path: PropertyKey[];
+  message: string;
+}
+export type Checked =
+  | { success: true; data: ArchiveFile; upgraded: boolean }
+  | { success: false; issues: Issue[] };
+
+/**
+ * Valida un archivio v2 oppure converte un v1 e lo valida.
+ * Per i file v1 i percorsi degli errori usano i nomi originali (beers, breweries).
+ */
+export function check(raw: unknown): Checked {
+  const v1 =
+    typeof raw === "object" && raw !== null && "version" in raw
+      ? raw.version === 1
+      : false;
+  if (v1) {
+    const old = schemaV1.safeParse(raw);
+    if (!old.success) return { success: false, issues: old.error.issues };
+    const result = validate.safeParse(upgrade(old.data));
+    return result.success
+      ? { success: true, data: result.data, upgraded: true }
+      : {
+          success: false,
+          issues: result.error.issues.map((i) => ({
+            path: pathV1(i.path),
+            message: i.message,
+          })),
+        };
+  }
+  const result = validate.safeParse(raw);
+  return result.success
+    ? { success: true, data: result.data, upgraded: false }
+    : { success: false, issues: result.error.issues };
+}

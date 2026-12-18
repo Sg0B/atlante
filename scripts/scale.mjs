@@ -127,7 +127,7 @@ try {
         await page.waitForFunction(
           () =>
             location.search.includes("n=") &&
-            document.querySelector("h1")?.textContent !== "Famiglie birrarie",
+            document.querySelector("h1")?.textContent !== "Birre e sidri",
         );
         await page.getByRole("button", { name: "Cerca", exact: true }).click();
         await page.getByRole("searchbox").fill("Sintetica " + (n - 1));

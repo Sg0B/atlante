@@ -1,6 +1,6 @@
 # Generative Museum · Sprint 01.1
 
-Il manifesto cambia composizione a ogni livello. Il nome identifica il territorio, il numero indica le birre distinte, il disegno rende riconoscibile la famiglia anche senza leggere il colore. La superficie è l'unico segnale quantitativo oltre al conteggio.
+Il manifesto cambia composizione a ogni livello. Il nome identifica il territorio, il numero indica le voci distinte (birre o sidri, conteggiati separatamente nelle didascalie), il disegno rende riconoscibile la famiglia anche senza leggere il colore. La superficie è l'unico segnale quantitativo oltre al conteggio.
 
 ## Tipografia e impaginazione
 
@@ -20,8 +20,9 @@ La fonte per i temi è src/design/theme.ts. La terza tinta di ogni tema è riser
 | Stout & Porter | #332A2C | #F1DBCA | Cerchi concentrici | Stout e Territori inesplorati |
 | Frumento | #D5C9A2 | #73633B | Ellissi radiali | Riservato |
 | Acide | #435AC2 | #B6CBFF | Celle di Voronoi | Acide e miste |
+| Sidri | #B8CB46 | #354C20 | Semi della frutta | Ogni radice cider e i suoi discendenti |
 
-Gli abbinamenti provvisori sono esclusivamente grafici. Il tema segue l'antenato riconosciuto più vicino, escludendo il nome della birra. Nessuna riclassificazione.
+Gli abbinamenti provvisori sono esclusivamente grafici. Il tema segue l'antenato riconosciuto più vicino, escludendo il nome della birra. Nessuna riclassificazione. Il tema Sidri non dipende dal nome: si applica a tutto ciò che discende da una radice con beverageType cider, e a ogni sidro nei Territori inesplorati.
 
 ## Riutilizzo e movimento
 
@@ -35,3 +36,11 @@ Nelle viste SVG mantenere la geometria dei cerchi durante la rotazione. La legen
 ## Sprint 04 · esposizione
 
 In Live la fascia identificativa sostituisce i controlli dopo cinque secondi. Il primo piano combina nome monumentale, informazioni essenziali e pattern del territorio. Per il birrificio il motivo riprende la prima birra associata nella selezione. I pannelli affiancati diventano sovrapposti in verticale. Solo Live anima i pattern in modo continuo, con oscillazioni di 24 secondi e ingresso delle scene in 1,25 secondi. Pausa e movimento ridotto sospendono i pattern.
+
+## Sprint 06 · sidri
+
+Il motivo seeds dispone semi a goccia in raggiere di cinque, come nel torsolo, su una griglia sfalsata con seed stabile. Testo #354C20 su #B8CB46. Il sidro è un territorio distinto con lo stesso comportamento degli altri. Nelle didascalie i conteggi restano separati, ad esempio 46 birre · 4 sidri. La radice si intitola Birre e sidri. Nelle celle Treemap troppo strette la parola più lunga va a capo invece di uscire dalla cella.
+
+## Sprint 07 · Laboratorio
+
+Il Laboratorio riusa carta, inchiostro e tipografia del museo con la massima semplicità: una colonna, titoli Archivo Black, controlli piatti a spigolo vivo, selettori segmentati inchiostro su carta. La classificazione certa usa la coppia Pale Ale & IPA; quella da rivedere un bordo tratteggiato; i duplicati il rosso delle Ale belghe. Nessun pattern generativo nei moduli, per non distrarre dall'inserimento.

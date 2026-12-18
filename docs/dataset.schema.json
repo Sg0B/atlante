@@ -4,7 +4,7 @@
   "properties": {
     "version": {
       "type": "number",
-      "const": 1
+      "const": 2
     },
     "kind": {
       "type": "string",
@@ -13,7 +13,7 @@
         "catalog"
       ]
     },
-    "breweries": {
+    "producers": {
       "type": "array",
       "items": {
         "type": "object",
@@ -25,11 +25,19 @@
           "name": {
             "type": "string",
             "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "brewery",
+              "cidery"
+            ]
           }
         },
         "required": [
           "id",
-          "name"
+          "name",
+          "type"
         ],
         "additionalProperties": false
       }
@@ -78,6 +86,13 @@
                 "type": "null"
               }
             ]
+          },
+          "beverageType": {
+            "type": "string",
+            "enum": [
+              "beer",
+              "cider"
+            ]
           }
         },
         "required": [
@@ -109,7 +124,7 @@
         "additionalProperties": false
       }
     },
-    "beers": {
+    "drinks": {
       "type": "array",
       "items": {
         "type": "object",
@@ -122,7 +137,14 @@
             "type": "string",
             "minLength": 1
           },
-          "breweryIds": {
+          "beverageType": {
+            "type": "string",
+            "enum": [
+              "beer",
+              "cider"
+            ]
+          },
+          "producerIds": {
             "type": "array",
             "items": {
               "type": "string",
@@ -180,7 +202,8 @@
         "required": [
           "id",
           "name",
-          "breweryIds",
+          "beverageType",
+          "producerIds",
           "tagIds",
           "taxonomyId",
           "declaredStyle",
@@ -195,11 +218,11 @@
   "required": [
     "version",
     "kind",
-    "breweries",
+    "producers",
     "tags",
     "taxonomy",
     "synonyms",
-    "beers"
+    "drinks"
   ],
   "additionalProperties": false
 }

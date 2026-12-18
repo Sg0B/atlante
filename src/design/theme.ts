@@ -6,6 +6,8 @@ export const themes = {
   rings: ["#332A2C", "#F1DBCA", "#F1DBCA"],
   ellipses: ["#D5C9A2", "#73633B", "#202020"],
   cells: ["#435AC2", "#B6CBFF", "#EEEDE5"],
+  // Sidri: territorio autonomo, pattern ispirato ai semi della frutta.
+  seeds: ["#B8CB46", "#354C20", "#354C20"],
 } as const;
 export type Motif = keyof typeof themes;
 const assignments = new Map<string, Motif>([
@@ -23,12 +25,16 @@ const assignments = new Map<string, Motif>([
   ["Acide e miste", "cells"],
 ]);
 export function appearance(n: Branch) {
-  const motif =
-    n
-      .ancestors()
-      .filter((a) => !a.data.beer)
-      .map((a) => assignments.get(a.data.name))
-      .find(Boolean) ?? "rings";
+  const ancestors = n.ancestors();
+  const cider =
+    n.data.beer?.beverageType === "cider" ||
+    ancestors.some((a) => a.data.beverageType === "cider");
+  const motif: Motif = cider
+    ? "seeds"
+    : (ancestors
+        .filter((a) => !a.data.beer)
+        .map((a) => assignments.get(a.data.name))
+        .find(Boolean) ?? "rings");
   const [background, pattern, color] = themes[motif];
   return { motif, style: { background, color, "--pattern": pattern } };
 }
