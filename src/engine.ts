@@ -11,6 +11,8 @@ export interface Beer {
   tags: string[];
   declaredStyle: string | null;
   family: string;
+  /** Taxonomy ID dalla radice alla voce (fino a tre livelli), per l'identità grafica. */
+  taxonomyPath?: string[];
   style: string;
   substyle: string;
   source: string;
@@ -18,10 +20,16 @@ export interface Beer {
   availability: boolean | null;
 }
 export const unknown = "Territori inesplorati";
+/** Gruppo visivo temporaneo: voci assegnate direttamente a un nodo che ha anche sottostili. Non esiste nel DB. */
+export const ungrouped = "Senza sottostile";
 export interface Entry {
   id: string;
   name: string;
   beer?: Beer;
+  /** Taxonomy ID reale del nodo (assente su radice, Territori inesplorati e voci). */
+  taxonomyId?: string;
+  /** Vero solo per il gruppo visivo Senza sottostile. */
+  group?: boolean;
   /** Solo sui territori (famiglie): bevanda della tassonomia autonoma. */
   beverageType?: BeverageType;
   children?: Entry[];
@@ -66,6 +74,28 @@ export function identity(
     [...new Set(beer.producerIds)].sort(),
   ]);
 }
+/**
+ * Le voci assegnate direttamente a un nodo che ha anche sottostili vanno in un
+ * gruppo visivo Senza sottostile, che eredita il nodo: restano raggiungibili e
+ * contate una volta sola. Le foglie mostrano direttamente le schede.
+ */
+function group(entry: Entry) {
+  const children = entry.children ?? [];
+  children.forEach(group);
+  if (entry.id === "atlas") return;
+  const direct = children.filter((c) => c.beer);
+  if (!direct.length || direct.length === children.length) return;
+  entry.children = [
+    ...children.filter((c) => !c.beer),
+    {
+      id: entry.id + "/~senza-sottostile",
+      name: ungrouped,
+      group: true,
+      ...(entry.taxonomyId ? { taxonomyId: entry.taxonomyId } : {}),
+      children: direct,
+    },
+  ];
+}
 export function createAtlas(
   records: Beer[],
   filter: (b: Beer) => boolean = () => true,
@@ -81,13 +111,16 @@ export function createAtlas(
     if (keys.has(key)) review.push(beer);
     keys.add(key);
     let parent = data;
-    for (const name of beer.family
+    const names = beer.family
       ? [beer.family, beer.style, beer.substyle].filter(Boolean)
-      : [unknown]) {
+      : [unknown];
+    for (const [level, name] of names.entries()) {
       const id = parent.id + "/" + encodeURIComponent(name);
       let next: Entry | undefined = parent.children!.find((n) => n.id === id);
       if (!next) {
         next = { name, id, children: [] };
+        const taxonomyId = beer.family ? beer.taxonomyPath?.[level] : undefined;
+        if (taxonomyId) next.taxonomyId = taxonomyId;
         if (parent === data && beer.family)
           next.beverageType = beer.beverageType;
         parent.children!.push(next);
@@ -96,6 +129,7 @@ export function createAtlas(
     }
     parent.children!.push({ id: "beer/" + beer.id, name: beer.name, beer });
   }
+  group(data);
   const root = hierarchy(data)
     .sum((d) => (d.beer ? 1 : 0))
     // I Territori inesplorati restano in coda a parità di conteggio.

@@ -30,5 +30,12 @@ export default defineConfig({
       env: { ATLANTE_API: "http://127.0.0.1:3100" },
       reuseExistingServer: true,
     },
+    // VISUAL-01: fixture sintetica con la tassonomia RC2 (98 nodi, 497 voci), letta come file statico.
+    {
+      command: "npm run dev -- --port 5174 --strictPort --bypass-lock",
+      url: "http://localhost:5174",
+      env: { VITE_DATASET_URL: "/e2e/fixtures/visual-rc2.json" },
+      reuseExistingServer: false,
+    },
   ],
 });

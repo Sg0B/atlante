@@ -42,6 +42,9 @@ export function parseDataset(raw: unknown) {
   const records: Beer[] = data.drinks.map(
     ({ producerIds, tagIds, taxonomyId, ...beer }) => {
       const [family = "", style = "", substyle = ""] = path(taxonomyId);
+      const taxonomyPath: string[] = [];
+      for (let id = taxonomyId; id !== null; id = taxon(id).parentId)
+        taxonomyPath.unshift(id);
       const keywords: string[] = [];
       for (let id = taxonomyId; id !== null; id = taxon(id).parentId)
         keywords.push(...(aliases.get(id) ?? []));
@@ -50,6 +53,7 @@ export function parseDataset(raw: unknown) {
         family,
         style,
         substyle,
+        taxonomyPath,
         keywords,
         producerIds: [...new Set(producerIds)],
         producers: [...new Set(producerIds)].map((id) => producer(id).name),

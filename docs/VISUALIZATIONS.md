@@ -34,3 +34,7 @@ Il selettore conserva la posizione. Le viste SVG hanno una legenda attiva per il
 Il numero di giorni civili trascorsi dal 1 gennaio 1970, calcolato con anno, mese e giorno di Europe/Rome, determina l'indice modulo il numero delle viste mobili nel registry. L'ordine del registry è parte della sequenza. Non dipende dalla durata delle giornate di cambio dell'ora. Il client ricontrolla la data ogni 30 secondi. Il parametro view prevale sulla data. Condividi lo aggiunge anche per Oggi.
 
 Il parametro maker identifica un birrificio tramite ID, mentre brewery filtra per nome. La scheda birra usa n con il prefisso beer/ e mantiene l'ordine degli ID dei birrifici. I dati senza tassonomia restano nei Territori inesplorati. Lo stile dichiarato e lo stato di identificazione rimangono visibili indipendentemente dal percorso normalizzato. Una disponibilità nulla è sconosciuta. Link non risolvibili, archivio vuoto, ricerca senza risultati e filtri senza corrispondenze hanno messaggi distinti.
+
+## VISUAL-01 · colori
+
+Tutte le viste leggono il colore da `appearance(nodo).chart` (token del ramo specifico). Solo la Treemap usa i motivi SVG. Le voci assegnate direttamente a un nodo che ha anche sottostili formano il gruppo visivo Senza sottostile, presente in tutte le viste. Vedere [VISUAL-01](VISUAL-01.md).

@@ -8,9 +8,12 @@
   font-weight: 300 700;
 }
 :root {
-  --paper: #eeede5;
-  --ink: #202020;
+  /* VISUAL-01: carta crema e inchiostro quasi nero-verde (visual-registry globals). */
+  --paper: #f5f0e7;
+  --surface: #fff9f0;
+  --ink: #242c27;
   --display: Archivo, Arial, sans-serif;
+  --editorial: Georgia, "Times New Roman", serif;
 }
 * {
   box-sizing: border-box;
@@ -87,6 +90,18 @@ section p {
   text-transform: uppercase;
   letter-spacing: -0.055em;
 }
+/* Titoli editoriali: testata e titolo del livello in serif, la mappa resta in sans massiccio. */
+.brand,
+main > section h1 {
+  font-family: var(--editorial);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+.brand em {
+  font-weight: 400;
+  font-style: italic;
+}
 .brand {
   font-size: 14px;
   gap: 3px;
@@ -160,47 +175,74 @@ dialog button:hover {
   position: relative;
   height: 100%;
 }
+/* VISUAL-01 · celle: fondo pieno, motivo di Marco ritagliato, testo opaco, focus. */
+.map {
+  background: var(--paper);
+}
+.motifDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
 .tile {
   position: absolute;
   overflow: hidden;
   text-align: left;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
   gap: 0;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  /* Hairline sobria: separa le tinte vicine alla carta senza ombre. */
+  box-shadow: inset 0 0 0 1px rgb(36 44 39 / 0.14);
+}
+.tile.count {
+  justify-content: flex-start;
 }
 .tile span {
   max-width: 100%;
   position: relative;
-  line-height: 0.94;
-  text-wrap: balance;
+  line-height: 1.02;
+  white-space: pre;
+}
+.tile small {
+  position: relative;
+  max-width: 100%;
+  margin-top: 0.4em;
+  font:
+    600 1em/1.2 Space,
+    sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 .tile strong {
   font-weight: 400;
-  line-height: 0.75;
-  letter-spacing: -0.1em;
-  margin-left: -0.055em;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   position: relative;
-}
-.tile .lucide {
-  position: absolute;
-  right: 5%;
-  top: 6%;
 }
 .pattern {
   position: absolute;
-  width: var(--art);
-  height: auto;
-  color: var(--pattern);
-  right: calc(var(--art) * -0.14);
-  bottom: calc(var(--art) * -0.14);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 .tile:focus-visible {
-  outline: 4px solid currentColor;
-  outline-offset: -5px;
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 3px var(--paper);
+}
+@media (hover: hover) {
+  /* Il perimetro si rafforza senza toccare colori o opacità del testo. */
+  .tile:hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
 }
 footer {
   min-height: 32px;
@@ -236,7 +278,7 @@ footer button:hover {
   display: none;
 }
 dialog {
-  background: var(--paper);
+  background: var(--surface);
   color: inherit;
   border: 2px solid;
   width: min(94%, 480px);
@@ -361,38 +403,6 @@ article {
       transform: scale(0.8);
     }
   }
-  .pattern,
-  .tile .lucide {
-    transition: transform 0.32s ease;
-  }
-  @media (hover: hover) {
-    .tile:hover .pattern {
-      transform: scale(1.055);
-    }
-    .tile:hover .lucide {
-      transform: translate(6%, -6%);
-    }
-  }
-}
-.tile span {
-  white-space: pre;
-  letter-spacing: -0.05em;
-}
-.tile strong {
-  letter-spacing: -0.035em;
-}
-.tile:not(.tall) .pattern {
-  height: min(var(--art), calc(100% - var(--top) + var(--art) * 0.14));
-}
-.tile.tall .pattern {
-  top: var(--top);
-  bottom: auto;
-  left: 0;
-  width: 100%;
-  height: calc(100% - var(--top) - var(--bottom));
-}
-.tile.tall:hover .pattern {
-  transform: none;
 }
 @media (max-width: 679px) {
   .brand {
@@ -463,12 +473,6 @@ article {
 .plot > svg {
   display: block;
   grid-area: 1/1;
-}
-.plot .pattern {
-  position: static;
-  width: 100%;
-  height: 100%;
-  color: inherit;
 }
 .plot text {
   font-family: var(--display);
