@@ -23,7 +23,7 @@ export function google(...terms: string[]) {
 }
 export function availability(b: Beer) {
   return b.availability === null
-    ? "Sconosciuta"
+    ? "Non verificata"
     : b.availability
       ? "Disponibile"
       : "Non disponibile";

@@ -40,7 +40,10 @@ test("classificazione incompleta e identificatore sconosciuto", async ({
   page,
 }) => {
   await page.goto("/?n=beer%2Fdemo-erbario");
-  await expect(page.locator("h2")).toHaveText("Stile da identificare");
+  await expect(page.locator(".record h2")).toHaveText("Erbario");
+  await expect(page.locator(".record .declared")).toHaveText(
+    "Stile da identificare",
+  );
   await expect(page.locator("dd").first()).toHaveText("Territori inesplorati");
   await page.goto("/?maker=assente");
   await expect(page.locator(".empty")).toBeVisible();

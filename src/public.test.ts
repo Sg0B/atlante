@@ -17,7 +17,7 @@ test("ogni vista compare una volta nel ciclo", () => {
 test("query Google e disponibilità ignota", () => {
   const url = new URL(google("Città & Sole", "L'Orto #1"));
   expect(url.searchParams.get("q")).toBe("Città & Sole L'Orto #1");
-  expect(availability(demo[0])).toBe("Sconosciuta");
+  expect(availability(demo[0])).toBe("Non verificata");
   expect(availability({ ...demo[0], availability: false })).toBe(
     "Non disponibile",
   );
