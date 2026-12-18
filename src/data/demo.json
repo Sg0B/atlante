@@ -35,125 +35,125 @@
   ],
   "taxonomy": [
     {
-      "id": "d0",
+      "id": "ale",
       "name": "Ale",
       "parentId": null,
       "beverageType": "beer"
     },
     {
-      "id": "d1",
+      "id": "ipa",
       "name": "IPA",
-      "parentId": "d0"
+      "parentId": "ale"
     },
     {
-      "id": "d2",
+      "id": "american-ipa",
       "name": "American IPA",
-      "parentId": "d1"
+      "parentId": "ipa"
     },
     {
-      "id": "d3",
+      "id": "neipa",
       "name": "Hazy IPA",
-      "parentId": "d1"
+      "parentId": "ipa"
     },
     {
-      "id": "d4",
+      "id": "double-ipa",
       "name": "Double IPA",
-      "parentId": "d1"
+      "parentId": "ipa"
     },
     {
-      "id": "d5",
+      "id": "pale-ale",
       "name": "Pale Ale",
-      "parentId": "d0"
+      "parentId": "ale"
     },
     {
-      "id": "d6",
+      "id": "stout",
       "name": "Stout",
-      "parentId": "d0"
+      "parentId": "ale"
     },
     {
-      "id": "d7",
+      "id": "saison",
       "name": "Saison",
-      "parentId": "d0"
+      "parentId": "ale"
     },
     {
-      "id": "d8",
+      "id": "lager",
       "name": "Lager",
       "parentId": null,
       "beverageType": "beer"
     },
     {
-      "id": "d9",
+      "id": "pils",
       "name": "Pils",
-      "parentId": "d8"
+      "parentId": "lager"
     },
     {
-      "id": "d10",
+      "id": "helles",
       "name": "Helles",
-      "parentId": "d8"
+      "parentId": "lager"
     },
     {
-      "id": "d11",
+      "id": "bock",
       "name": "Bock",
-      "parentId": "d8"
+      "parentId": "lager"
     },
     {
-      "id": "d12",
+      "id": "acide",
       "name": "Acide e miste",
       "parentId": null,
       "beverageType": "beer"
     },
     {
-      "id": "d13",
+      "id": "gose",
       "name": "Gose",
-      "parentId": "d12"
+      "parentId": "acide"
     },
     {
-      "id": "d14",
+      "id": "gueuze",
       "name": "Gueuze",
-      "parentId": "d12"
+      "parentId": "acide"
     },
     {
-      "id": "d15",
+      "id": "speciali",
       "name": "Speciali",
       "parentId": null,
       "beverageType": "beer"
     },
     {
-      "id": "d16",
+      "id": "demo-alle-castagne",
       "name": "Alle castagne",
-      "parentId": "d15"
+      "parentId": "speciali"
     },
     {
-      "id": "d17",
+      "id": "demo-al-miele",
       "name": "Al miele",
-      "parentId": "d15"
+      "parentId": "speciali"
     },
     {
-      "id": "c0",
+      "id": "sidri",
       "name": "Sidri",
       "parentId": null,
       "beverageType": "cider"
     },
     {
-      "id": "c1",
+      "id": "sidro-secco",
       "name": "Sidro secco",
-      "parentId": "c0"
+      "parentId": "sidri"
     },
     {
-      "id": "c2",
+      "id": "sidro-dolce",
       "name": "Sidro dolce",
-      "parentId": "c0"
+      "parentId": "sidri"
     },
     {
-      "id": "c3",
+      "id": "sidro-rifermentato",
       "name": "Sidro rifermentato",
-      "parentId": "c0"
+      "parentId": "sidri"
     }
   ],
   "synonyms": [
     {
       "alias": "cidre",
-      "taxonomyId": "c0"
+      "taxonomyId": "sidri"
     }
   ],
   "drinks": [
@@ -169,7 +169,7 @@
         "d0",
         "d1"
       ],
-      "taxonomyId": "d2",
+      "taxonomyId": "american-ipa",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -183,7 +183,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d2",
+      "taxonomyId": "american-ipa",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -197,7 +197,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d2",
+      "taxonomyId": "american-ipa",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -211,7 +211,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d2",
+      "taxonomyId": "american-ipa",
       "declaredStyle": "American IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -225,7 +225,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d3",
+      "taxonomyId": "neipa",
       "declaredStyle": "Hazy IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -239,7 +239,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d3",
+      "taxonomyId": "neipa",
       "declaredStyle": "Hazy IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -253,7 +253,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d3",
+      "taxonomyId": "neipa",
       "declaredStyle": "Hazy IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -267,7 +267,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d4",
+      "taxonomyId": "double-ipa",
       "declaredStyle": "Double IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -281,7 +281,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d4",
+      "taxonomyId": "double-ipa",
       "declaredStyle": "Double IPA",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -295,7 +295,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d5",
+      "taxonomyId": "pale-ale",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -309,7 +309,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d5",
+      "taxonomyId": "pale-ale",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -323,7 +323,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d5",
+      "taxonomyId": "pale-ale",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -337,7 +337,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d5",
+      "taxonomyId": "pale-ale",
       "declaredStyle": "Pale Ale",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -351,7 +351,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d6",
+      "taxonomyId": "stout",
       "declaredStyle": "Stout",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -365,7 +365,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d6",
+      "taxonomyId": "stout",
       "declaredStyle": "Stout",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -379,7 +379,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d6",
+      "taxonomyId": "stout",
       "declaredStyle": "Stout",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -393,7 +393,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d7",
+      "taxonomyId": "saison",
       "declaredStyle": "Saison",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -407,7 +407,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d7",
+      "taxonomyId": "saison",
       "declaredStyle": "Saison",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -421,7 +421,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d9",
+      "taxonomyId": "pils",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -435,7 +435,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d9",
+      "taxonomyId": "pils",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -449,7 +449,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d9",
+      "taxonomyId": "pils",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -463,7 +463,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d9",
+      "taxonomyId": "pils",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -477,7 +477,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d9",
+      "taxonomyId": "pils",
       "declaredStyle": "Pils",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -491,7 +491,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d10",
+      "taxonomyId": "helles",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -505,7 +505,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d10",
+      "taxonomyId": "helles",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -519,7 +519,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d10",
+      "taxonomyId": "helles",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -533,7 +533,7 @@
         "d1"
       ],
       "tagIds": [],
-      "taxonomyId": "d10",
+      "taxonomyId": "helles",
       "declaredStyle": "Helles",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -547,7 +547,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d11",
+      "taxonomyId": "bock",
       "declaredStyle": "Bock",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -561,7 +561,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d11",
+      "taxonomyId": "bock",
       "declaredStyle": "Bock",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -575,7 +575,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d11",
+      "taxonomyId": "bock",
       "declaredStyle": "Bock",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -589,7 +589,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d13",
+      "taxonomyId": "gose",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -603,7 +603,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d13",
+      "taxonomyId": "gose",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -617,7 +617,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d13",
+      "taxonomyId": "gose",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -631,7 +631,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d13",
+      "taxonomyId": "gose",
       "declaredStyle": "Gose",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -645,7 +645,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d14",
+      "taxonomyId": "gueuze",
       "declaredStyle": "Gueuze",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -659,7 +659,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d14",
+      "taxonomyId": "gueuze",
       "declaredStyle": "Gueuze",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -673,7 +673,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d14",
+      "taxonomyId": "gueuze",
       "declaredStyle": "Gueuze",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -687,7 +687,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d16",
+      "taxonomyId": "demo-alle-castagne",
       "declaredStyle": "Alle castagne",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -701,7 +701,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d16",
+      "taxonomyId": "demo-alle-castagne",
       "declaredStyle": "Alle castagne",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -715,7 +715,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d16",
+      "taxonomyId": "demo-alle-castagne",
       "declaredStyle": "Alle castagne",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -729,7 +729,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d17",
+      "taxonomyId": "demo-al-miele",
       "declaredStyle": "Al miele",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -743,7 +743,7 @@
         "d0"
       ],
       "tagIds": [],
-      "taxonomyId": "d17",
+      "taxonomyId": "demo-al-miele",
       "declaredStyle": "Al miele",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -813,7 +813,7 @@
         "c0"
       ],
       "tagIds": [],
-      "taxonomyId": "c1",
+      "taxonomyId": "sidro-secco",
       "declaredStyle": "Sidro brut",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -827,7 +827,7 @@
         "c1"
       ],
       "tagIds": [],
-      "taxonomyId": "c1",
+      "taxonomyId": "sidro-secco",
       "declaredStyle": "Cidre brut",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -841,7 +841,7 @@
         "c0"
       ],
       "tagIds": [],
-      "taxonomyId": "c2",
+      "taxonomyId": "sidro-dolce",
       "declaredStyle": "Sidro dolce",
       "source": "Fixture sintetica v1",
       "status": "identificata",
@@ -858,7 +858,7 @@
       "tagIds": [
         "d1"
       ],
-      "taxonomyId": "c3",
+      "taxonomyId": "sidro-rifermentato",
       "declaredStyle": "Sidro metodo ancestrale",
       "source": "Fixture sintetica v1",
       "status": "identificata",

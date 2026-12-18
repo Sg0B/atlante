@@ -1,5 +1,7 @@
 # Generative Museum · Sprint 01.1
 
+> **VISUAL-01** (dicembre 2026): carta `#F5F0E7`, inchiostro `#242C27`, titoli editoriali in serif, motivi SVG di Marco e token per taxonomy ID da `src/design/visual-registry.json`. Prevale su tabella identità, GenerativePattern e assegnazioni per nome descritti sotto. Vedere [VISUAL-01](VISUAL-01.md).
+
 Il manifesto cambia composizione a ogni livello. Il nome identifica il territorio, il numero indica le voci distinte (birre o sidri, conteggiati separatamente nelle didascalie), il disegno rende riconoscibile la famiglia anche senza leggere il colore. La superficie è l'unico segnale quantitativo oltre al conteggio.
 
 ## Tipografia e impaginazione

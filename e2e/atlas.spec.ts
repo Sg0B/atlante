@@ -95,9 +95,11 @@ test("pattern e testi entro le celle", async ({ page }) => {
             tiles.length === 6 &&
             tiles.every((tile) => {
               const box = tile.getBoundingClientRect();
-              const svg = tile
-                .querySelector(".pattern")!
-                .getBoundingClientRect();
+              // Territori inesplorati: fondo neutro, nessun motivo.
+              const neutral = tile.getAttribute("data-family") === "neutral";
+              const motif = tile.querySelector(".pattern");
+              const svg = motif?.getBoundingClientRect() ?? box;
+              if (neutral !== !motif) return false;
               return (
                 box.right <= innerWidth &&
                 box.bottom <= innerHeight &&

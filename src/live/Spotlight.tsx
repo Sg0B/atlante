@@ -1,6 +1,6 @@
 import { appearance } from "../design/theme";
 import { beverageLabel, countText, producerLabel } from "../engine";
-import { GenerativePattern } from "../design/GenerativePattern";
+import { MotifFill } from "../design/Motif";
 import type { spotlight } from "./player";
 export function Spotlight({
   item,
@@ -8,7 +8,7 @@ export function Spotlight({
   item: NonNullable<ReturnType<typeof spotlight>>;
 }) {
   const { maker, branch, counts } = item;
-  const { style, motif } = appearance(branch);
+  const { style, token } = appearance(branch);
   const beer = branch.data.beer!;
   const name = maker?.name ?? beer.name;
   return (
@@ -50,7 +50,7 @@ export function Spotlight({
         </div>
       </div>
       <div className="spotPrint">
-        <GenerativePattern seed={maker?.id ?? beer.id} motif={motif} />
+        <MotifFill token={token} />
       </div>
     </article>
   );

@@ -20,14 +20,14 @@ export function Packing(props: ViewProps) {
           .slice(1)
           .map((n) => {
             const b = original(n),
-              { style } = appearance(b);
+              { style, chart } = appearance(b);
             return (
               <Mark key={b.data.id} branch={b} open={open}>
                 <circle
                   cx={n.x}
                   cy={n.y}
                   r={n.r}
-                  fill={style.background}
+                  fill={chart}
                   stroke="var(--ink)"
                   strokeWidth={n.depth === 1 ? 2 : 1}
                   fillOpacity={n.children ? 0.34 : 1}
@@ -67,7 +67,7 @@ export function Sunburst(props: ViewProps) {
               .slice(1)
               .map((n) => {
                 const b = original(n),
-                  { style } = appearance(b);
+                  { style, chart } = appearance(b);
                 const shape = arc();
                 const sector = {
                   startAngle: n.x0,
@@ -91,8 +91,7 @@ export function Sunburst(props: ViewProps) {
                   <Mark key={b.data.id} branch={b} open={open}>
                     <path
                       d={shape(sector)!}
-                      fill={style.background}
-                      fillOpacity={1 - (n.depth - 1) * 0.14}
+                      fill={chart}
                       stroke="var(--paper)"
                       strokeWidth={2}
                     />
@@ -130,7 +129,7 @@ export function Dendrogram(props: ViewProps) {
               <path
                 key={link.target.data.id}
                 d={curve(link)!}
-                stroke={appearance(original(link.target)).style.background}
+                stroke={appearance(original(link.target)).chart}
                 strokeWidth={link.target.depth === 1 ? 5 : 2}
                 fill="none"
               />
@@ -153,7 +152,7 @@ export function Dendrogram(props: ViewProps) {
                             : Math.min(6, font * 0.4)
                         }
                         stroke="var(--ink)"
-                        fill={appearance(b).style.background}
+                        fill={appearance(b).chart}
                       />
                       {!n.children && font >= 9 && (
                         <text

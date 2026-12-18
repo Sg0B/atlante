@@ -1,22 +1,70 @@
 import { treemap, treemapSquarify } from "d3";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight } from "lucide-react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { countLabel, type Branch } from "../engine";
-import { GenerativePattern } from "../design/GenerativePattern";
 import { appearance } from "../design/theme";
+import { globals, motifOpacity } from "../design/tokens";
+import {
+  MotifDefs,
+  MotifLayer,
+  specKey,
+  specOf,
+  usePrefix,
+} from "../design/Motif";
+import { canvasMeasure, fitLabel, resetMeasures } from "./label";
 import type { ViewProps } from "./index";
+
 export function layout(node: Branch, w: number, h: number) {
   return (
     treemap<Branch["data"]>()
       .size([w, h])
       .tile(treemapSquarify.ratio(w < 350 ? 1.62 : 1.15))
-      .paddingInner(w < 500 ? 2 : 3)
+      .paddingInner(globals.gapPx)
       .round(true)(node.copy()).children ?? []
   );
 }
+
+/** Più ampia la cella, più grande il motivo: tre gradini stabili. */
+export function motifScale(w: number, h: number) {
+  const side = Math.min(w, h);
+  return side < 120 ? 0.85 : side < 280 ? 1 : 1.15;
+}
+
+/** Misura i testi solo con i font locali caricati: il canvas non li richiede da sé. */
+const fontFaces = ["400 16px Archivo", "600 16px Space"];
+function useFonts() {
+  const [ready, set] = useState(
+    () =>
+      typeof document === "undefined" ||
+      !document.fonts ||
+      fontFaces.every((f) => document.fonts.check(f)),
+  );
+  useEffect(() => {
+    if (ready) return;
+    let live = true;
+    void Promise.all(fontFaces.map((f) => document.fonts.load(f)))
+      .catch(() => undefined)
+      .then(() => {
+        resetMeasures();
+        if (live) set(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [ready]);
+  return ready;
+}
+
 export function Treemap({ node, open }: ViewProps) {
   const box = useRef<HTMLDivElement>(null);
   const [[w, h], size] = useState([0, 0]);
+  const prefix = usePrefix();
+  const fonts = useFonts();
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([e]) =>
       size([e.contentRect.width, e.contentRect.height]),
@@ -24,69 +72,73 @@ export function Treemap({ node, open }: ViewProps) {
     observer.observe(box.current!);
     return () => observer.disconnect();
   }, []);
-  return (
-    <div className="map" ref={box}>
-      {w > 0 &&
-        layout(node, w, h).map((r, i) => {
+  const cells =
+    w > 0
+      ? layout(node, Math.floor(w), Math.floor(h)).map((r, i) => {
           const child = node.children![i];
-          const { style, motif } = appearance(child);
           const width = r.x1 - r.x0,
             height = r.y1 - r.y0;
-          const tiny = width < 44 || height < 44;
-          const count = child.data.beer ? "" : String(child.value);
+          const { token, style } = appearance(child);
+          const spec = specOf(token, motifScale(width, height));
+          const beer = child.data.beer;
+          const count = beer ? undefined : String(child.value);
+          const label = fitLabel(
+            {
+              name: r.data.name,
+              count,
+              producer: beer?.producers.join(" × ") || undefined,
+              width,
+              height,
+            },
+            canvasMeasure,
+          );
+          return {
+            r,
+            child,
+            width,
+            height,
+            token,
+            style,
+            spec,
+            beer,
+            count,
+            label,
+          };
+        })
+      : [];
+  return (
+    <div className="map" ref={box} data-fonts={fonts ? "ready" : "loading"}>
+      <MotifDefs
+        prefix={prefix}
+        specs={cells.flatMap((c) => (c.spec ? [c.spec] : []))}
+      />
+      {cells.map(
+        ({
+          r,
+          child,
+          width,
+          height,
+          token,
+          style,
+          spec,
+          beer,
+          count,
+          label,
+        }) => {
           const name = r.data.name;
-          const pad = Math.min(
-            24,
-            Math.max(6, Math.min(width, height) * 0.062),
-          );
-          const lines = name.length > 10 && name.includes(" ") ? 2 : 1;
-          const parts =
-            lines === 2
-              ? [
-                  name.slice(0, name.lastIndexOf(" ")),
-                  name.slice(name.lastIndexOf(" ") + 1),
-                ]
-              : [name];
-          const chars = Math.max(...parts.map((s) => s.length));
-          const arrow = width > 140 && height > 90;
-          const font = Math.max(
-            10,
-            Math.min(
-              64,
-              (width - 2 * pad - (arrow ? width * 0.12 : 0)) / (chars * 0.81),
-              (height * 0.33) / lines,
-              width * 0.155,
-            ),
-          );
-          // Celle strette (es. sei territori a 320 px): la parola più lunga va a capo invece di uscire.
-          const squeeze =
-            chars * 0.81 * font > width - 2 * pad - (arrow ? width * 0.12 : 0);
-          const tall = height > width * 1.14;
-          const numeral = !count
-            ? 0
-            : Math.min(
-                height * 0.48,
-                width *
-                  (tall
-                    ? count.length === 1
-                      ? 0.86
-                      : 0.56
-                    : count.length === 1
-                      ? 0.51
-                      : 0.3),
-                260,
-              );
-          const art = Math.min(
-            height * 1.06,
-            width * (!count ? 0.96 : count.length === 1 ? 0.71 : 0.58),
-          );
-          const top = pad + font * lines + pad * 0.65;
           return (
             <button
               key={r.data.id}
-              className={tall ? "tile tall" : "tile"}
-              disabled={tiny}
-              aria-label={name + (count ? " " + countLabel(child) : "")}
+              className={"tile " + label.mode}
+              data-family={token.family ?? "neutral"}
+              aria-label={
+                name +
+                (count
+                  ? " · " + countLabel(child)
+                  : beer?.producers.length
+                    ? " · " + beer.producers.join(" × ")
+                    : "")
+              }
               onClick={() =>
                 open(child, `${r.x0 + width / 2}px ${r.y0 + height / 2}px`)
               }
@@ -97,44 +149,40 @@ export function Treemap({ node, open }: ViewProps) {
                   top: r.y0,
                   width,
                   height,
-                  padding: pad,
-                  "--art": art + "px",
-                  "--top": top + "px",
-                  "--bottom": numeral * 0.76 + pad * 2 + "px",
+                  padding: label.mode === "none" ? 0 : label.pad,
                 } as CSSProperties
               }
             >
-              {!tiny && <GenerativePattern motif={motif} seed={r.data.id} />}
-              {!tiny && (
-                <>
-                  <span
-                    style={
-                      squeeze
-                        ? {
-                            fontSize: font,
-                            whiteSpace: "pre-wrap",
-                            overflowWrap: "anywhere",
-                            hyphens: "auto",
-                          }
-                        : { fontSize: font }
-                    }
-                  >
-                    {parts.join("\n")}
-                  </span>
-                  {arrow && (
-                    <ArrowUpRight
-                      size={Math.min(42, width * 0.095, height * 0.18)}
-                      strokeWidth={2.2}
-                    />
-                  )}
-                  {count && (
-                    <strong style={{ fontSize: numeral }}>{count}</strong>
-                  )}
-                </>
+              {spec && (
+                <MotifLayer
+                  href={prefix + specKey(spec)}
+                  opacity={motifOpacity(token, width, height)}
+                />
+              )}
+              {label.lines.length > 0 && (
+                <span style={{ fontSize: label.nameSize }}>
+                  {label.lines.join("\n")}
+                </span>
+              )}
+              {beer && label.producerSize > 0 && (
+                <small style={{ fontSize: label.producerSize }}>
+                  {beer.producers.join(" × ")}
+                </small>
+              )}
+              {count && label.countSize > 0 && (
+                <strong
+                  style={{
+                    fontSize: label.countSize,
+                    marginTop: label.lines.length ? label.nameSize * 0.18 : 0,
+                  }}
+                >
+                  {count}
+                </strong>
               )}
             </button>
           );
-        })}
+        },
+      )}
     </div>
   );
 }

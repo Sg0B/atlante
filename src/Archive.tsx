@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, Search, X, Link2, Check } from "lucide-react";
 import type { Dataset } from "./data/load";
 import { appearance } from "./design/theme";
-import { GenerativePattern } from "./design/GenerativePattern";
+import { MotifFill } from "./design/Motif";
 import { availability, google, shareUrl } from "./public";
 import {
   beverageLabel,
@@ -204,11 +204,11 @@ export function BeerCard({
   maker: (id: string) => void;
 }) {
   const beer = node.data.beer!;
-  const { style, motif } = appearance(node);
+  const { style, token } = appearance(node);
   return (
     <article className="record" style={style}>
       <div className="print">
-        <GenerativePattern motif={motif} seed={node.data.id} />
+        <MotifFill token={token} />
       </div>
       <div>
         <small>
