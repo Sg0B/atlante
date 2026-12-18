@@ -295,3 +295,171 @@ test("altre visualizzazioni: colori del ramo, nessun motivo", async ({
   }
   expect(errors).toEqual([]);
 });
+
+// VISUAL-02 · Christmas Polish.
+test("celle minuscole: nome prima del numero e cartiglio al tocco", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const page = await context.newPage();
+  await page.goto("http://localhost:5174/?view=treemap&n=atlas%2FAle%2FIPA");
+  await ready(page);
+  // Le celle piccole mostrano il nome, anche quando prima mostravano solo il numero.
+  await expect(tile(page, "Black IPA").locator("span")).toHaveText(
+    "Black\nIPA",
+  );
+  await expect(tile(page, "Double NEIPA").locator("span")).toBeVisible();
+  const counts = await page.locator(".tile.count").count();
+  expect(counts).toBeLessThanOrEqual(1);
+  expect((await inspect(page)).problems).toEqual([]);
+  // Cella senza nome visibile: il primo tocco la identifica, il secondo la apre.
+  const tiny = page.locator(".tile.count, .tile.none").first();
+  const name = (await tiny.getAttribute("aria-label"))!.split(" · ")[0];
+  await tiny.tap();
+  await expect(page.locator("h1")).toHaveText("IPA");
+  await expect(page.locator(".peek")).toContainText(name);
+  await expect(tiny).toHaveAttribute("aria-expanded", "true");
+  const peek = await page.locator(".peek").boundingBox();
+  expect(peek!.height).toBeGreaterThanOrEqual(44);
+  expect(peek!.x).toBeGreaterThanOrEqual(0);
+  expect(peek!.x + peek!.width).toBeLessThanOrEqual(390);
+  // Un tocco altrove chiude il cartiglio senza navigare.
+  await page.locator("main > section h1").tap();
+  await expect(page.locator(".peek")).toHaveCount(0);
+  await tiny.tap();
+  await page.locator(".peek").tap();
+  await expect(page.locator("h1")).toHaveText(name);
+  await context.close();
+});
+
+test("celle minuscole: mouse e tastiera aprono subito", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?view=treemap&n=atlas%2FAle%2FIPA");
+  await ready(page);
+  const tiny = page.locator(".tile.count, .tile.none").first();
+  const name = (await tiny.getAttribute("aria-label"))!.split(" · ")[0];
+  await tiny.click();
+  await expect(page.locator("h1")).toHaveText(name);
+});
+
+test("scheda: motivo a tutta superficie, nome protagonista, fonte discreta", async ({
+  page,
+}) => {
+  const { errors } = watch(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?view=treemap&n=atlas%2FAle%2FIPA");
+  await ready(page);
+  await tile(page, "Double IPA").click();
+  await expect(page.locator("h1")).toHaveText("Double IPA");
+  await ready(page);
+  const name = (await page
+    .locator(".tile")
+    .first()
+    .getAttribute("aria-label"))!.split(" · ")[0];
+  await page.locator(".tile").first().click();
+  const card = page.locator(".record");
+  await expect(card.locator("h2")).toHaveText(name);
+  // Un solo strato di motivo, esteso a tutta la scheda.
+  const [sheet, motif] = await Promise.all([
+    card.locator(".sheet").boundingBox(),
+    card.locator(".sheet > .motif").boundingBox(),
+  ]);
+  expect(motif!.height).toBeCloseTo(sheet!.height, 0);
+  expect(await card.locator(".print").count()).toBe(0);
+  // Velo sulle informazioni, nome molto più grande di ogni altro testo.
+  await expect(card.locator(".facts")).not.toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  const size = (s: string) =>
+    card.locator(s).evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+  expect(await size("h2")).toBeGreaterThanOrEqual(30);
+  expect(await size("h2")).toBeGreaterThan((await size(".declared")) * 1.6);
+  expect(await size(".source")).toBeLessThanOrEqual(12);
+  await expect(card.locator(".source")).toContainText("Fonte");
+  await expect(card.locator("dd").nth(1)).toHaveText("Non verificata");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+  expect(errors).toEqual([]);
+});
+
+test("identità dell'opera: nome completo e prima edizione", async ({
+  page,
+}) => {
+  for (const [w, h] of [
+    [320, 568],
+    [390, 844],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/?view=treemap");
+    const brand = page.locator(".brand");
+    await expect(brand).toContainText("L’Atlante Birraio di Giacomo");
+    await expect(brand).toContainText("Prima edizione · 2026");
+    const [b, n, head] = await Promise.all([
+      brand.boundingBox(),
+      page.locator("header nav").boundingBox(),
+      page.locator("header").boundingBox(),
+    ]);
+    expect(b!.x + b!.width).toBeLessThanOrEqual(n!.x + 0.5);
+    if (w < 680) expect(head!.height).toBeLessThanOrEqual(52);
+  }
+  await expect(page).toHaveTitle("L’Atlante Birraio di Giacomo");
+});
+
+test("Radiale senza nodi sovrapposti, legenda lunga scorrevole", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const n of ["", "&n=atlas%2FAle"]) {
+    await page.goto("/?view=radial" + n);
+    await page.waitForSelector(".plot svg .mark");
+    const overlaps = await page.evaluate(() => {
+      const dots = [
+        ...document.querySelectorAll<SVGCircleElement>(".plot .mark g circle"),
+      ]
+        .map((c) => {
+          // Centro dalla matrice dello schermo: il riquadro di un gruppo ruotato è più largo.
+          const m = c.getScreenCTM()!;
+          return { x: m.e, y: m.f, r: c.r.baseVal.value };
+        })
+        .filter((d) => d.r > 2);
+      let bad = 0;
+      for (let i = 0; i < dots.length; i++)
+        for (let j = i + 1; j < dots.length; j++)
+          if (
+            Math.hypot(dots[i].x - dots[j].x, dots[i].y - dots[j].y) <
+            dots[i].r + dots[j].r - 0.5
+          )
+            bad++;
+      return bad;
+    });
+    expect(overlaps).toBe(0);
+  }
+  const legend = page.locator(".keyList");
+  const { scrollHeight, clientHeight } = await legend.evaluate((e) => ({
+    scrollHeight: e.scrollHeight,
+    clientHeight: e.clientHeight,
+  }));
+  expect(scrollHeight).toBeGreaterThan(clientHeight);
+  await legend.hover();
+  await page.mouse.wheel(0, 2000);
+  await expect
+    .poll(() =>
+      legend.evaluate(
+        (e) => e.scrollTop + e.clientHeight >= e.scrollHeight - 1,
+      ),
+    )
+    .toBe(true);
+  // L'ultima voce è raggiungibile e la pagina non scorre.
+  await expect(legend.locator("button").last()).toBeInViewport();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  const footer = await page.locator("footer").boundingBox();
+  const box = await legend.boundingBox();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(footer!.y + 0.5);
+});

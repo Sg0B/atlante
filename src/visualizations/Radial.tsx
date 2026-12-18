@@ -1,7 +1,7 @@
 import { arc, linkRadial, type HierarchyPointNode } from "d3";
 import { appearance } from "../design/theme";
 import type { Branch, Entry } from "../engine";
-import { circles, sectors, tree, tau } from "./geometry";
+import { circles, ringRadii, sectors, tree, tau } from "./geometry";
 import { Stage, Mark } from "./Stage";
 import type { ViewProps } from "./index";
 // D3 mutates a copy. Selection always resolves to the original shared hierarchy.
@@ -123,6 +123,15 @@ export function Dendrogram(props: ViewProps) {
         const radius = d * 0.385;
         const root = tree(node, radius);
         const font = Math.min(16, ((tau * radius) / (node.value! + 1)) * 0.76);
+        const hub = Math.min(24, d * 0.055);
+        const radii = ringRadii(
+          root
+            .descendants()
+            .filter((n) => n.depth > 0 && n.children)
+            .map((n) => ({ id: n.data.id, x: n.x, y: n.y })),
+          Math.min(13, d * 0.025),
+          hub,
+        );
         return (
           <g transform={`translate(${d / 2} ${d / 2})`}>
             {root.links().map((link) => (
@@ -148,7 +157,7 @@ export function Dendrogram(props: ViewProps) {
                       <circle
                         r={
                           n.children
-                            ? Math.min(13, d * 0.025)
+                            ? radii.get(n.data.id)
                             : Math.min(6, font * 0.4)
                         }
                         stroke="var(--ink)"
@@ -174,7 +183,7 @@ export function Dendrogram(props: ViewProps) {
                   </Mark>
                 );
               })}
-            <circle r={Math.min(24, d * 0.055)} fill="var(--ink)" />
+            <circle r={hub} fill="var(--ink)" />
             <text fill="var(--paper)" fontSize={Math.min(21, d * 0.045)}>
               {node.value}
             </text>

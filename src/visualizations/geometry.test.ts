@@ -1,7 +1,7 @@
 import { test, expect } from "vitest";
 import { demo } from "../data/demo";
 import { createAtlas } from "../engine";
-import { bubbles, circles, sectors, tree, tau } from "./geometry";
+import { bubbles, circles, ringRadii, sectors, tree, tau } from "./geometry";
 const { root } = createAtlas(demo);
 test("le tre gerarchie conservano tutte le foglie e i pesi", () => {
   for (const layout of [circles(root, 330), tree(root, 130), sectors(root)]) {
@@ -30,4 +30,32 @@ test("bolle nel viewport con area proporzionale", () => {
           );
     }
   }
+});
+
+test("Radiale: nodi senza sovrapposizioni, anche fra anelli (VISUAL-02)", () => {
+  const nodes = [
+    { id: "a", x: 0, y: 100 },
+    { id: "b", x: 0.02, y: 100 },
+    { id: "c", x: 0.05, y: 92 },
+    { id: "d", x: 1, y: 100 },
+    { id: "e", x: 3, y: 100 },
+    { id: "f", x: 2, y: 20 },
+  ];
+  const radii = ringRadii(nodes, 13, 12);
+  const xy = (n: (typeof nodes)[number]) => [
+    n.y * Math.sin(n.x),
+    -n.y * Math.cos(n.x),
+  ];
+  for (const a of nodes)
+    for (const b of nodes)
+      if (a !== b && radii.get(a.id)! > 1.5 && radii.get(b.id)! > 1.5) {
+        const [ax, ay] = xy(a),
+          [bx, by] = xy(b);
+        expect(radii.get(a.id)! + radii.get(b.id)!).toBeLessThanOrEqual(
+          Math.hypot(ax - bx, ay - by),
+        );
+      }
+  expect(radii.get("e")).toBe(13);
+  // Il cerchio centrale (12) limita il nodo vicino al centro.
+  expect(radii.get("f")).toBeLessThanOrEqual(20 - 12);
 });

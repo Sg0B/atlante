@@ -192,7 +192,7 @@ function App({ records, kind, producers }: Dataset) {
       {live && (
         <div className="liveBand" data-view={view.id}>
           <strong>
-            <Asterisk /> Atlante Birraio
+            <Asterisk /> L’Atlante Birraio di Giacomo
           </strong>
           <span>
             {feature
@@ -210,7 +210,12 @@ function App({ records, kind, producers }: Dataset) {
         <div className="wrap">
           <a className="brand" href="/">
             <Asterisk strokeWidth={4} size={34} />
-            Atlante Birraio <em>di Giacomo</em>
+            <span className="title">
+              <span>
+                L’Atlante Birraio <em>di Giacomo</em>
+              </span>
+              <small>Prima edizione · 2026</small>
+            </span>
           </a>
           <nav>
             <b>{badge}</b>
@@ -270,7 +275,13 @@ function App({ records, kind, producers }: Dataset) {
             )}{" "}
             <section>
               <div>
-                <h1 ref={heading} tabIndex={-1}>
+                <h1
+                  ref={heading}
+                  tabIndex={-1}
+                  className={
+                    beer && !producer && !invalid ? "quiet" : undefined
+                  }
+                >
                   {invalid
                     ? "Voce non disponibile"
                     : (producer?.name ??

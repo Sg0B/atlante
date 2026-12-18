@@ -110,10 +110,7 @@ main > section h1 {
 .brand svg {
   width: 26px;
 }
-.brand em {
-  display: none;
-  font-style: normal;
-}
+
 nav a {
   font-size: 0;
   gap: 0;
@@ -317,9 +314,6 @@ article {
   max-width: 65%;
 }
 @media (min-width: 380px) {
-  .brand em {
-    display: inline;
-  }
   .brand {
     font-size: 13px;
   }
@@ -412,9 +406,6 @@ article {
     flex-shrink: 0;
     width: 22px;
   }
-  .brand em {
-    display: none;
-  }
   nav b {
     white-space: nowrap;
     font-size: 9px;
@@ -424,11 +415,6 @@ article {
   }
   .live nav a:first-of-type {
     display: flex;
-  }
-}
-@media (min-width: 480px) {
-  .brand em {
-    display: inline;
   }
 }
 @media (max-width: 379px) {
@@ -499,9 +485,16 @@ article {
 .keyList {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-height: 32%;
+  /* VISUAL-02 · in verticale la legenda usa lo spazio che il disegno quadrato lascia libero. */
+  max-height: max(32%, calc(100% - 100vw - 6px));
   overflow: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
   align-content: start;
+  border-bottom: 1px solid;
+}
+.keyList button {
+  scroll-snap-align: start;
 }
 .keyList button {
   padding: 0 6px;
@@ -634,24 +627,71 @@ form button {
   padding: 0;
   overflow-wrap: anywhere;
 }
-.record > div:not(.print),
 .brew > div {
   padding: clamp(16px, 3vw, 54px);
   min-width: 0;
 }
-.print {
-  position: relative;
-  overflow: hidden;
-  height: clamp(75px, 16dvh, 180px);
+/* VISUAL-02 · scheda: un'unica superficie col motivo, nome protagonista, informazioni su velo. */
+.record {
+  display: block;
 }
-.print .pattern {
+.sheet {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.sheet > .pattern {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  inset: 0;
+}
+.sheet > header,
+.sheet > .facts {
+  position: relative;
+  padding: clamp(16px, 3vw, 54px);
+  min-width: 0;
+}
+.sheet > header {
+  border: 0;
+  container-type: inline-size;
+  padding-top: clamp(28px, 7dvh, 96px);
+  padding-bottom: clamp(20px, 4dvh, 56px);
 }
 .record h2 {
-  font-size: clamp(25px, 4.6vw, 78px);
-  margin: 14px 0;
+  /* La parola più lunga sta in una riga: misura dal numero di caratteri. */
+  font-size: clamp(30px, min(18cqi, 112cqi / var(--chars)), 136px);
+  line-height: 0.9;
+  margin: 12px 0 14px;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+.record .declared {
+  margin: 0;
+  font:
+    700 clamp(16px, 1.8vw, 30px) / 1.15 Space,
+    sans-serif;
+}
+.sheet > .facts {
+  flex: 1;
+  background: var(--veil);
+  -webkit-mask-image: linear-gradient(transparent, #000 36px);
+  mask-image: linear-gradient(transparent, #000 36px);
+  padding-top: 36px;
+}
+.record .source {
+  margin: 18px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  opacity: 0.86;
+}
+.record .source span {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 4px;
 }
 .record button,
 .record a,
@@ -740,13 +780,22 @@ main > section > div {
   min-width: 0;
 }
 @media (min-width: 760px) {
-  .record,
   .brew {
     grid-template-columns: 38% 1fr;
     align-content: stretch;
   }
-  .print {
-    height: auto;
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .sheet > header {
+    align-self: center;
+  }
+  .sheet > .facts {
+    padding-top: clamp(16px, 3vw, 54px);
+    padding-left: max(36px, 3vw);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 36px);
+    mask-image: linear-gradient(to right, transparent, #000 36px);
   }
   .brew > div:first-child {
     position: sticky;
@@ -772,5 +821,94 @@ main > section > div {
   }
   .wide main > section {
     padding-top: 14px;
+  }
+}
+/* VISUAL-02 · cartiglio delle celle minuscole: piatto, colori del ramo, bordo inchiostro. */
+.peek {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  justify-items: start;
+  column-gap: 8px;
+  min-height: 56px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  text-align: left;
+}
+.peek span {
+  font: 400 17px/1 var(--display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.peek small {
+  grid-row: 2;
+  font:
+    600 12px/1.3 Space,
+    sans-serif;
+}
+.peek svg {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peek {
+    animation: peek 0.16s ease-out;
+  }
+  @keyframes peek {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+/* Titolo del livello nascosto alla vista sulle schede: il nome della birra è nella scheda. */
+main > section h1.quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tile[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+/* VISUAL-02 · nome completo dell'opera e colophon discreto; compatto su mobile. */
+.brand .title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.brand small {
+  font:
+    600 8px/1 Space,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.78;
+}
+@media (min-width: 680px) {
+  .brand .title {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .brand small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 379px) {
+  .brand {
+    font-size: 10.5px;
+  }
+  .brand svg {
+    width: 18px;
+  }
+  header nav {
+    margin-left: 6px;
   }
 }

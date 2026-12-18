@@ -101,7 +101,7 @@ export function Filters({
               <option value="">Tutte</option>
               <option value="true">Disponibile</option>
               <option value="false">Non disponibile</option>
-              <option value="null">Sconosciuta</option>
+              <option value="null">Non verificata</option>
             </select>
           </label>
           <section>

@@ -6,6 +6,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { ChevronRight } from "lucide-react";
 import { countLabel, type Branch } from "../engine";
 import { appearance } from "../design/theme";
 import { globals, motifOpacity } from "../design/tokens";
@@ -60,9 +61,54 @@ function useFonts() {
   return ready;
 }
 
+/**
+ * Cartiglio delle celle minuscole (VISUAL-02): al tocco una cella senza nome
+ * visibile mostra nome e conteggio invece di aprirsi; un secondo tocco sulla
+ * cella o sul cartiglio la apre. Mouse, penna e tastiera aprono subito.
+ */
+function usePeek(reset: unknown) {
+  const [peek, setPeek] = useState<string | null>(null);
+  const touch = useRef(false);
+  useEffect(() => setPeek(null), [reset]);
+  useEffect(() => {
+    if (!peek) return;
+    const away = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.("[data-peek]")) setPeek(null);
+    };
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setPeek(null);
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", key);
+    };
+  }, [peek]);
+  return { peek, setPeek, touch };
+}
+
+/** Posizione del cartiglio: sopra la cella se c'è spazio, altrimenti sotto; sempre nella mappa. */
+export function peekPlace(
+  cell: { x0: number; y0: number; x1: number; y1: number },
+  w: number,
+  h: number,
+  pw = Math.min(240, w - 8),
+  ph = 76,
+) {
+  const left = Math.max(
+    4,
+    Math.min(w - pw - 4, (cell.x0 + cell.x1) / 2 - pw / 2),
+  );
+  const top =
+    cell.y0 - ph - 6 >= 0
+      ? cell.y0 - ph - 6
+      : Math.min(h - ph - 4, cell.y1 + 6);
+  return { left, top, width: pw };
+}
+
 export function Treemap({ node, open }: ViewProps) {
   const box = useRef<HTMLDivElement>(null);
   const [[w, h], size] = useState([0, 0]);
+  const { peek, setPeek, touch } = usePeek(node);
   const prefix = usePrefix();
   const fonts = useFonts();
   useLayoutEffect(() => {
@@ -106,6 +152,9 @@ export function Treemap({ node, open }: ViewProps) {
           };
         })
       : [];
+  const peeked = cells.find((c) => c.r.data.id === peek);
+  const go = (c: (typeof cells)[number]) =>
+    open(c.child, `${c.r.x0 + c.width / 2}px ${c.r.y0 + c.height / 2}px`);
   return (
     <div className="map" ref={box} data-fonts={fonts ? "ready" : "loading"}>
       <MotifDefs
@@ -126,10 +175,13 @@ export function Treemap({ node, open }: ViewProps) {
           label,
         }) => {
           const name = r.data.name;
+          const tiny = label.mode === "count" || label.mode === "none";
           return (
             <button
               key={r.data.id}
               className={"tile " + label.mode}
+              data-peek={tiny ? "" : undefined}
+              aria-expanded={tiny && peek === r.data.id ? true : undefined}
               data-family={token.family ?? "neutral"}
               aria-label={
                 name +
@@ -139,9 +191,18 @@ export function Treemap({ node, open }: ViewProps) {
                     ? " · " + beer.producers.join(" × ")
                     : "")
               }
-              onClick={() =>
-                open(child, `${r.x0 + width / 2}px ${r.y0 + height / 2}px`)
-              }
+              onPointerDown={(e) => {
+                touch.current = e.pointerType === "touch";
+              }}
+              onClick={() => {
+                const c = cells.find((c) => c.r.data.id === r.data.id)!;
+                if (tiny && touch.current && peek !== r.data.id) {
+                  touch.current = false;
+                  setPeek(r.data.id);
+                  return;
+                }
+                go(c);
+              }}
               style={
                 {
                   ...style,
@@ -182,6 +243,23 @@ export function Treemap({ node, open }: ViewProps) {
             </button>
           );
         },
+      )}
+      {peeked && (
+        <button
+          className="peek"
+          data-peek=""
+          style={{ ...peeked.style, ...peekPlace(peeked.r, w, h) }}
+          aria-label={"Apri " + peeked.r.data.name}
+          onClick={() => go(peeked)}
+        >
+          <span>{peeked.r.data.name}</span>
+          <small>
+            {peeked.count
+              ? countLabel(peeked.child)
+              : peeked.beer?.producers.join(" × ")}
+          </small>
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
       )}
     </div>
   );

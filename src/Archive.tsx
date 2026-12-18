@@ -1,8 +1,9 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Search, X, Link2, Check } from "lucide-react";
 import type { Dataset } from "./data/load";
 import { appearance } from "./design/theme";
 import { MotifFill } from "./design/Motif";
+import { rgb } from "./design/tokens";
 import { availability, google, shareUrl } from "./public";
 import {
   beverageLabel,
@@ -205,49 +206,61 @@ export function BeerCard({
 }) {
   const beer = node.data.beer!;
   const { style, token } = appearance(node);
+  // Velo piatto del colore della scheda: il motivo continua, attenuato, sotto le informazioni.
+  const [r, g, b] = rgb(token.background);
+  const longest = Math.max(...beer.name.split(/\s+/).map((w) => w.length), 4);
   return (
     <article className="record" style={style}>
-      <div className="print">
+      <div className="sheet">
         <MotifFill token={token} />
-      </div>
-      <div>
-        <small>
-          {beverageLabel[beer.beverageType].toUpperCase()}
-          {kind === "demo"
-            ? " DIMOSTRATIV" + (beer.beverageType === "cider" ? "O" : "A")
-            : ""}{" "}
-          · {beer.status}
-        </small>
-        <h2>{beer.declaredStyle ?? "Stile da identificare"}</h2>
-        {beer.producers.map((name, i) => (
-          <button
-            key={beer.producerIds[i]}
-            onClick={() => maker(beer.producerIds[i])}
-          >
-            {name}
-            <ArrowUpRight size={20} />
-          </button>
-        ))}
-        {!beer.producers.length && <p>Produttore da identificare</p>}
-        <dl>
-          <dt>Classificazione</dt>
-          <dd>
-            {[beer.family, beer.style, beer.substyle]
-              .filter(Boolean)
-              .join(" / ") || "Territori inesplorati"}
-          </dd>
-          <dt>Disponibilità</dt>
-          <dd>{availability(beer)}</dd>
-          {!!beer.tags.length && (
-            <>
-              <dt>Tag</dt>
-              <dd>{beer.tags.join(" · ")}</dd>
-            </>
-          )}
-          <dt>Fonte</dt>
-          <dd>{beer.source}</dd>
-        </dl>
-        <Google terms={[beer.name, ...beer.producers]} />
+        <header style={{ "--chars": longest } as CSSProperties}>
+          <small>
+            {beverageLabel[beer.beverageType].toUpperCase()}
+            {kind === "demo"
+              ? " DIMOSTRATIV" + (beer.beverageType === "cider" ? "O" : "A")
+              : ""}{" "}
+            · {beer.status}
+          </small>
+          <h2 lang="it">{beer.name}</h2>
+          <p className="declared">
+            {beer.declaredStyle ?? "Stile da identificare"}
+          </p>
+        </header>
+        <div
+          className="facts"
+          style={{ "--veil": `rgb(${r} ${g} ${b} / 0.78)` } as CSSProperties}
+        >
+          {beer.producers.map((name, i) => (
+            <button
+              key={beer.producerIds[i]}
+              onClick={() => maker(beer.producerIds[i])}
+            >
+              {name}
+              <ArrowUpRight size={20} />
+            </button>
+          ))}
+          {!beer.producers.length && <p>Produttore da identificare</p>}
+          <dl>
+            <dt>Classificazione</dt>
+            <dd>
+              {[beer.family, beer.style, beer.substyle]
+                .filter(Boolean)
+                .join(" / ") || "Territori inesplorati"}
+            </dd>
+            <dt>Disponibilità</dt>
+            <dd>{availability(beer)}</dd>
+            {!!beer.tags.length && (
+              <>
+                <dt>Tag</dt>
+                <dd>{beer.tags.join(" · ")}</dd>
+              </>
+            )}
+          </dl>
+          <Google terms={[beer.name, ...beer.producers]} />
+          <p className="source">
+            <span>Fonte</span> {beer.source}
+          </p>
+        </div>
       </div>
     </article>
   );

@@ -59,3 +59,32 @@ export function bubbles(node: Branch, w: number, h: number) {
     r: p.r * fit,
   }));
 }
+
+/**
+ * Raggi dei nodi interni del Radiale (VISUAL-02): nessun nodo si sovrappone
+ * a un altro né al cerchio centrale. Coordinate polari del cluster (x angolo,
+ * y distanza). Ogni raggio è al massimo `max` e al più metà della distanza dal
+ * vicino più prossimo, meno 0,5 px; mai sotto `min`.
+ */
+export function ringRadii(
+  nodes: { id: string; x: number; y: number }[],
+  max: number,
+  hub = 0,
+  min = 1.5,
+) {
+  const points = nodes.map((n) => ({
+    id: n.id,
+    y: n.y,
+    px: n.y * Math.sin(n.x),
+    py: -n.y * Math.cos(n.x),
+  }));
+  const radii = new Map<string, number>();
+  for (const a of points) {
+    let r = Math.min(max, a.y - hub - 1);
+    for (const b of points)
+      if (b !== a)
+        r = Math.min(r, Math.hypot(a.px - b.px, a.py - b.py) / 2 - 0.5);
+    radii.set(a.id, Math.max(min, r));
+  }
+  return radii;
+}

@@ -1,13 +1,16 @@
 /**
  * Impaginazione del testo di una cella Treemap: nome e numero impilati,
- * ridotti fino a stare nella cella senza troncare. Se non ci stanno si passa
- * a nome su una riga + numero, poi al solo numero, poi a nessuna etichetta
- * (nome e numero restano nell'Elenco e nel nome accessibile).
+ * ridotti fino a stare nella cella senza troncare. Nelle celle piccole
+ * (VISUAL-02) il nome ha la precedenza sul numero: entrambi si riducono,
+ * il nome va a capo fino a 4 righe e il numero non supera 1,3 volte il nome;
+ * se il numero non ci sta resta il solo nome. Solo quando nemmeno il nome
+ * entra si passa al solo numero, poi a nessuna etichetta (nome e numero
+ * restano nel nome accessibile, nell'Elenco e nel cartiglio al tocco).
  */
 export type Measure = (text: string, family: "display" | "body") => number;
 
 export interface CellLabel {
-  mode: "full" | "compact" | "count" | "none";
+  mode: "full" | "compact" | "name" | "count" | "none";
   pad: number;
   lines: string[];
   nameSize: number;
@@ -21,18 +24,25 @@ const NAME_MIN = 10,
   LINE = 1.02,
   DIGITS = 0.8,
   // Margine sulle misure: kerning e arrotondamenti del browser.
-  SAFE = 1.06;
+  SAFE = 1.06,
+  // Celle piccole: soglie di leggibilità su iPhone e rapporto numero/nome.
+  SMALL_NAME_MIN = 8,
+  SMALL_COUNT_MIN = 8,
+  SMALL_NAME_MAX = 16,
+  SMALL_RATIO = 1.3,
+  // Sotto questa misura del nome la cella usa l'impaginazione "nome prima".
+  COMFORT = 12;
 
 /** Stima senza canvas (test, SSR): Archivo Black è larga. */
 export const estimate: Measure = (text, family) =>
   text.length * (family === "display" ? 0.7 : 0.56);
 
-/** Divisioni del nome in 1-3 righe sugli spazi, la più bilanciata per numero di righe. */
-export function splits(name: string, measure: Measure) {
+/** Divisioni del nome in 1-N righe sugli spazi, la più bilanciata per numero di righe. */
+export function splits(name: string, measure: Measure, max = 3) {
   const words = name.split(/\s+/).filter(Boolean);
   const result: string[][] = [[words.join(" ")]];
   const width = (s: string) => measure(s, "display");
-  for (let lines = 2; lines <= Math.min(3, words.length); lines++) {
+  for (let lines = 2; lines <= Math.min(max, words.length); lines++) {
     let best: string[] | null = null,
       score = Infinity;
     const walk = (start: number, acc: string[]) => {
@@ -51,6 +61,68 @@ export function splits(name: string, measure: Measure) {
   return result;
 }
 
+/**
+ * Celle piccole: il nome viene prima del numero. Per ogni divisione del nome
+ * cerca la misura più grande con il numero sotto (al massimo 1,3 volte il nome),
+ * altrimenti il solo nome. Restituisce null se nemmeno il nome è leggibile.
+ */
+export function nameFirst(
+  {
+    name,
+    count,
+    width,
+    height,
+  }: { name: string; count?: string; width: number; height: number },
+  measure: Measure = estimate,
+): CellLabel | null {
+  const pad = Math.max(3, Math.min(6, Math.min(width, height) * 0.08));
+  const aw = width - 2 * pad,
+    ah = height - 2 * pad;
+  if (aw <= 4 || ah <= 6) return null;
+  const em = (s: string) => measure(s, "display") * SAFE;
+  const countEm = count ? em(count) : 0;
+  let withCount: CellLabel | null = null,
+    nameOnly: CellLabel | null = null;
+  for (const lines of splits(name, measure, 4)) {
+    const lineEm = Math.max(...lines.map(em));
+    const wide = Math.min(aw / lineEm, SMALL_NAME_MAX);
+    if (count) {
+      const nameSize = Math.min(
+        wide,
+        ah / (lines.length * LINE + 0.18 + SMALL_RATIO * DIGITS),
+      );
+      const countSize = Math.min(nameSize * SMALL_RATIO, aw / countEm);
+      if (
+        nameSize >= SMALL_NAME_MIN &&
+        countSize >= SMALL_COUNT_MIN &&
+        (!withCount || nameSize > withCount.nameSize * 1.04)
+      )
+        withCount = {
+          mode: "full",
+          pad,
+          lines,
+          nameSize,
+          countSize,
+          producerSize: 0,
+        };
+    }
+    const nameSize = Math.min(wide, ah / (lines.length * LINE));
+    if (
+      nameSize >= SMALL_NAME_MIN &&
+      (!nameOnly || nameSize > nameOnly.nameSize * 1.04)
+    )
+      nameOnly = {
+        mode: "name",
+        pad,
+        lines,
+        nameSize,
+        countSize: 0,
+        producerSize: 0,
+      };
+  }
+  return withCount ?? nameOnly;
+}
+
 export function fitLabel(
   {
     name,
@@ -66,6 +138,40 @@ export function fitLabel(
     height: number;
   },
   measure: Measure = estimate,
+): CellLabel {
+  const roomy = fitRoomy({ name, count, producer, width, height }, measure);
+  if (
+    (roomy.mode === "full" && roomy.nameSize >= COMFORT) ||
+    (producer && roomy.mode !== "none")
+  )
+    return roomy;
+  const small = nameFirst({ name, count, width, height }, measure);
+  if (
+    small &&
+    (roomy.mode === "count" ||
+      roomy.mode === "none" ||
+      small.nameSize > roomy.nameSize)
+  )
+    return small;
+  return roomy;
+}
+
+/** Impaginazione VISUAL-01 delle celle ampie: numero monumentale sotto il nome. */
+function fitRoomy(
+  {
+    name,
+    count,
+    producer,
+    width,
+    height,
+  }: {
+    name: string;
+    count?: string;
+    producer?: string;
+    width: number;
+    height: number;
+  },
+  measure: Measure,
 ): CellLabel {
   const pad = Math.max(4, Math.min(18, Math.min(width, height) * 0.065));
   const aw = width - 2 * pad,
