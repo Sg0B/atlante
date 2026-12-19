@@ -1,7 +1,8 @@
 import type { ImportReport } from "../../server/catalog";
+import type { HistoryEntry } from "../data/history";
 import type { ArchiveFile } from "../data/schema";
 
-export type { ImportReport };
+export type { HistoryEntry, ImportReport };
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -78,16 +79,6 @@ export interface DrinkPayload {
   status?: "identificata" | "parziale" | "da identificare";
   force?: boolean;
 }
-export interface ImportRun {
-  id: number;
-  createdAt: string;
-  username: string | null;
-  kind: string;
-  upgraded: boolean;
-  counts: ImportReport["counts"];
-  total: ImportReport["total"];
-  possibleDuplicates: number;
-}
 export class DuplicateApiError extends ApiError {
   constructor(readonly duplicates: { id: string; name: string }[]) {
     super("Possibile duplicato", 409);
@@ -95,7 +86,7 @@ export class DuplicateApiError extends ApiError {
 }
 
 export const loadCatalog = () => call<LabCatalog>("/api/admin/catalog");
-export const loadImports = () => call<ImportRun[]>("/api/admin/imports");
+export const loadImports = () => call<HistoryEntry[]>("/api/admin/imports");
 
 export async function saveDrink(payload: DrinkPayload, id?: string) {
   try {

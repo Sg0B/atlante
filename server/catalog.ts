@@ -325,7 +325,7 @@ export function importDataset(
     if (anyChange || storedKind?.value !== data.kind) bumpRevision(db);
     db.prepare("INSERT INTO import_runs (user_id, summary) VALUES (?, ?)").run(
       options.userId ?? null,
-      JSON.stringify(report),
+      JSON.stringify({ operation: "import", ...report }),
     );
     return report;
   });

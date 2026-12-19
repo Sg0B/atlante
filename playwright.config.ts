@@ -1,5 +1,6 @@
 import { defineConfig } from "@playwright/test";
 // Backend reale per i test del Laboratorio: database usa e getta in .e2e-data, utente di prova.
+// Storico (HOTFIX-01): import iniziale, piano applicato con changes --apply e righe pre-correzione.
 const api = {
   DATABASE_PATH: ".e2e-data/atlante.sqlite",
   BACKUP_DIR: ".e2e-data/backups",
@@ -19,7 +20,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "npm run build:server && rm -rf .e2e-data && node build/server/cli.js import src/data/demo.json && node build/server/cli.js user:set e2e && node build/server/index.js",
+        "npm run build:server && rm -rf .e2e-data && node build/server/cli.js import src/data/demo.json && node build/server/cli.js changes e2e/fixtures/changes-storico.json --apply > /dev/null && node e2e/seed-legacy-history.mjs && node build/server/cli.js user:set e2e && node build/server/index.js",
       url: "http://127.0.0.1:3100/api/health",
       env: api,
       reuseExistingServer: false,

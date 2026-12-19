@@ -592,11 +592,13 @@ export function applyChangePlan(
         "INSERT INTO import_runs (user_id, summary) VALUES (NULL, ?)",
       ).run(
         JSON.stringify({
+          operation: "changes",
           plan: plan.id,
           changed: report.changed.length,
           taxonomyAdded: report.taxonomyAdded.length,
           tagsAdded: report.tagsAdded.length,
           conflicts: report.conflicts.length,
+          total: report.totals.after,
         }),
       );
     }
