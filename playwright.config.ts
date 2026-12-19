@@ -20,7 +20,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "npm run build:server && rm -rf .e2e-data && node build/server/cli.js import src/data/demo.json && node build/server/cli.js changes e2e/fixtures/changes-storico.json --apply > /dev/null && node e2e/seed-legacy-history.mjs && node build/server/cli.js user:set e2e && node build/server/index.js",
+        "npm run build:server && rm -rf .e2e-data && node build/server/cli.js import src/data/demo.json && node build/server/cli.js changes e2e/fixtures/e2e-plan-storico.json --apply > /dev/null && node e2e/seed-legacy-history.mjs && node build/server/cli.js user:set e2e && node build/server/index.js",
       url: "http://127.0.0.1:3100/api/health",
       env: api,
       reuseExistingServer: false,
