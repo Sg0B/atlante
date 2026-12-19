@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { classify, fold } from "../src/data/classify";
+import { historyEntry } from "../src/data/history";
 import { beverageType } from "../src/data/schema";
 import { identity } from "../src/engine";
 import {
@@ -235,15 +236,5 @@ export function importHistory(db: DB, limit = 100) {
     username: string | null;
     summary: string;
   }[];
-  return rows.map(({ summary, ...r }) => {
-    const s = JSON.parse(summary);
-    return {
-      ...r,
-      kind: s.kind,
-      upgraded: Boolean(s.upgraded),
-      counts: s.counts,
-      total: s.total,
-      possibleDuplicates: s.possibleDuplicates?.length ?? 0,
-    };
-  });
+  return rows.map(({ summary, ...r }) => historyEntry(r, summary));
 }

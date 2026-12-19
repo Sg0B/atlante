@@ -374,3 +374,44 @@ test("due backup nello stesso secondo non si sovrascrivono", async () => {
   expect(a).not.toBe(b);
   expect(existsSync(a) && existsSync(b)).toBe(true);
 });
+
+test("HOTFIX-01: lo storico legge import iniziale e piano applicato", async () => {
+  const { importHistory } = await import("./lab");
+  applyChangePlan(db, makePlan(decisionsAll()));
+  // Righe scritte prima di HOTFIX-01, senza `operation`: devono restare leggibili.
+  db.prepare("INSERT INTO import_runs (user_id, summary) VALUES (NULL, ?)").run(
+    JSON.stringify({
+      plan: "DATA-03",
+      changed: 57,
+      taxonomyAdded: 13,
+      tagsAdded: 1,
+      conflicts: 0,
+    }),
+  );
+  db.prepare("INSERT INTO import_runs (user_id, summary) VALUES (NULL, ?)").run(
+    "{riepilogo rovinato",
+  );
+  const [broken, legacy, applied, imported] = importHistory(db);
+  expect(broken).toMatchObject({ operation: "unknown" });
+  expect(legacy).toMatchObject({
+    operation: "changes",
+    plan: "DATA-03",
+    changed: 57,
+    total: null,
+  });
+  expect(applied).toMatchObject({
+    operation: "changes",
+    plan: "PROVA",
+    conflicts: 0,
+    total: { beer: 7, cider: 1 },
+  });
+  expect(applied).toHaveProperty("changed", expect.any(Number));
+  expect(imported).toMatchObject({
+    operation: "import",
+    counts: { drinks: { created: archive.drinks.length } },
+    total: { beer: 7, cider: 1 },
+  });
+  // Un piano già applicato non aggiunge righe allo storico.
+  applyChangePlan(db, makePlan(decisionsAll()));
+  expect(importHistory(db)).toHaveLength(4);
+});

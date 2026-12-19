@@ -1,0 +1,52 @@
+{
+  "kind": "atlante-change-plan",
+  "version": 1,
+  "id": "E2E-STORICO",
+  "expectedTotals": {
+    "beer": 46,
+    "cider": 4
+  },
+  "taxonomy": {
+    "aliases": [],
+    "additions": []
+  },
+  "tags": [
+    {
+      "id": "collaborazione",
+      "name": "collaborazione",
+      "aliases": []
+    }
+  ],
+  "rules": {
+    "refineDeclared": false,
+    "ddhTag": null,
+    "blockingFlags": []
+  },
+  "records": [
+    {
+      "id": "demo-sidro-pietraia",
+      "expect": {
+        "name": "Pietraia",
+        "producers": [
+          "Pomario dei Venti"
+        ],
+        "beverageType": "cider",
+        "taxonomyId": "sidro-secco",
+        "declaredStyle": "Cidre brut",
+        "status": "identificata"
+      },
+      "flags": [],
+      "reviewed": true,
+      "decision": {
+        "style": null,
+        "rename": null,
+        "addTags": [
+          "collaborazione"
+        ],
+        "status": null,
+        "requiresApproval": null,
+        "note": "HOTFIX-01: riga di storico prodotta da changes --apply"
+      }
+    }
+  ]
+}

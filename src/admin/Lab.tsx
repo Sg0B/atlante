@@ -10,7 +10,7 @@ import {
   saveDrink,
   type ClassificationState,
   type DrinkPayload,
-  type ImportRun,
+  type HistoryEntry,
   type LabCatalog,
 } from "./api";
 import { classify, fold, taxonomyIndex } from "../data/classify";
@@ -672,9 +672,13 @@ function Review({
 }
 
 function History() {
-  const [runs, setRuns] = useState<ImportRun[]>();
+  const [runs, setRuns] = useState<HistoryEntry[]>();
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    loadImports().then(setRuns, () => setRuns([]));
+    loadImports().then(setRuns, () => {
+      setFailed(true);
+      setRuns([]);
+    });
   }, []);
   if (!runs) return <p role="status">Caricamento…</p>;
   const date = (s: string) =>
@@ -685,27 +689,65 @@ function History() {
     });
   return (
     <section>
-      <h2>Storico importazioni</h2>
+      <h2>Storico importazioni e modifiche</h2>
+      {failed && (
+        <p role="alert">Storico non disponibile: riprova più tardi.</p>
+      )}
       <div className="list">
         {runs.map((r) => (
           <article className="row" key={r.id}>
             <strong>
               {date(r.createdAt)} · {r.username ?? "terminale"}
             </strong>
-            <small>
-              Voci: {r.counts.drinks.created} nuove, {r.counts.drinks.updated}{" "}
-              aggiornate, {r.counts.drinks.unchanged} invariate · produttori:{" "}
-              {r.counts.producers.created} nuovi
-              {r.possibleDuplicates
-                ? ` · ${r.possibleDuplicates} possibili duplicati`
-                : ""}
-              {r.upgraded ? " · convertito da v1" : ""}
-            </small>
-            <small>Dopo l’import: {countText(r.total)}</small>
+            <HistoryDetail run={r} />
           </article>
         ))}
-        {!runs.length && <p>Nessuna importazione registrata.</p>}
+        {!runs.length && !failed && <p>Nessuna importazione registrata.</p>}
       </div>
     </section>
   );
+}
+
+/** Dettaglio di una riga dello storico secondo l'operazione che l'ha scritta. */
+function HistoryDetail({ run: r }: { run: HistoryEntry }) {
+  const plural = (n: number, one: string, many: string) =>
+    `${n} ${n === 1 ? one : many}`;
+  switch (r.operation) {
+    case "import":
+      return (
+        <>
+          <small>
+            Import · voci: {r.counts.drinks.created} nuove,{" "}
+            {r.counts.drinks.updated} aggiornate, {r.counts.drinks.unchanged}{" "}
+            invariate
+            {r.counts.producers &&
+              ` · produttori: ${r.counts.producers.created} nuovi`}
+            {r.possibleDuplicates
+              ? ` · ${r.possibleDuplicates} possibili duplicati`
+              : ""}
+            {r.upgraded ? " · convertito da v1" : ""}
+          </small>
+          {r.total && <small>Dopo l’import: {countText(r.total)}</small>}
+        </>
+      );
+    case "changes":
+      return (
+        <>
+          <small>
+            Piano di modifiche {r.plan} ·{" "}
+            {plural(r.changed, "scheda aggiornata", "schede aggiornate")},{" "}
+            {plural(r.taxonomyAdded, "nuovo nodo", "nuovi nodi")},{" "}
+            {plural(r.tagsAdded, "nuovo tag", "nuovi tag")},{" "}
+            {plural(r.conflicts, "conflitto", "conflitti")}
+          </small>
+          {r.total && <small>Dopo le modifiche: {countText(r.total)}</small>}
+        </>
+      );
+    default:
+      return (
+        <small>
+          Operazione registrata, riepilogo incompleto o non leggibile.
+        </small>
+      );
+  }
 }

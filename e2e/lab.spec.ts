@@ -93,13 +93,55 @@ test("duplicati, modifica, archivio ed esportazione", async ({ page }) => {
   await noOverflow(page);
 });
 
-test("storico importazioni", async ({ page }) => {
+test("storico: import iniziale, piani applicati e dati incompleti", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
   await enter(page);
   await page.getByRole("button", { name: "Storico" }).click();
-  await expect(page.getByText(/terminale/)).toBeVisible();
-  await expect(
-    page.getByText("Dopo l’import: 46 birre · 4 sidri"),
-  ).toBeVisible();
+  const rows = page.locator("article.row");
+  // Dal più recente: riga incompleta, DATA-03 pre-correzione, piano E2E, import iniziale.
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toContainText("riepilogo incompleto");
+  await expect(rows.nth(1)).toContainText(
+    "Piano di modifiche DATA-03 · 57 schede aggiornate, 13 nuovi nodi, 1 nuovo tag, 0 conflitti",
+  );
+  await expect(rows.nth(1)).not.toContainText("Dopo le modifiche");
+  await expect(rows.nth(2)).toContainText(
+    "Piano di modifiche E2E-STORICO · 1 scheda aggiornata, 0 nuovi nodi, 0 nuovi tag, 0 conflitti",
+  );
+  await expect(rows.nth(2)).toContainText(
+    "Dopo le modifiche: 46 birre · 4 sidri",
+  );
+  await expect(rows.nth(3)).toContainText("terminale");
+  await expect(rows.nth(3)).toContainText("Dopo l’import: 46 birre · 4 sidri");
+  await noOverflow(page);
+  // Le altre sezioni restano utilizzabili dopo lo Storico.
   await page.getByRole("button", { name: "Importa" }).click();
   await expect(page.locator("input[type=file]")).toBeVisible();
+  await page.getByRole("button", { name: "Archivio" }).click();
+  await page.getByRole("button", { name: /Da rivedere/ }).click();
+  await page.getByRole("button", { name: "Inserisci" }).click();
+  await expect(page.getByRole("heading", { name: "Nuova voce" })).toBeVisible();
+  await page.getByRole("button", { name: "Storico" }).click();
+  await expect(rows).toHaveCount(4);
+  expect(errors).toEqual([]);
+});
+
+test("storico non raggiungibile: messaggio, nessuna schermata bianca", async ({
+  page,
+}) => {
+  await enter(page);
+  await page.route("**/api/admin/imports", (route) =>
+    route.fulfill({ status: 500, json: { error: "prova" } }),
+  );
+  await page.getByRole("button", { name: "Storico" }).click();
+  await expect(page.getByText("Storico non disponibile")).toBeVisible();
+  await expect(page.getByText("Nessuna importazione registrata")).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("heading", { name: "Laboratorio Birraio" }),
+  ).toBeVisible();
 });
